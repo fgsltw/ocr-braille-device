@@ -5,7 +5,7 @@
 - 기획: [docs/기획안.md](docs/기획안.md)
 - 조작 흐름: [docs/와이어프레임.md](docs/와이어프레임.md)
 - 배선: [docs/배선도.md](docs/배선도.md)
-- 서보 고정·카메라 거치: [docs/기구.md](docs/기구.md) — 3D 프린트 [출력 순서와 예상 시간](docs/기구.md#출력-순서와-예상-시간)
+- 서보 고정·카메라 거치: [docs/기구.md](docs/기구.md) — [주문 목록](docs/기구.md#출력-목록-최종-주문-2026-11-25) · [조립 순서](docs/기구.md#조립-순서) · [카메라 거치대 만들기](docs/기구.md#카메라-거치대--직접-만들기-현재-방식)
 - 진행 상황: [progress.md](progress.md)
 
 ## 부품 없이 PC에서 먼저 해보기
@@ -28,7 +28,7 @@ python -m braille_reader --mock --image samples/sample_shadow.jpg
 python -m braille_reader --mock --image doc.jpg      # 휴대폰으로 찍은 문서
 ```
 
-`c`(촬영)를 누르면 인식한 줄마다 신뢰도와 걸린 시간, 변환된 점자가 나온다. Windows에서 설치 중 "파일 이름이 너무 깁니다" 오류가 나면 저장소를 `C:raille`처럼 짧은 경로에 두고 다시 설치한다.
+`c`(촬영)를 누르면 인식한 줄마다 신뢰도와 걸린 시간, 변환된 점자가 나온다. Windows에서 설치 중 "파일 이름이 너무 깁니다" 오류가 나면 저장소를 `C:\braille`처럼 짧은 경로에 두고 다시 설치한다.
 
 `--mock`에서는 키보드로 조작한다: `c`=촬영, `n`=다음, `p`=이전, `r`=처음부터, `s`=다시 출력, `a`=자동 읽기 켜기/끄기, `q`=종료 (입력 후 Enter).
 
@@ -36,7 +36,7 @@ python -m braille_reader --mock --image doc.jpg      # 휴대폰으로 찍은 �
 
 ## 3D 프린트 부품 (점자 셀·카메라 스탠드)
 
-출력용 STL은 [hardware/stl/](hardware/stl/)에 있다. **[출력 순서와 예상 시간](docs/기구.md#출력-순서와-예상-시간)** 대로 공차 시험판부터 출력하고, 조립은 [docs/기구.md](docs/기구.md)의 조립 순서를 따른다.
+업체 주문용 파일은 [hardware/order/](hardware/order/) (5개, 모두 수량 1 — 작은 부품은 런너로 묶음), 낱개 STL은 [hardware/stl/](hardware/stl/). 주문 설정은 [주문 목록](docs/기구.md#출력-목록-최종-주문-2026-11-25), 조립은 **[조립 순서](docs/기구.md#조립-순서)**, 카메라 거치대는 [직접 만들기](docs/기구.md#카메라-거치대--직접-만들기-현재-방식)를 따른다.
 
 ## 부품 도착 후 라즈베리파이에서
 
