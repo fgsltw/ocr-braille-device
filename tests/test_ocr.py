@@ -73,7 +73,7 @@ def test_image_to_text_uses_selected_engine(monkeypatch, tmp_path, capsys):
     monkeypatch.setattr(ocr, "_load_rapidocr", lambda: None)
     monkeypatch.setattr(ocr, "_rapidocr_lines", lambda img: [("가나다!", 0.95), ("abc 라", 0.5)])
     text = ocr.image_to_text(Image.new("RGB", (300, 100), "white"), engine="rapidocr")
-    assert text == "가나다! 라"                     # 영어는 버리고 줄은 공백으로 합침
+    assert text == "가나다! (판독불가)"
     out = capsys.readouterr().out
     assert "2줄" in out and "신뢰도 낮음" in out     # 0.5 < OCR_LOW_CONFIDENCE
     assert (tmp_path / "p.png").exists()            # 전처리 이미지 저장

@@ -5,7 +5,6 @@
 #   로그 보기: journalctl -u braille-reader -f
 [Unit]
 Description=OCR Hangul Braille Reader
-After=multi-user.target
 
 [Service]
 User=pi
@@ -13,6 +12,7 @@ WorkingDirectory=/home/pi/ocr-braille-device
 ExecStart=/home/pi/ocr-braille-device/.venv/bin/python -u -m braille_reader
 Restart=on-failure
 RestartSec=3
+KillSignal=SIGINT
 
 [Install]
 WantedBy=multi-user.target

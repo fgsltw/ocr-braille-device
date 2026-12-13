@@ -1,16 +1,38 @@
 # 진행 상황
 
-## 남은 일 (2026-12-12 기준)
+## 남은 일 (2026-12-13 기준)
 
-서보 5개(2~6번)가 상자 안에서 실제로 움직이고, 2·3번 점은 올림/내림까지 확인했다. 남은 일은 **1번 서보 교체, 각도 확정, 새 OS 설치, 카메라·버튼 연결**이다.
+1번 교체 완료. Debian 12 Bookworm 64비트, Python 3.11.2, I2C 40/70 확인.
 
-### 0. 지금 할 일
+| 점 | 내림 | 올림 |
+|---|---:|---:|
+| 1 | 85 | 90 |
+| 2 | 85 | 110 |
+| 3 | 90 | 150 |
+| 4 | 75 | 90 |
+| 5 | 90 | 미확정 |
+| 6 | 90 | 120 |
 
-- 1번 서보 교체(같은 상품 SG-90) → 90°에서 혼 끼우기 → 철사 핀 연결
-- 1·4·5·6번 올림/내림 각도 찾기, 2·3번 다시 확인 → `config.py`의 `SERVO_UP_ANGLE` / `SERVO_DOWN_ANGLE`에 기록
-- **새 microSD에 64비트 OS 설치** → `bash scripts/install_pi.sh` (지금 카드는 32비트 buster라 Camera Module 3와 RapidOCR를 쓸 수 없음)
+### 2026-12-13 실기 확인
+
+- Raspberry Pi 4B에서 braille-reader.service 활성화 후 재부팅. VS Code에 접속하지 않고 버튼으로 촬영하고 점자를 읽는 시험 성공. 네트워크를 끈 시험은 별도 필요.
+- Camera Module 3, 4버튼, 인쇄체 한글 인식, 실제 돌기 출력과 자동 읽기 확인. ‘가나다’는 5번 점이 필요 없는 시연 문구다.
+- RapidOCR 기본 최대 너비 1536px. 과제 문서에서 8줄 6.57초, 신뢰도 0.57인 줄은 (판독불가)로 표시. 1200px 시험에서는 일부 줄이 빠졌다.
+
+### 재설치 및 점검 메모
+
+- NumPy와 시스템 simplejpeg 충돌 시 가상환경에서 `.venv/bin/python -m pip install --upgrade --only-binary=:all: simplejpeg` 실행.
+- 서비스 템플릿의 User 및 두 경로를 실제 계정과 저장소 경로로 변경 후 등록. 점검 전에 `sudo systemctl stop braille-reader`, 끝나면 `sudo systemctl start braille-reader`.
+- 저장소 루트에서 `.venv/bin/python -m scripts.button_test`로 버튼 확인. `.venv/bin/python -m scripts.manual_input`은 5번 점이 필요한 입력을 화면에만 표시한다. 기본 앱은 5번 점을 물리적으로 올릴 수 없으므로 해당 점자가 불완전하다.
+- `BRAILLE_OCR_WIDTH` 값은 기본 1536, 고속 1200, 축소 해제 0.
+
+### 남은 작업
+
+- 5번은 올라오지 않아 임시로 양쪽 모두 90도. 회전날과 철사 움직임 확인 후 보정.
+- 3번은 이동 폭 60도라 간섭 여부 재확인. 실측값은 터미널 기준이며 프로그램 구동 검증 필요.
+- 손글자 인식 개선. 현재 손글자 ‘가나다’는 오인식 사례가 있다.
 - 어댑터 → PCA9685 전원선을 점퍼선에서 AWG 20~22 전선으로 교체 (6개를 함께 쓰기 전에)
-- 4버튼 모듈 연결, 카메라 거치대 제작 ([만드는 법](docs/기구.md#카메라-거치대--직접-만들기-현재-방식))
+- 카메라 거치대 제작 ([만드는 법](docs/기구.md#카메라-거치대--직접-만들기-현재-방식))
 
 ### 1. 부품 도착 후 — 필수 (Must Have 성공 기준)
 
@@ -21,7 +43,7 @@ README의 "단계별 점검" 표 순서대로 한 부품씩 연결하며 진행�
 | 1 | 라즈베리파이 설치 | `bash scripts/install_pi.sh`, `tesseract --list-langs`에 kor | — |
 | 2 | PCA9685 연결 확인 | `i2cdetect -y 1`에 `40` | 서보모터 제어 |
 | 3 | 서보 6개 동작 확인 | `python -m braille_reader.servo_test` | 서보모터 제어 |
-| 4 | 서보 각도 보정 → `config.py`의 `SERVO_UP_ANGLE` / `SERVO_DOWN_ANGLE` 갱신 (지금은 임시값 60/90도) | `servo_test --angle <점> <각도>` | 서보모터 제어 |
+| 4 | 서보 각도 보정 → `config.py`의 `SERVO_UP_ANGLE` / `SERVO_DOWN_ANGLE` 갱신 (5번 올림 미확정) | `servo_test --angle <점> <각도>` | 서보모터 제어 |
 | 5 | 3D 프린트 셀 조립 (위 0번), 돌기를 손끝으로 구분할 수 있는지 확인 | `servo_test --text 가나다` | 촉각 출력 |
 | 6 | 버튼 모듈 배선 확인 (눌렀을 때 GND 연결되는지, 풀업 내장 여부) | `python -m braille_reader --text 가나다` | 사용자 조작 |
 | 7 | 카메라 연결 확인 | `rpicam-hello -t 2000` | OCR |

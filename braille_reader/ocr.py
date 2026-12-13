@@ -84,6 +84,13 @@ def clean_text(raw: str) -> str:
 def image_to_text(img: Image.Image, engine: str | None = None) -> str:
     """전처리한 이미지를 OCR 엔진에 넣고, 점자로 바꿀 수 있는 문자만 남긴 문자열을 돌려준다."""
     engine = engine or config.OCR_ENGINE
+    if engine == "rapidocr":
+        width = int(os.environ.get("BRAILLE_OCR_WIDTH", "1536"))
+        if width not in (0, 1200, 1536):
+            raise ValueError("BRAILLE_OCR_WIDTH: 0, 1200, 1536")
+        if width and img.width > width:
+            img = img.copy()
+            img.thumbnail((width, img.height))
     processed = preprocess(img)
     if config.PROCESSED_PATH:
         os.makedirs(os.path.dirname(config.PROCESSED_PATH) or ".", exist_ok=True)
@@ -105,7 +112,15 @@ def image_to_text(img: Image.Image, engine: str | None = None) -> str:
         mark = "  ← 신뢰도 낮음" if score is not None and score < config.OCR_LOW_CONFIDENCE else ""
         conf = f"({score:.2f}) " if score is not None else ""
         print(f"  {conf}{text}{mark}")
-    return clean_text("\n".join(text for text, _ in lines))
+    readable = []
+    for text, score in lines:
+        cleaned = clean_text(text)
+        if not cleaned:
+            continue
+        if score is not None and score < config.OCR_LOW_CONFIDENCE:
+            cleaned = "(판독불가)"
+        readable.append(cleaned)
+    return " ".join(readable)
 
 
 _rapid_engine = None
