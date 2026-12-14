@@ -1,12 +1,93 @@
-# OCR 기반 한글 인식 및 촉각 점자 출력 장치 (MVP)
+# 손끝학교 | 온디바이스 AI 기반 한글 점자 학습 키트
 
-라즈베리파이 카메라로 인쇄된 한글을 찍어 OCR로 읽고, 한글 점자로 바꿔 서보모터 6개로 만든 점자 셀에 한 칸씩 출력하는 장치.
+손끝학교는 음성으로 글자를 듣고 손끝으로 여섯 점을 만져 보며 한글 점자를 익히는 교육 키트입니다. 점의 위치부터 연습한 뒤 직접 고른 글을 카메라로 찍어 한 칸씩 읽을 수 있습니다.
 
-- 기획: [docs/기획안.md](docs/기획안.md)
-- 조작 흐름: [docs/와이어프레임.md](docs/와이어프레임.md)
-- 배선: [docs/배선도.md](docs/배선도.md)
-- 서보 고정·카메라 거치: [docs/기구.md](docs/기구.md) — [주문 목록](docs/기구.md#출력-목록-최종-주문-2026-11-25) · [조립 순서](docs/기구.md#조립-순서) · [카메라 거치대 만들기](docs/기구.md#카메라-거치대--직접-만들기-현재-방식)
-- 진행 상황: [progress.md](progress.md)
+[설치와 실행](#설치와-실행) · [배선도](docs/배선도.md) · [조립 방법](docs/기구.md) · [실험 결과와 보정 기록](progress.md)
+
+## 세 가지 사용 방법
+
+| 화면 | 사용 방법 |
+|---|---|
+| 점자 학습 | 단원을 고르고 음성 안내에 맞춰 올라온 점을 만져 봅니다. ‘이전’, ‘듣기’, ‘다음’으로 반복합니다. |
+| 퀴즈 | 단원을 고른 뒤 문제를 듣고 손끝으로 점을 확인합니다. 정답을 말하면 피드백을 들을 수 있습니다. |
+| 독서 | ‘카메라 촬영’을 누르거나 ‘촬영’이라고 말합니다. ‘문장 입력’으로 직접 쓴 글도 읽을 수 있습니다. 점자를 한 칸씩 따라간 뒤 문장 전체를 다시 듣습니다. |
+
+물리 버튼은 촬영, 다음, 이전, 처음으로 순서입니다. 다음 버튼을 1초 이상 누르면 자동 읽기를 켜거나 끕니다. 시작 속도는 한 칸에 2초입니다.
+
+## AI와 점자 출력은 어떻게 연결되나요?
+
+1. **촬영** — Raspberry Pi 4B에 연결한 Camera Module 3가 2304×1296 사진을 찍습니다.
+2. **글줄 분리** — 발표 모드에서는 기울기를 바로잡고 가로 방향으로 글자가 모인 구간을 찾아 줄별로 자릅니다. 줄을 찾지 못하면 전체 이미지로 인식을 시도합니다.
+3. **한글 인식** — 라즈베리파이에서 RapidOCR와 ONNX Runtime으로 사전 학습된 [PP-OCRv5 한국어 모바일 인식 모델](https://github.com/PaddlePaddle/PaddleOCR/blob/main/configs/rec/PP-OCRv5/multi_language/korean_PP-OCRv5_mobile_rec.yml)을 실행합니다. CNN으로 글자 특징을 추출하고 SVTR로 문맥을 반영한 뒤 CTC로 문자열을 얻습니다. 신뢰도가 0.8 미만인 줄은 `(판독불가)`로 표시합니다.
+4. **점자 변환** — 한글을 초성·중성·종성으로 나누고 약자·약어 등 점자 규칙을 적용합니다. 직접 입력한 문장은 촬영과 OCR을 건너뜁니다.
+5. **촉각과 음성** — PCA9685가 서보 6개를 제어해 한 칸을 표현합니다. 노트북 브라우저가 음성 안내와 명령 인식을 담당합니다.
+
+AI는 촬영한 글을 읽는 데 쓰입니다. 별도 모델 학습이나 GPT 호출은 없습니다. 최초 모델 다운로드에는 인터넷이 필요합니다. 이후 OCR은 기기에서 처리하며 브라우저 음성 기능은 환경에 따라 인터넷이 필요할 수 있습니다.
+
+## 설치와 실행
+
+### 이미 설치한 장치
+
+라즈베리파이에서 서비스 상태를 확인합니다. `active`이면 바로 아래의 노트북 연결 단계로 이동합니다.
+
+~~~bash
+cd ~/sonkkeut-school
+systemctl is-active braille-reader
+systemctl is-enabled braille-reader
+~~~
+
+중지한 서비스를 다시 켤 때는 `sudo systemctl start braille-reader`를 실행합니다. 실행 모드는 마지막으로 등록한 설정을 따릅니다.
+
+### 노트북 연결
+
+1. VS Code의 Remote SSH로 라즈베리파이에 접속합니다.
+2. **포트(PORTS)** 탭에서 `8765`를 전달합니다. 전달된 주소가 `localhost:8765`인지 확인합니다.
+3. 노트북 Chrome에서 [손끝학교 열기](http://localhost:8765/). 음성 기능을 켜고 마이크 접근을 허용합니다. 다른 로컬 포트가 배정되었다면 그 포트로 접속합니다.
+
+SSH 연결을 유지합니다. 장치가 자동으로 시작되어도 노트북에서 웹을 열려면 포트 전달이 필요합니다.
+
+### 처음 설치하는 장치
+
+시험 환경은 Raspberry Pi OS Bookworm 64비트와 Python 3.11입니다. 카메라, 버튼 4개, PCA9685, 서보 6개, 서보용 별도 5V 전원과 점자 셀을 준비합니다. [배선도](docs/배선도.md)를 참고하세요.
+
+~~~bash
+git clone https://github.com/fgsltw/ocr-braille-device.git ~/sonkkeut-school
+cd ~/sonkkeut-school
+bash scripts/install_pi.sh
+sudo install -m 0644 scripts/braille-reader.service /etc/systemd/system/braille-reader.service
+sudo systemctl daemon-reload
+bash scripts/start_school.sh mock
+~~~
+
+기본 서비스 파일 설치는 신규 설치 시 한 번만 합니다. `start_school.sh`는 일반 사용자로 실행합니다. 현재 계정과 경로를 등록하고 웹 음성 기능과 발표용 OCR을 켠 뒤 자동 시작과 웹 응답을 확인합니다.
+
+- **mock**은 점자 출력만 모의 실행합니다. 카메라와 버튼은 실제 장치를 사용합니다. 인자를 생략해도 이 모드로 전환됩니다.
+- **servo**는 실제 핀을 움직입니다. 아래 점검과 장치별 각도 보정을 마친 뒤 `bash scripts/start_school.sh servo`를 실행합니다.
+
+### 부품 점검과 보정
+
+서비스와 수동 프로그램이 동시에 장치를 사용하지 않도록 먼저 `sudo systemctl stop braille-reader`를 실행합니다.
+
+| 대상 | 명령 | 확인 사항 |
+|---|---|---|
+| 제어 보드 | `sudo i2cdetect -y 1` | 주소 `40` 응답 |
+| 카메라 | `rpicam-hello -t 2000` | 카메라 초기화 |
+| 버튼 | `.venv/bin/python -m scripts.button_test` | 네 버튼 입력 |
+| 점자 셀 | `.venv/bin/python -m braille_reader.servo_test` | 1~6번 개별 움직임과 전체 동작 |
+| 문장 | `.venv/bin/python -m braille_reader.servo_test --text 가나다` | ⠫ ⠉ ⠊ 순서 |
+
+[config.py](braille_reader/config.py)의 각도는 현재 조립품 기준입니다. 다른 장치는 링크와 핀의 이동 범위를 먼저 확인하세요. 점검을 마치면 수동 프로그램을 종료하고 `sudo systemctl start braille-reader`로 복귀합니다.
+
+### 연결이나 촬영이 멈출 때
+
+~~~bash
+sudo journalctl -u braille-reader -n 30 --no-pager
+curl -fsS -H 'X-Panel: 1' http://127.0.0.1:8765/state
+~~~
+
+- `No I2C device at address: 0x40`이 뜨면 제어 보드의 전원과 배선을 확인합니다. 서보가 없으면 `mock`을 사용합니다.
+- 라즈베리파이에서 상태 응답은 오는데 웹이 끊기면 SSH 포트 전달과 브라우저 주소를 확인합니다.
+- 촬영 후에는 로그의 촬영 저장, OCR, 점자 출력을 순서대로 확인합니다. `captures/last.jpg`와 `captures/last_processed.png`에는 마지막 문서가 남으므로 공유할 때 주의하세요.
 
 ## 부품 없이 PC에서 먼저 해보기
 
@@ -38,61 +119,13 @@ python -m braille_reader --mock --image doc.jpg      # 휴대폰으로 찍은 �
 
 업체 주문용 파일은 [hardware/order/](hardware/order/) (5개, 모두 수량 1 — 작은 부품은 런너로 묶음), 낱개 STL은 [hardware/stl/](hardware/stl/). 주문 설정은 [주문 목록](docs/기구.md#출력-목록-최종-주문-2026-11-25), 조립은 **[조립 순서](docs/기구.md#조립-순서)**, 카메라 거치대는 [직접 만들기](docs/기구.md#카메라-거치대--직접-만들기-현재-방식)를 따른다.
 
-## 부품 도착 후 라즈베리파이에서
+## 코드와 자료
 
-### 1. 설치 (한 번만)
+- [카메라 입력](braille_reader/sources.py) → [기울기 보정](braille_reader/deskew.py) → [글줄 분리](braille_reader/line_reader.py) → [OCR](braille_reader/ocr.py)
+- [점자 변환](braille_reader/braille.py) → [칸 이동](braille_reader/navigator.py) → [서보 출력](braille_reader/display.py)
+- [웹 화면](braille_reader/voice.html) · [웹 통신](braille_reader/voice.py) · [버튼](braille_reader/controls.py) · [실행 루프](braille_reader/app.py)
+- [초기 기획안](docs/기획안.md) · [초기 조작 흐름](docs/와이어프레임.md) · [음성 패널 참고](docs/음성.md)
 
-Raspberry Pi OS Bookworm 64-bit 기준.
+## 현재 한계
 
-```bash
-git clone https://github.com/fgsltw/ocr-braille-device.git
-cd ocr-braille-device
-bash scripts/install_pi.sh
-```
-
-### 2. 단계별 점검 (배선한 부품부터 하나씩)
-
-| 순서 | 연결한 부품 | 명령 | 확인할 것 |
-|---|---|---|---|
-| 1 | PCA9685 | `i2cdetect -y 1` | 표에 `40` |
-| 2 | + 서보 6개 + 5V 어댑터 | `.venv/bin/python -m braille_reader.servo_test` | 점 1→6 순서로 하나씩 올라옴 |
-| 3 | (보정) | `.venv/bin/python -m braille_reader.servo_test --angle 1 70` | 각 점의 올림/내림 각도를 찾아 `config.py`에 기록 |
-| 4 | | `.venv/bin/python -m braille_reader.servo_test --text 가나다` | ⠫ ⠉ ⠊ 순서로 출력 (약자 끄면 ⠈ ⠣ ⠉ ⠣ ⠊ ⠣) |
-| 5 | + 버튼 | `.venv/bin/python -m braille_reader --text 가나다` | 버튼1로 시작, 버튼2/3/4 탐색, 버튼2 길게 누르면 자동 읽기 |
-| 6 | + 카메라 | `rpicam-hello -t 2000` | 미리보기가 뜸 |
-| 7 | 전체 | `.venv/bin/python -m braille_reader` | 촬영 → OCR → 점자 출력 |
-
-부품 일부만 있을 때는 옵션을 섞어 쓴다.
-
-- 서보 없이: `--mock-display`
-- 버튼 없이: `--keyboard`
-- 카메라 없이: `--text "문장"` 또는 `--image 사진.jpg`
-
-OCR 엔진은 `config.py`의 `OCR_ENGINE`(기본 `"rapidocr"`) 또는 `--ocr tesseract`로 바꾼다. OCR 결과가 이상하면 마지막 촬영 사진 `captures/last.jpg`와 OCR에 실제로 들어간 흑백 이미지 `captures/last_processed.png`를 확인한다. 문서 바깥이 많이 찍히면 `OCR_CROP`, 글자가 끊기거나 얼룩이 글자로 잡히면 `OCR_ADAPTIVE_RADIUS`·`OCR_ADAPTIVE_OFFSET`(또는 `OCR_THRESHOLD_METHOD = "otsu"`), 그 밖에 `OCR_PSM`(6 또는 7)·`CAMERA_RESOLUTION`을 조정한다.
-
-### 3. 전원 켜면 자동 실행 (선택)
-
-[scripts/braille-reader.service](scripts/braille-reader.service) 안의 안내를 따른다.
-
-## 구조
-
-```
-braille_reader/
-  config.py      핀 번호, 서보 각도, OCR 설정 (하드웨어 값은 여기만)
-  hangul.py      음절 → 초성·중성·종성
-  braille.py     한글 → 6점 셀 배열 (기본 규칙, 약자·약어, 모음 연쇄 구분표, 숫자, 문장부호)
-  navigator.py   셀 앞뒤 이동
-  ocr.py         이미지 전처리(영역 자르기, 적응형 이진화) + RapidOCR(PP-OCRv5 한국어) / Tesseract
-  sources.py     카메라+OCR / 이미지 파일 / 고정 문장
-  display.py     PCA9685 서보 출력 / 터미널 모의 출력
-  controls.py    버튼·엔코더 / 키보드 → 이벤트
-  app.py         메인 루프
-  servo_test.py  서보 점검·보정 도구
-tests/           점자 변환·탐색·OCR 테스트 (실제 OCR 모델 테스트는 rapidocr가 있을 때만)
-samples/         OCR 시험용 한국어 이미지 (깨끗한 것, 한쪽이 그늘진 것)
-hardware/        3D 프린트 모델(.scad)과 출력용 STL — 점자 셀, 카메라 스탠드
-```
-
-## MVP에서 지원하지 않는 것
-
-영어, %·@ 같은 기호, 여러 셀 동시 출력. 지원하지 않는 문자는 건너뛰고 터미널에 표시한다.
+한 번에 한 칸을 출력합니다. 영어와 일부 특수기호는 건너뛸 수 있습니다. 발표 모드는 줄 간격이 분명한 인쇄체에 맞췄습니다. 손글자, 표, 여러 단으로 나뉜 문서는 별도 검증이 필요합니다.
