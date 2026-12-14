@@ -84,17 +84,18 @@ def clean_text(raw: str) -> str:
 def image_to_text(img: Image.Image, engine: str | None = None) -> str:
     """전처리한 이미지를 OCR 엔진에 넣고, 점자로 바꿀 수 있는 문자만 남긴 문자열을 돌려준다."""
     engine = engine or config.OCR_ENGINE
+    presentation = engine == "rapidocr" and os.getenv("BRAILLE_PRESENTATION") == "1"
     if engine == "rapidocr":
         width = int(os.environ.get("BRAILLE_OCR_WIDTH", "1536"))
         if width not in (0, 1200, 1536):
             raise ValueError("BRAILLE_OCR_WIDTH: 0, 1200, 1536")
-        if os.getenv("BRAILLE_DESKEW") == "1":
+        if presentation or os.getenv("BRAILLE_DESKEW") == "1":
             from .deskew import deskew
             img = deskew(img)
         if width and img.width > width:
             img = img.copy()
             img.thumbnail((width, img.height))
-    processed = preprocess(img)
+    processed = img.convert("RGB") if presentation else preprocess(img)
     if config.PROCESSED_PATH:
         os.makedirs(os.path.dirname(config.PROCESSED_PATH) or ".", exist_ok=True)
         processed.save(config.PROCESSED_PATH)
@@ -103,7 +104,7 @@ def image_to_text(img: Image.Image, engine: str | None = None) -> str:
         _load_rapidocr()
     start = time.perf_counter()
     if engine == "rapidocr":
-        lines = _rapidocr_lines(processed)
+        lines = _presentation_lines(processed) if presentation else _rapidocr_lines(processed)
     elif engine == "tesseract":
         lines = _tesseract_lines(processed)
     else:
@@ -159,3 +160,23 @@ def _tesseract_lines(processed: Image.Image) -> list[tuple[str, float | None]]:
     raw = pytesseract.image_to_string(processed, lang=config.OCR_LANG,
                                       config=f"--psm {config.OCR_PSM}")
     return [(line, None) for line in raw.splitlines() if line.strip()]
+
+
+def _presentation_lines(image):
+    """Read each centered line directly, bypassing full-page detection."""
+    import numpy as np
+    from .line_reader import line_boxes
+
+    boxes = list(line_boxes(image))
+    print(f"[OCR] 발표용 글줄 {len(boxes)}개")
+    if not boxes:
+        return _rapidocr_lines(image)
+    lines = []
+    for box in boxes:
+        strip = image.crop(box)
+        result = _rapid_engine(np.asarray(strip).copy(), use_det=False, use_cls=False)
+        if result.txts is None or not len(result.txts) or not result.txts[0].strip():
+            lines.append(("(판독불가)", 0.0))
+        else:
+            lines.append((result.txts[0], float(result.scores[0])))
+    return lines
