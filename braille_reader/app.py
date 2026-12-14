@@ -56,6 +56,11 @@ class App:
             self.voice.update(message, None if clear else self.nav, self.auto)
 
     def handle(self, event: str) -> None:
+        if isinstance(event, tuple) and event[0] == "text":
+            self.stop_auto(quiet=True)
+            self.display.clear()
+            self.load_document(event[1])
+            return
         if event == "auto_stop":
             self.stop_auto(quiet=True)
             self.announce("자동 읽기 정지")
@@ -163,6 +168,7 @@ class App:
 
     # ── 촬영 / 출력 ────────────────────────────────────────
     def capture(self) -> None:
+        self.nav.load([])
         self.announce("촬영 중", clear=True)
         print("[촬영] 문서를 읽는 중...")
         self.display.clear()
@@ -176,6 +182,13 @@ class App:
         finally:
             self._drain_events()  # 처리 중에 눌린 버튼은 무시
 
+        self.load_document(text)
+
+    def load_document(self, text):
+        self.nav.load([])
+        if self.voice:
+            self.voice.document = text
+            self.voice.version += 1
         result = text_to_braille(text, self.abbreviations)
         print(f"[인식] {text!r}")
         if result.skipped:

@@ -76,3 +76,26 @@ def test_multiple_cells(panel):
     assert panel.state["char"] == " "
     app.handle("next")
     assert panel.state["char"] == "2"
+
+def test_typed_document(panel):
+    app = App(MockDisplay(), FixedTextSource("가나다"), panel.events)
+    app.voice = panel
+    def submit(text):
+        conn = HTTPConnection(*panel.server.server_address, timeout=3)
+        try:
+            conn.request("POST", "/text", text.encode(), {"X-Panel": "1"})
+            return conn.getresponse().status
+        finally:
+            conn.close()
+    assert submit(" ") == submit("가" * 301) == 400
+    assert submit("나무") == 200
+    app.handle(panel.events.get_nowait())
+    assert panel.state["document"] == "나무"
+    assert panel.state["char"] == "나"
+    assert panel.state["dots"] == [1, 4]
+    app.handle("next")
+    assert panel.state["char"] == "무"
+    app.handle("capture")
+    assert panel.state["version"] == 2
+    assert panel.state["document"] == "가나다"
+    assert panel.state["char"] == "가"
