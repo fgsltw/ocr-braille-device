@@ -26,9 +26,9 @@ class VoicePanel:
         self.server.panel = self
         threading.Thread(target=self.server.serve_forever, daemon=True).start()
 
-    def update(self, message, nav=None, auto=False):
+    def update(self, message, nav=None, auto=False, guide=None):
         cell = nav.current if nav else None
-        self.state = dict(document=self.document, version=self.version, seq=self.state.get("seq", 0) + 1, message=message,
+        self.state = dict(document=self.document, version=self.version, seq=self.state.get("seq", 0) + 1, message=message, guide=guide,
                           char=cell.source.rsplit(":", 1)[0] if cell else "",
                           dots=cell.raised if cell else [], auto=auto,
                           index=nav.index + 1 if cell else 0,

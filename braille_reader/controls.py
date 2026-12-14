@@ -43,7 +43,6 @@ class GpioControls:
         for pin, name in (
             (config.BUTTON_CAPTURE, "capture"),
             (config.BUTTON_PREV, "prev"),
-            (config.BUTTON_RESET, "reset"),
         ):
             btn = Button(pin, pull_up=True, bounce_time=config.BUTTON_BOUNCE_SEC)
             btn.when_pressed = lambda n=name: events.put(n)
@@ -57,6 +56,14 @@ class GpioControls:
         nxt.when_held = self._next.held
         nxt.when_released = self._next.released
         self._devices.append(nxt)
+
+        guide = Button(config.BUTTON_GUIDE, pull_up=True, bounce_time=config.BUTTON_BOUNCE_SEC,
+                       hold_time=config.BUTTON_HOLD_SEC)
+        self._guide = ShortOrHold(events, "describe", "help")
+        guide.when_pressed = self._guide.pressed
+        guide.when_held = self._guide.held
+        guide.when_released = self._guide.released
+        self._devices.append(guide)
 
         if config.ENCODER_ENABLED:
             from gpiozero import RotaryEncoder

@@ -140,3 +140,47 @@ def test_web_capture_while_lesson_still_owns_buttons(panel):
     app.handle(panel.events.get_nowait())
     assert panel.state["document"] == "가나다"
     assert panel.sync("lesson", 1) == []
+
+
+def test_button_four_gpio(monkeypatch):
+    import sys
+    from types import SimpleNamespace
+    from braille_reader.controls import GpioControls
+
+    buttons = {}
+    def button(pin, **kwargs):
+        buttons[pin] = SimpleNamespace(**kwargs)
+        return buttons[pin]
+
+    monkeypatch.setitem(sys.modules, "gpiozero", SimpleNamespace(Button=button))
+    events = queue.Queue()
+    GpioControls(events)
+    guide = buttons[23]
+    guide.when_pressed()
+    guide.when_released()
+    assert events.get_nowait() == "describe"
+    guide.when_pressed()
+    guide.when_held()
+    guide.when_released()
+    assert events.get_nowait() == "help"
+    assert events.empty()
+
+
+@pytest.mark.parametrize("key", ["describe", "help"])
+def test_button_four_preserves_position(panel, key):
+    app = App(MockDisplay(), FixedTextSource("가나다"), panel.events)
+    app.voice = panel
+    app.handle(key)
+    assert panel.state["guide"] == key and not panel.state["count"]
+    app.handle("capture")
+    app.handle("next")
+    app.handle("auto_start")
+    app.handle(key)
+    assert not app.auto
+    assert panel.state["index"] == 2 and panel.state["guide"] == key
+    app.handle("next")
+    assert panel.state["index"] == 3 and panel.state["guide"] is None
+    panel.sync("lesson", 1)
+    app.handle(key)
+    assert panel.sync("lesson", 1) == [key]
+    assert panel.sync("lesson", 1) == []

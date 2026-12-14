@@ -734,7 +734,8 @@ async function pollPi(){
  $('pause').textContent=s.auto?'일시 정지':'재생'
  if(!s.count){
  cells=[];index=0;show();$('reading').hidden=true
- if(s.message==='촬영 중'){waiting=true;msg(s.message)}
+ if(s.guide)buttonGuide(s.guide)
+ else if(s.message==='촬영 중'){waiting=true;msg(s.message)}
  else if(!first||waiting){finishRequest();readingText='';inform(s.message)}
  }else{
  if(fresh||cells.length!==s.count){
@@ -743,7 +744,11 @@ async function pollPi(){
  }
  index=s.index-1;Object.assign(cells[index],{label:s.char,mask:s.dots.reduce((m,n)=>m|(1<<(n-1)),0)})
  $('reading').hidden=false
- if(moved||!s.message){
+ if(s.guide){
+ if(moved)show()
+ if(fresh)finishRequest()
+ buttonGuide(s.guide)
+ }else if(moved||!s.message){
  const sentence=cells[index].sentence
  if(sentence&&s.auto&&moved)sendPi('auto_stop')
  show();if(coaching)speakTurn(currentPrompt())
@@ -755,7 +760,7 @@ async function pollPi(){
  }
  }
  else if(s.message&&!s.auto&&s.message!=='자동 읽기 정지')inform(s.message)
- if(fresh&&(!first||pending)&&!s.auto&&s.count>1)sendPi('auto_start')
+ if(!s.guide&&fresh&&(!first||pending)&&!s.auto&&s.count>1)sendPi('auto_start')
  if(fresh&&(!first||s.count))finishRequest()
  }
  }
@@ -795,6 +800,27 @@ function markSentences(text,list){
 }
 const client=Math.random().toString(36).slice(2)
 let sending=false,queued=false,reportTimer=0
+function buttonGuide(key){
+ if(rec){rec.abort();rec=null;for(const id of ['dict','mic','answer'])$(id).setAttribute('aria-pressed',false)}
+ autoLesson=false
+ if(mode==='read')continueId++
+ if(timer)stop()
+ if(key==='help'){
+ const tips={
+ learn:'점자 학습입니다. 이 번은 다음, 삼 번은 이전 칸입니다. 이 번을 길게 누르면 자동 학습을 켜거나 끕니다.',
+ test:'퀴즈입니다. 점자를 만져 보고 음성 퀴즈에서 정답이나 보기 번호를 말하세요. 이 번은 다음 문제입니다.',
+ read:'독서입니다. 일 번은 촬영, 이 번은 다음, 삼 번은 이전 칸입니다. 이 번을 길게 누르면 자동 읽기를 켜거나 끕니다.'
+ }
+ return inform(tips[mode]+' 사 번은 다시 듣기, 길게 누르면 사용법입니다.')
+ }
+ if(mode==='test')return playQuiz()
+ const c=cells[index]
+ if(!c)return inform('아직 읽을 글이 없습니다. 촬영하거나 문장을 입력해 주세요.')
+ if(mode==='learn'&&!unit)return inform(pointLine(index))
+ const label=c.label===' '?'띄어쓰기':marks[c.label]||c.label
+ const part=c.n>1?c.n+'칸 중 '+c.k+'번째 칸입니다. ':''
+ inform('현재 글자는 '+label+'입니다. '+part+(c.mask?narration(dotsText(c.mask))+'이 올라와 있습니다.':'올라온 점이 없습니다.'))
+}
 function syncCell(){
  if(!linked)return
  clearTimeout(reportTimer)
@@ -805,6 +831,7 @@ function syncCell(){
  requestPi('sync/'+client+'/'+mask).then(keys=>{
  if(current!==mode||mask==='off')return
  for(const key of keys){
+ if(key==='describe'||key==='help'){buttonGuide(key);continue}
  if(mode==='test'){
  if(key==='next')quizVoiceButton('next')
  else if(key==='capture')graded?quizVoiceButton('next'):coaching?playQuiz():beginCoach(true)
