@@ -99,3 +99,31 @@ def test_typed_document(panel):
     assert panel.state["version"] == 2
     assert panel.state["document"] == "가나다"
     assert panel.state["char"] == "가"
+
+def test_school_buttons_and_release(panel):
+    app = App(MockDisplay(), FixedTextSource("가나다"), panel.events)
+    app.voice = panel
+    masks = []
+    app.display.show = masks.append
+    def sync(mask):
+        code, result = request(panel, "/sync/lesson/" + str(mask), "POST")
+        assert code == 200
+        return json.loads(result)
+    assert request(panel, "/sync/lesson/64", "POST")[0] == 400
+    assert sync(43) == []
+    app.handle(panel.events.get_nowait())
+    assert masks == [43]
+    assert request(panel, "/sync/other/1", "POST")[0] == 409
+    app.handle("next")
+    app.handle("prev")
+    assert sync(43) == ["next", "prev"]
+    assert panel.events.empty()
+    sync("off")
+    app.handle(panel.events.get_nowait())
+    app.handle("capture")
+    assert panel.state["char"] == "가"
+    sync(2)
+    app.handle(panel.events.get_nowait())
+    panel.until = 0
+    app.handle("next")
+    assert panel.state["char"] == "나"

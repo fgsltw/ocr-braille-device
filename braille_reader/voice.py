@@ -1,6 +1,8 @@
 """SSH 포워딩으로 연결하는 선택형 노트북 음성 패널."""
 import json
 import threading
+import time
+from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -11,6 +13,11 @@ class VoicePanel:
     def __init__(self, events, port=8765):
         self.events = events
         self.state = {}
+        self.lock = threading.Lock()
+        self.until = 0
+        self.owner = None
+        self.mask = None
+        self.keys = deque(maxlen=16)
         self.document = ""
         self.version = 0
         self.update("촬영 준비")
@@ -26,6 +33,30 @@ class VoicePanel:
                           dots=cell.raised if cell else [], auto=auto,
                           index=nav.index + 1 if cell else 0,
                           count=len(nav.cells) if cell else 0)
+
+    def sync(self, client, mask):
+        with self.lock:
+            now = time.monotonic()
+            expired = now >= self.until
+            if not expired and self.owner != client:
+                return None
+            if expired:
+                self.keys.clear()
+            self.owner = client
+            self.until = now + 3 if mask is not None else 0
+            if mask != self.mask or (expired and mask is not None):
+                self.mask = mask
+                self.events.put(("panel_cell", mask))
+            keys = list(self.keys) if mask is not None else []
+            self.keys.clear()
+            return keys
+
+    def forward(self, event):
+        with self.lock:
+            if self.mask is None or time.monotonic() >= self.until:
+                return False
+            self.keys.append(event)
+            return True
 
     def close(self):
         self.server.shutdown()
@@ -68,6 +99,17 @@ class Handler(BaseHTTPRequestHandler):
         if not self.allowed() or self.headers.get("X-Panel") != "1":
             return self.send_error(403)
         cmd = self.path[1:]
+        if cmd.startswith("sync/"):
+            fields = cmd.split("/")
+            if len(fields) != 3 or not fields[1].isalnum() or len(fields[1]) > 48:
+                return self.send_error(400)
+            value = fields[2]
+            if value != "off" and value not in {str(n) for n in range(64)}:
+                return self.send_error(400)
+            keys = self.server.panel.sync(fields[1], None if value == "off" else int(value))
+            if keys is None:
+                return self.send_error(409)
+            return self.reply(json.dumps(keys).encode(), "application/json")
         if cmd == "text":
             try:
                 size = int(self.headers.get("Content-Length", "0"))

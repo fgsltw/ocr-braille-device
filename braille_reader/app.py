@@ -56,6 +56,18 @@ class App:
             self.voice.update(message, None if clear else self.nav, self.auto)
 
     def handle(self, event: str) -> None:
+        if isinstance(event, tuple) and event[0] == "panel_cell":
+            self.stop_auto(quiet=True)
+            if event[1] is None:
+                if self.nav.empty:
+                    self.display.clear()
+                else:
+                    self.show_current()
+            else:
+                self.display.show(event[1])
+            return
+        if event in ("next", "prev", "repeat", "reset", "capture", "auto_toggle") and self.voice and self.voice.forward(event):
+            return
         if isinstance(event, tuple) and event[0] == "text":
             self.stop_auto(quiet=True)
             self.display.clear()
