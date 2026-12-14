@@ -31,6 +31,8 @@ class App:
         self.level = max(0, min(level, len(self.intervals) - 1))
         self.auto = False
         self._deadline = 0.0
+        self._last_pending = False
+        self.finished = False
 
     @property
     def interval(self) -> float:
@@ -40,7 +42,7 @@ class App:
         print("[준비] 촬영 버튼을 누르세요.")
         while True:
             timeout = None
-            if self.auto:
+            if self.auto or self._last_pending:
                 timeout = max(0.0, self._deadline - time.monotonic())
             try:
                 event = self.events.get(timeout=timeout)
@@ -53,13 +55,14 @@ class App:
 
     def announce(self, message="", clear=False):
         if self.voice:
-            self.voice.update(message, None if clear else self.nav, self.auto)
+            self.voice.update(message, None if clear else self.nav, self.auto, finished=self.finished)
 
     def handle(self, event: str) -> None:
         if isinstance(event, tuple) and event[0] == "panel_cell":
             self.stop_auto(quiet=True)
+            self._last_pending = False
             if event[1] is None:
-                if self.nav.empty:
+                if self.nav.empty or self.finished:
                     self.display.clear()
                 else:
                     self.show_current()
@@ -71,7 +74,9 @@ class App:
                 return
             if self.voice:
                 self.stop_auto(quiet=True)
-                self.voice.update("음성 안내", self.nav, guide=event)
+                if event == "describe" and self.finished:
+                    self.show_current()
+                self.voice.update("음성 안내", self.nav, guide=event, finished=self.finished)
             else:
                 print("[안내] 음성 안내는 노트북의 손끝학교 웹을 연결해 주세요.")
             return
@@ -125,6 +130,8 @@ class App:
             return
         if moved:
             self.show_current()
+        elif event == "next" or self.finished:
+            self.finish_reading()
         else:
             self.announce("더 이상 이동할 수 없습니다")
             print("[끝] 더 이상 이동할 셀이 없습니다.")
@@ -174,21 +181,28 @@ class App:
         print(f"[자동 읽기] {word} — 셀당 {self.interval}초 ({self.level + 1}/{len(self.intervals)}단계)")
 
     def auto_step(self) -> None:
-        """간격이 지나면 다음 셀로. 마지막 셀이면 끝 신호를 주고 멈춘다."""
+        """간격이 지나면 다음 셀로. 마지막 셀이면 모든 점을 내린다."""
         if self.nav.next():
             self.show_current()
             self._restart_timer()
         else:
-            print("[자동 읽기] 마지막 셀입니다. 자동 읽기를 멈춥니다.")
-            self.display.end_signal(self.nav.current.mask)
-            self.stop_auto(quiet=True)
-            self.announce("마지막입니다. 자동 읽기 정지")
+            self.finish_reading()
+
+    def finish_reading(self) -> None:
+        self.stop_auto(quiet=True)
+        self._last_pending = False
+        if not self.finished:
+            self.display.clear()
+            self.finished = True
+            self.announce("읽기 완료")
+            print("[독서] 마지막 칸 완료 — 전체 내림")
 
     def _restart_timer(self) -> None:
         self._deadline = time.monotonic() + self.interval
 
     # ── 촬영 / 출력 ────────────────────────────────────────
     def capture(self) -> None:
+        self.finished = self._last_pending = False
         self.nav.load([])
         self.announce("촬영 중", clear=True)
         print("[촬영] 문서를 읽는 중...")
@@ -206,6 +220,7 @@ class App:
         self.load_document(text)
 
     def load_document(self, text):
+        self.finished = self._last_pending = False
         self.nav.load([])
         if self.voice:
             self.voice.document = text
@@ -228,6 +243,11 @@ class App:
         print(f"[{self.nav.index + 1}/{len(self.nav.cells)}] {cell.unicode}  "
               f"점 {cell.raised or '없음(띄어쓰기)'}  ← {cell.source}")
         self.display.show(cell.mask)
+        self.finished = False
+        # 수동 탐색과 한 칸짜리 문서도 마지막 칸을 한 간격 동안 유지한다.
+        self._last_pending = self.nav.index == len(self.nav.cells) - 1
+        if self._last_pending:
+            self._restart_timer()
         self.announce()
 
     def _drain_events(self) -> None:

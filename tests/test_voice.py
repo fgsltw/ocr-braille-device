@@ -184,3 +184,18 @@ def test_button_four_preserves_position(panel, key):
     app.handle(key)
     assert panel.sync("lesson", 1) == [key]
     assert panel.sync("lesson", 1) == []
+
+
+def test_finished_book_keeps_text_and_replays_last_cell(panel):
+    app = App(MockDisplay(), FixedTextSource("가나"), panel.events)
+    app.voice = panel
+    app.handle("capture")
+    app.handle("next")
+    app.auto_step()
+    assert panel.state["finished"] and panel.state["dots"] == []
+    assert panel.state["document"] == "가나" and panel.state["index"] == 2
+    app.handle("describe")
+    assert not panel.state["finished"] and panel.state["dots"] == [1, 4]
+    app.auto_step()
+    app.handle("auto_start")
+    assert panel.state["auto"] and panel.state["index"] == 1

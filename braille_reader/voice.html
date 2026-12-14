@@ -253,7 +253,7 @@ function stop(){
  $('auto').textContent='자동 읽기';$('state').textContent='직접 읽기'
  $('red').lastChild.nodeValue='다음 →';$('blue').lastChild.nodeValue='← 이전'
 }
-function show(force=false){
+function show(force=false,finished=false){
  if(mode!=="read")syncCell()
  if(mode==='read'){
  $('backCell').disabled=index<=0
@@ -276,6 +276,7 @@ function show(force=false){
  let raised=[]
  $('dots').replaceChildren(...[1,4,2,5,3,6].map(n=>{let el=document.createElement('i');el.textContent=n;if(c?.mask&(1<<(n-1))){el.className='on';raised.push(n)}return el}))
  $('raised').textContent=raised.length?raised.sort().join(' · ')+'번 점':c?'올라온 점 없음':'문장을 입력하세요'
+ if(finished){$('raised').textContent='모든 점 내림';msg('읽기 완료');return}
  if(c&&mode!=='test'){const s=marks[c.label]||c.label;msg((index+1)+'번째 칸 · '+s+' · '+$('raised').textContent);describe(c,s,force)}
 }
 function jump(i){if(mode==='read'&&linked)return sendPi(i===0?'reset':i<index?'prev':i>index?'next':'repeat');stop();if(mode==='learn'&&i===cells.length)return $('nextUnit').click();if(i<0||i>=cells.length)return announce(!cells.length?'먼저 문장을 입력하세요':i<0?'첫 칸입니다':'마지막 칸입니다');index=i;show()}
@@ -762,13 +763,21 @@ async function pollPi(){
  }
  index=s.index-1;Object.assign(cells[index],{label:s.char,mask:s.dots.reduce((m,n)=>m|(1<<(n-1)),0)})
  $('reading').hidden=false
- if(s.guide){
+ if(s.finished){
+ // 한 칸 문서가 촬영 안내 중 끝났더라도 처음 도착한 글자는 읽는다.
+ if(fresh&&waiting&&s.count===1){
+ if(coaching)speakTurn(currentPrompt());else say(marks[s.char]||s.char,true)
+ }
+ show(false,true)
+ if(s.guide)buttonGuide(s.guide)
+ if(fresh)finishRequest()
+ }else if(s.guide){
  if(moved)show()
  if(fresh)finishRequest()
  buttonGuide(s.guide)
  }else if(moved||!s.message){
  const sentence=cells[index].sentence
- if(sentence&&s.auto&&moved)sendPi('auto_stop')
+ if(sentence&&s.auto&&moved&&index+1<s.count)sendPi('auto_stop')
  show();if(coaching)speakTurn(currentPrompt())
  if(sentence&&s.auto&&index+1<s.count&&!coaching){
  const at=index,holdId=continueId
@@ -778,7 +787,7 @@ async function pollPi(){
  }
  }
  else if(s.message&&!s.auto&&s.message!=='자동 읽기 정지')inform(s.message)
- if(!s.guide&&fresh&&(!first||pending)&&!s.auto&&s.count>1)sendPi('auto_start')
+ if(!s.finished&&!s.guide&&fresh&&(!first||pending)&&!s.auto&&s.count>1)sendPi('auto_start')
  if(fresh&&(!first||s.count))finishRequest()
  }
  }

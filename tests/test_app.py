@@ -44,9 +44,11 @@ def test_auto_reads_to_end_then_stops():
     app.auto_step()
     app.auto_step()
     assert app.nav.index == 2
-    app.auto_step()                       # 마지막 셀 → 끝 신호 후 정지
+    assert display.shown[-1] == app.nav.current.mask != 0
+    app.auto_step()
     assert app.auto is False
-    assert display.end_signals == 1
+    assert display.shown[-1] == 0
+    assert display.end_signals == 0
 
 
 def test_speed_change_in_auto_mode():
@@ -115,7 +117,7 @@ def test_run_loop_advances_on_timer():
     t.join(timeout=1)
     assert not t.is_alive()
     assert app.nav.index == 2
-    assert display.end_signals == 1
+    assert display.shown[-1] == 0
     assert app.auto is False
 
 
@@ -131,3 +133,35 @@ def test_short_or_hold():
     while not events.empty():
         got.append(events.get())
     assert got == ["next", "auto_toggle"]
+
+
+def test_single_cell_lowers_without_autoplay():
+    app, display, events = make_app(text="가", intervals=(0.02,))
+    lowered = threading.Event()
+    def record(mask):
+        display.shown.append(mask)
+        if mask == 0:
+            lowered.set()
+    app.handle("capture")
+    assert display.shown[-1] != 0
+    display.show = record
+    t = threading.Thread(target=app.run, daemon=True)
+    t.start()
+    try:
+        assert lowered.wait(1)
+    finally:
+        events.put("quit")
+        t.join(timeout=1)
+    assert app.finished and display.shown[-1] == 0
+
+
+def test_last_cell_timer_cancelled_by_navigation_or_lesson():
+    app, display, _ = make_app(text="가나")
+    app.handle(("text", "가나"))
+    app.handle("next")
+    assert app._last_pending
+    app.handle("prev")
+    assert not app._last_pending
+    app.handle("next")
+    app.handle(("panel_cell", 3))
+    assert not app._last_pending and display.shown[-1] == 3
