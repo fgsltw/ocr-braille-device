@@ -88,6 +88,9 @@ def image_to_text(img: Image.Image, engine: str | None = None) -> str:
         width = int(os.environ.get("BRAILLE_OCR_WIDTH", "1536"))
         if width not in (0, 1200, 1536):
             raise ValueError("BRAILLE_OCR_WIDTH: 0, 1200, 1536")
+        if os.getenv("BRAILLE_DESKEW") == "1":
+            from .deskew import deskew
+            img = deskew(img)
         if width and img.width > width:
             img = img.copy()
             img.thumbnail((width, img.height))
