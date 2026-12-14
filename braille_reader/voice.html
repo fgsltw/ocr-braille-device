@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>한글 점자 리더 · 음성 안내</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f4;color:#122c37;font:18px/1.6 system-ui,sans-serif}main{max-width:760px;padding:24px;margin:auto}
+header,section,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:24px}
+section{background:#103345;color:white;border-radius:22px;padding:26px;margin:12px 0 22px;justify-content:space-around}
+#char{font-size:clamp(42px,9vw,84px);line-height:1.25}#dots{display:grid;grid-template-columns:repeat(2,34px);gap:12px}
+i{height:34px;border-radius:50%;border:2px solid #8eaeb8}.up{background:#7ff7d3;border-color:#7ff7d3}
+button{border:1px solid #96adb6;background:white;color:inherit;border-radius:12px;font:inherit;font-weight:650;cursor:pointer;flex:auto;padding:13px}
+button:focus-visible{outline:4px solid #b94a06;outline-offset:3px}button:hover{border-color:#0b615c}
+#talk,#mic{background:#00655e;color:white}#mic[aria-pressed=true]{background:#ac3020}
+#status{min-height:32px;font-weight:600}small{display:block;margin:16px 0}#link{font-weight:bold;color:#00655e}
+ul{padding-left:22px}h2{font-size:21px}p{margin:10px 0}
+</style>
+<main>
+<header><h1>한글 점자 리더</h1><span id="link">연결 확인 중</span></header>
+<section><div><div id="pos">현재 글자</div><strong id="char">—</strong><div id="note"></div></div><div id="dots" aria-hidden="true"></div></section>
+<nav><button id="talk" aria-pressed="false">음성 안내 켜기</button><button id="mic" aria-pressed="false">마이크로 명령하기 (M)</button><button id="help">사용법 듣기</button></nav>
+<p id="status" role="status">음성 안내를 켜면 현재 점자의 원래 글자를 읽어요.</p>
+<nav id="keys"><button data-c="capture">촬영</button><button data-c="prev">이전</button><button data-c="next">다음</button><button data-c="reset">처음</button><button data-c="repeat">다시</button><button data-c="auto_start">자동 읽기</button><button data-c="auto_stop">정지</button></nav>
+<h2>기기 버튼 사용법</h2>
+<ul><li>노랑은 촬영, 초록은 처음으로 이동</li><li>빨강은 다음, 파랑은 이전 점자</li><li>빨강을 1초 이상 누르면 자동 읽기 시작 또는 정지</li><li>자동 읽기 중에는 빨강으로 빠르게, 파랑으로 느리게</li></ul>
+<p>마이크를 한 번 누르고 위 명령 중 하나를 말하세요. “도움말”로 안내를 다시 들을 수 있어요. 음성으로 이동하면 자동 읽기가 멈춰요.</p>
+<small>한 글자가 여러 점자 칸이면 칸마다 같은 글자를 읽어요. 화면은 변환된 점자를 표시하며 실제 기기의 5번 점은 보정 중이에요.</small>
+<small>브라우저가 음성 인식에 마이크 녹음과 합성에 낭독할 글자를 외부 서버로 보낼 수 있어요. 민감한 문서는 주의해 주세요.</small>
+</main>
+<script>
+const $=id=>document.getElementById(id), synth=window.speechSynthesis
+const guide='노란 버튼은 촬영, 빨간 버튼은 다음, 파란 버튼은 이전, 초록 버튼은 처음입니다. 빨간 버튼을 길게 누르면 자동 읽기를 시작하거나 멈춥니다. 자동 읽기 중 빨강은 빠르게, 파랑은 느리게 합니다.'
+const info=t=>$('status').textContent=t
+let enabled=false,listening=false,current=null,online=false
+const marks={' ':'띄어쓰기','.':'마침표',',':'쉼표',':':'쌍점','?':'물음표','!':'느낌표','(':'괄호 열기',')':'괄호 닫기','-':'붙임표','0':'영','1':'일','2':'이','3':'삼','4':'사','5':'오','6':'육','7':'칠','8':'팔','9':'구'}
+function say(t){
+ if(!synth){info('이 브라우저는 음성 합성을 지원하지 않아요.');return}
+ if(listening||!t)return
+ synth.cancel()
+ const u=new SpeechSynthesisUtterance(t)
+ u.lang='ko-KR'
+ const voices=synth.getVoices().filter(v=>v.lang.startsWith('ko'))
+ if(voices.length)u.voice=voices.find(v=>v.localService)||voices[0]
+ u.onerror=e=>{if(!['interrupted','canceled'].includes(e.error))info('한국어 음성을 확인하세요. '+e.error)}
+ synth.speak(u)
+}
+$('talk').onclick=()=>{
+ enabled=!enabled
+ $('talk').setAttribute('aria-pressed',enabled)
+ $('talk').textContent=enabled?'음성 안내 끄기':'음성 안내 켜기'
+ info(enabled?'음성 안내 중':'음성 안내 꺼짐')
+ if(enabled)say(guide+' '+(current?.spoken||''));else synth?.cancel()
+}
+$('help').onclick=()=>say(guide)
+function render(s){
+ const label=marks[s.char]||s.char
+ s.spoken=s.message==='자동 읽기 시작'?s.message+'. '+label:s.message||label
+ current=s
+ $('pos').textContent=s.index?(s.auto?'자동 · ':'')+s.index+' / '+s.count+' 칸':'한글 점자'
+ $('char').textContent=s.char===' '?'공백':s.char||'—'
+ $('note').textContent=[s.message,s.dots.length?s.dots.join(', ')+'번 점':''].filter(Boolean).join(' · ')
+ $('dots').replaceChildren(...[1,4,2,5,3,6].map(n=>{const d=document.createElement('i');if(s.dots.includes(n))d.className='up';return d}))
+ if(enabled)say(s.spoken)
+}
+const headers={'X-Panel':'1'}
+async function poll(){
+ try{
+  const r=await fetch('/state',{headers,signal:AbortSignal.timeout(2500)})
+  if(!r.ok)throw Error()
+  const s=await r.json()
+  if(!online||s.seq!==current?.seq)render(s)
+  online=true;$('link').textContent='기기 연결됨'
+ }catch{if(online&&enabled)say('연결이 끊겼습니다');online=false;$('link').textContent='연결 끊김 · 재시도 중'}
+ setTimeout(poll,220)
+}
+poll()
+async function send(cmd){
+ if(!online){info('기기 연결을 확인해 주세요.');return}
+ try{
+  const r=await fetch('/'+cmd,{method:'POST',headers})
+  if(!r.ok)throw Error()
+ }catch{info('명령을 처리하지 못했어요. 촬영이 끝난 후 다시 시도하세요.')}
+}
+const commands=new Map([['처음으로','reset'],['다시읽기','repeat'],['멈춰','auto_stop'],['자동읽기시작','auto_start'],['자동읽기정지','auto_stop'],['촬영하기','capture']])
+for(const b of document.querySelectorAll('[data-c]')){
+ commands.set(b.textContent.replaceAll(' ',''),b.dataset.c)
+ b.onclick=()=>send(b.dataset.c)
+}
+function dispatch(text){
+ const key=text.replace(/[\s.?!,]/g,'')
+ info('들은 말 · '+text)
+ if(key==='도움말')say(guide)
+ else if(commands.has(key))send(commands.get(key))
+ else {info('명령을 이해하지 못했어요. '+text);say('다시 말해 주세요')}
+}
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition
+let rec
+$('mic').onclick=()=>{
+ if(listening){rec.abort();return}
+ if(!SR){info('음성 인식이 지원되지 않아요. Chrome에서 열어 주세요.');return}
+ synth?.cancel()
+ rec=new SR();rec.lang='ko-KR';rec.continuous=false;rec.interimResults=false
+ let heard='',error=''
+ rec.onstart=()=>info('듣고 있어요. 한 가지 명령을 말하세요.')
+ rec.onresult=e=>{heard=e.results[0][0].transcript}
+ rec.onerror=e=>{error=e.error}
+ function finish(){
+  listening=false;$('mic').setAttribute('aria-pressed','false')
+  if(error||!heard)info('마이크 입력 종료 · '+(error||'다시 시도하세요'))
+  else dispatch(heard)
+ }
+ rec.onend=finish
+ listening=true;$('mic').setAttribute('aria-pressed','true')
+ try{rec.start()}catch{error='마이크 권한을 확인하세요';finish()}
+}
+document.addEventListener('keydown',e=>{if(e.code==='KeyM'&&!e.repeat&&!e.ctrlKey&&!e.altKey&&!e.metaKey)$('mic').click()})
+</script></html>

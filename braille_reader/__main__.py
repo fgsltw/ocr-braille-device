@@ -12,6 +12,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import queue
 import sys
 
@@ -55,13 +56,24 @@ def main(argv: list[str] | None = None) -> int:
         source = CameraOcrSource()
     controls = KeyboardControls(events) if args.keyboard else GpioControls(events)
 
+    panel = None
     try:
         abbreviations = config.BRAILLE_ABBREVIATIONS and not args.no_abbrev
-        App(display, source, events, abbreviations).run()
+        app = App(display, source, events, abbreviations)
+        if os.getenv("BRAILLE_VOICE") == "1":
+            from .voice import VoicePanel
+            try:
+                panel = app.voice = VoicePanel(events)
+                print("[음성] 127.0.0.1:8765")
+            except OSError as exc:
+                print(f"[음성] 패널 없이 계속합니다. {exc}")
+        app.run()
     except KeyboardInterrupt:
         pass
     finally:
         print("[종료] 돌기를 내리고 장치를 해제합니다.")
+        if panel:
+            panel.close()
         controls.close()
         source.close()
         display.close()

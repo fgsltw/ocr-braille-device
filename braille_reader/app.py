@@ -19,6 +19,7 @@ class App:
                  abbreviations: bool = True,
                  intervals: list[float] | None = None,
                  start_level: int | None = None) -> None:
+        self.voice = None
         self.display = display
         self.abbreviations = abbreviations
         self.source = source
@@ -50,12 +51,29 @@ class App:
                 return
             self.handle(event)
 
+    def announce(self, message="", clear=False):
+        if self.voice:
+            self.voice.update(message, None if clear else self.nav, self.auto)
+
     def handle(self, event: str) -> None:
+        if event == "auto_stop":
+            self.stop_auto(quiet=True)
+            self.announce("자동 읽기 정지")
+            return
+        if event == "auto_start":
+            if self.auto:
+                self.announce("이미 자동 읽기 중입니다")
+                return
+            event = "auto_toggle"
+        if event.startswith("voice_"):
+            event = event[6:]
+            self.stop_auto(quiet=True)
         if event == "capture":
             self.stop_auto(quiet=True)
             self.capture()
             return
         if self.nav.empty:
+            self.announce("먼저 촬영하세요", clear=True)
             print("[안내] 아직 읽은 문서가 없습니다. 먼저 촬영하세요.")
             return
         if event == "auto_toggle":
@@ -82,6 +100,7 @@ class App:
         if moved:
             self.show_current()
         else:
+            self.announce("더 이상 이동할 수 없습니다")
             print("[끝] 더 이상 이동할 셀이 없습니다.")
             self.display.end_signal(self.nav.current.mask)
 
@@ -92,12 +111,15 @@ class App:
             self.show_current()
         self.auto = True
         self._restart_timer()
+        self.announce("자동 읽기 시작")
         print(f"[자동 읽기] 시작 — 셀당 {self.interval}초 ({self.level + 1}/{len(self.intervals)}단계)")
 
     def stop_auto(self, quiet: bool = False) -> None:
-        if self.auto and not quiet:
-            print("[자동 읽기] 정지")
+        was_auto = self.auto
         self.auto = False
+        if was_auto and not quiet:
+            self.announce("자동 읽기 정지")
+            print("[자동 읽기] 정지")
 
     def handle_auto(self, event: str) -> None:
         if event == "next":
@@ -115,12 +137,14 @@ class App:
     def change_speed(self, step: int) -> None:
         new_level = self.level + step
         if not 0 <= new_level < len(self.intervals):
+            self.announce("속도 한계입니다")
             print("[자동 읽기] 더 이상 바꿀 수 없는 속도입니다.")
             self.display.end_signal(self.nav.current.mask)
             return
         self.level = new_level
         self._restart_timer()
         word = "빠르게" if step > 0 else "느리게"
+        self.announce(word)
         print(f"[자동 읽기] {word} — 셀당 {self.interval}초 ({self.level + 1}/{len(self.intervals)}단계)")
 
     def auto_step(self) -> None:
@@ -132,17 +156,20 @@ class App:
             print("[자동 읽기] 마지막 셀입니다. 자동 읽기를 멈춥니다.")
             self.display.end_signal(self.nav.current.mask)
             self.stop_auto(quiet=True)
+            self.announce("마지막입니다. 자동 읽기 정지")
 
     def _restart_timer(self) -> None:
         self._deadline = time.monotonic() + self.interval
 
     # ── 촬영 / 출력 ────────────────────────────────────────
     def capture(self) -> None:
+        self.announce("촬영 중", clear=True)
         print("[촬영] 문서를 읽는 중...")
         self.display.clear()
         try:
             text = self.source.read_text()
         except Exception as e:
+            self.announce("촬영 실패. 다시 찍어 주세요", clear=True)
             print(f"[오류] 촬영/OCR 실패: {e}")
             self.display.error_signal()
             return
@@ -154,6 +181,7 @@ class App:
         if result.skipped:
             print(f"[건너뜀] 지원하지 않는 문자: {''.join(result.skipped)!r}")
         if not result.cells:
+            self.announce("글자를 읽지 못했습니다", clear=True)
             print("[오류] 읽을 수 있는 한글이 없습니다.")
             self.display.error_signal()
             return
@@ -166,6 +194,7 @@ class App:
         print(f"[{self.nav.index + 1}/{len(self.nav.cells)}] {cell.unicode}  "
               f"점 {cell.raised or '없음(띄어쓰기)'}  ← {cell.source}")
         self.display.show(cell.mask)
+        self.announce()
 
     def _drain_events(self) -> None:
         try:
