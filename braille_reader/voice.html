@@ -253,7 +253,7 @@ function stop(){
  $('auto').textContent='자동 읽기';$('state').textContent='직접 읽기'
  $('red').lastChild.nodeValue='다음 →';$('blue').lastChild.nodeValue='← 이전'
 }
-function show(force=false,finished=false){
+function show(force=false,finished=false,quiet=false){
  if(mode!=="read")syncCell()
  if(mode==='read'){
  $('backCell').disabled=index<=0
@@ -274,10 +274,10 @@ function show(force=false,finished=false){
  $('part').textContent=c?.n>1?'글자 안에서 '+c.k+' / '+c.n:''
  $('bar').style.width=(c?(index+1)*100/cells.length:0)+'%'
  let raised=[]
- $('dots').replaceChildren(...[1,4,2,5,3,6].map(n=>{let el=document.createElement('i');el.textContent=n;if(c?.mask&(1<<(n-1))){el.className='on';raised.push(n)}return el}))
+ $('dots').replaceChildren(...[1,4,2,5,3,6].map(n=>{let el=document.createElement('i');el.textContent=n;if(!finished&&c?.mask&(1<<(n-1))){el.className='on';raised.push(n)}return el}))
  $('raised').textContent=raised.length?raised.sort().join(' · ')+'번 점':c?'올라온 점 없음':'문장을 입력하세요'
  if(finished){$('raised').textContent='모든 점 내림';msg('읽기 완료');return}
- if(c&&mode!=='test'){const s=marks[c.label]||c.label;msg((index+1)+'번째 칸 · '+s+' · '+$('raised').textContent);describe(c,s,force)}
+ if(!quiet&&c&&mode!=='test'){const s=marks[c.label]||c.label;msg((index+1)+'번째 칸 · '+s+' · '+$('raised').textContent);describe(c,s,force)}
 }
 function jump(i){if(mode==='read'&&linked)return sendPi(i===0?'reset':i<index?'prev':i>index?'next':'repeat');stop();if(mode==='learn'&&i===cells.length)return $('nextUnit').click();if(i<0||i>=cells.length)return announce(!cells.length?'먼저 문장을 입력하세요':i<0?'첫 칸입니다':'마지막 칸입니다');index=i;show()}
 function load(quiet=false){
@@ -293,16 +293,18 @@ function load(quiet=false){
  count();if(quiet!==true)show();if(!cells.length&&$('entry').value)announce('한글이나 숫자를 입력하세요')
 }
 function count(){$('count').textContent=$('entry').value.length+' / 300'}
-function start(){
+function start(resume=false){
  if(mode==='read'&&linked)return sendPi('auto_start')
  if(!cells.length)return announce('문장을 입력하세요')
  stop();if(index===cells.length-1)index=0
+ else if(mode==='read'&&resume===true&&cells[index].sentence)index++
  $('pause').textContent='일시 정지';$('auto').textContent='정지';$('state').textContent='자동 읽기 · '+$('speed').value
  $('red').lastChild.nodeValue='빠르게';$('blue').lastChild.nodeValue='느리게'
  show()
+ if(mode==='read'&&cells[index].sentence)return
  timer=setInterval(()=>{if((enabled||mode==='read')&&(phraseBusy||tts?.speaking||tts?.pending))return;if(index+1===cells.length){stop();announce('마지막 칸입니다');return}index++;show()},parseFloat($('speed').value)*1000)
 }
-function toggle(){if(mode==="read"&&linked)return sendPi(piAuto?"auto_stop":"auto_start");if(timer){stop();announce('자동 읽기 정지')}else start()}
+function toggle(){if(mode==="read"&&linked)return sendPi(piAuto?"auto_stop":"auto_start");if(timer){stop();announce('자동 읽기 정지')}else start(true)}
 function move(d){
  if(!timer)return jump(index+d)
  let s=$('speed');s.selectedIndex=Math.max(0,Math.min(s.length-1,s.selectedIndex+d));start()
@@ -395,7 +397,14 @@ function lesson(){
 }
 function dotsText(mask){return [1,2,3,4,5,6].filter(n=>mask&1<<(n-1)).map(n=>n+'번').join(', ')+' 점'}
 function describe(c,s,force){
- if(mode==='read'){if(!coaching||force){if(c.sentence)readPhrase(c.sentence,s);else say(s,true)}return}
+ if(mode==='read'){
+ if(!linked&&!coaching&&c.sentence){
+ stop()
+ return narrateBoundary(c.sentence,index+1===cells.length,true)
+ }
+ if(!coaching||force){if(c.sentence)readPhrase(c.sentence,s);else say(s,true)}
+ return
+ }
  let level=$('detail').selectedIndex
  if(level===2&&!force)return
  if(mode==='learn'&&!unit)s=pointLine(index)
@@ -494,6 +503,9 @@ function currentPrompt(){
 function speakTurn(text){
  const id=resetTurn()
  msg(mode==='learn'?text:'안내 중')
+ if(!linked&&mode==='read'&&text?.phrase&&text.lead){
+ return narrateBoundary(text.phrase,index+1===cells.length,true)
+ }
  if(typeof text==='object')return readPhrase(text.phrase,text.lead,()=>{
   if(id===serial)pauseId=setTimeout(()=>hearTurn(id),350)
  })
@@ -638,6 +650,7 @@ function quizVoice(k){
 }
 function cameraMessage(t){if(coaching)speakTurn(t);else announce(t)}
 function readVoice(k){
+ if(['다음문장','계속해','계속읽어줘'].includes(k))k='계속'
  if(['촬영','카메라','찍어','찍어줘','사진찍어','다시촬영'].includes(k))return capturePi()
  if(['입력','문장입력','직접입력'].includes(k)){editBook();return speakTurn('문장을 입력하고 엔터를 눌러 주세요.')}
  if(linked&&cells.length){
@@ -648,7 +661,11 @@ function readVoice(k){
  if(['전체읽기','문장듣기','읽어줘','읽어','읽기'].includes(k)){
  autoLesson=false;if(linked&&piAuto)sendPi('auto_stop');return speakTurn({phrase:readingText})
  }
- if(['자동읽기','계속','시작'].includes(k)){autoLesson=true;return speakTurn(currentPrompt())}
+ if(['자동읽기','계속','시작'].includes(k)){
+ autoLesson=true
+ if(cells[index]?.sentence&&index+1<cells.length)return advance()
+ return speakTurn(currentPrompt())
+ }
  if(k==='다음'||k==='다음칸')return advance()
  if(k==='처음'||k==='처음부터')index=0
  else if(k==='이전'||k==='이전칸')index=Math.max(0,index-1)
@@ -677,7 +694,7 @@ function finishRequest(){
 function leaveBook(){
  finishRequest()
  $('whole').hidden=true
- bookToken++;continueId++
+ bookToken++;ending=null
  if(mode==='read'&&linked&&piAuto)sendPi('auto_stop')
  clearTimeout(watch);watch=0;seq=version=-1;pending=piAuto=waiting=false
  $('reading').hidden=true
@@ -717,7 +734,6 @@ async function requestPi(path,body){
  return r.json()
 }
 async function sendPi(cmd,body){
- continueId++
  if(!linked)return
  try{
  if(cmd==='capture'||cmd==='text'){
@@ -732,6 +748,31 @@ async function sendPi(cmd,body){
  }
  await requestPi(cmd,body)
  }catch{if(cmd==='capture'||cmd==='text')finishRequest();if(mode==='read')inform('장치에 요청하지 못했어요. 연결을 확인해 주세요.')}
+}
+// 마지막 칸의 촉각 출력과 문장 낭독은 서로 다른 시점에 끝난다.
+let ending=null
+function completeBook(){
+ if(!ending?.lowered||!ending.spoken)return
+ ending=null
+ inform('독서를 마쳤습니다.')
+}
+function narrateBoundary(sentence,last,lowered=false){
+ const id=resetTurn(), at=index, book=version
+ autoLesson=false
+ idle=0
+ ending=last?{lowered,spoken:false}:null
+ const done=()=>{
+  if(id!==serial||mode!=='read'||book!==version||index!==at)return
+  if(last){
+   if(!linked)show(false,true)
+   if(ending){ending.spoken=true;completeBook()}
+   return
+  }
+  inform(coaching?'다음 문장을 읽으려면 계속이라고 말씀해 주세요.':'다음 문장을 읽으려면 재생을 누르거나 이 번 버튼을 길게 눌러 주세요.')
+ }
+ if(!tts||rec)return done()
+ const label=cells[index].label
+ readPhrase(sentence,marks[label]||label,done)
 }
 async function pollPi(){
  const token=++bookToken
@@ -752,6 +793,7 @@ async function pollPi(){
  seq=s.seq;version=s.version;piAuto=s.auto
  $('pause').textContent=s.auto?'일시 정지':'재생'
  if(!s.count){
+ ending=null
  cells=[];index=0;show();$('reading').hidden=true
  if(s.guide)buttonGuide(s.guide)
  else if(s.message==='촬영 중'){waiting=true;announceCapture()}
@@ -764,37 +806,38 @@ async function pollPi(){
  index=s.index-1;Object.assign(cells[index],{label:s.char,mask:s.dots.reduce((m,n)=>m|(1<<(n-1)),0)})
  $('reading').hidden=false
  if(s.finished){
- // 한 칸 문서가 촬영 안내 중 끝났더라도 처음 도착한 글자는 읽는다.
- if(fresh&&waiting&&s.count===1){
- if(coaching)speakTurn(currentPrompt());else say(marks[s.char]||s.char,true)
- }
  show(false,true)
  if(s.guide)buttonGuide(s.guide)
+ else if(ending){ending.lowered=true;completeBook()}
+ else if(moved&&(!first||waiting)){
+ narrateBoundary(cells[index].sentence||readingText,true,true)
+ }
  if(fresh)finishRequest()
  }else if(s.guide){
  if(moved)show()
  if(fresh)finishRequest()
  buttonGuide(s.guide)
  }else if(moved||!s.message){
- const sentence=cells[index].sentence
- if(sentence&&s.auto&&moved&&index+1<s.count)sendPi('auto_stop')
+ ending=null
+ const last=index+1===s.count
+ const sentence=cells[index].sentence||(last?readingText:'')
+ if(sentence){
+ if(!last&&s.auto)sendPi('auto_stop')
+ show(false,false,true)
+ narrateBoundary(sentence,last)
+ }else{
  show();if(coaching)speakTurn(currentPrompt())
- if(sentence&&s.auto&&index+1<s.count&&!coaching){
- const at=index,holdId=continueId
- const resume=()=>{if(continueId!==holdId||mode!=='read'||index!==at||version!==s.version)return
- if(phraseBusy)setTimeout(resume,150);else if(!piAuto)sendPi('auto_start')}
- setTimeout(resume,450)
  }
  }
  else if(s.message&&!s.auto&&s.message!=='자동 읽기 정지')inform(s.message)
- if(!s.finished&&!s.guide&&fresh&&(!first||pending)&&!s.auto&&s.count>1)sendPi('auto_start')
+ if(!s.finished&&!s.guide&&fresh&&(!first||pending)&&!s.auto&&s.count>1&&!cells[index].sentence)sendPi('auto_start')
  if(fresh&&(!first||s.count))finishRequest()
  }
  }
  }catch{if(mode==='read'&&token===bookToken)$('connection').textContent='장치 연결을 확인해 주세요.'}
  if(mode==='read'&&token===bookToken)watch=setTimeout(pollPi,250)
 }
-let bookToken=0,continueId=0
+let bookToken=0
 $('typeText').onclick=()=>{if($('editor').hidden)editBook();else{$('editor').hidden=true;$('typeText').setAttribute('aria-expanded',false)}}
 $('camera').onclick=capturePi
 $('load').onclick=submitText
@@ -830,7 +873,7 @@ let sending=false,queued=false,reportTimer=0
 function buttonGuide(key){
  if(rec){rec.abort();rec=null;for(const id of ['dict','mic','answer'])$(id).setAttribute('aria-pressed',false)}
  autoLesson=false
- if(mode==='read')continueId++
+ if(mode==='read')ending=null
  if(timer)stop()
  if(key==='help'){
  const tips={
