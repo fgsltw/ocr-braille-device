@@ -656,9 +656,21 @@ function readVoice(k){
 }
 const linked=typeof location!=='undefined'&&location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)
 let piAuto=false,watch=0,seq=-1,version=-1,readingText='',pending=false,waiting=false
-let readTimeout
+let readTimeout,captureNotice=null
+function announceCapture(){
+ msg('촬영 중')
+ if(captureNotice)return
+ resetTurn()
+ if(rec){rec.abort();rec=null;for(const id of ['dict','mic'])$(id).setAttribute('aria-pressed',false)}
+ if(!tts)return
+ const notice=captureNotice={until:Date.now()+6000}
+ const u=speech('촬영 중입니다. 잠시만 기다려 주세요.')
+ u.onend=u.onerror=()=>{notice.until=0}
+ tts.speak(u)
+}
 function finishRequest(){
  clearTimeout(readTimeout)
+ captureNotice=null
  pending=waiting=false
 }
 function leaveBook(){
@@ -710,7 +722,8 @@ async function sendPi(cmd,body){
  if(cmd==='capture'||cmd==='text'){
  if(pending)return
  pending=waiting=true
- msg(cmd==='capture'?'촬영 중':'변환 중');cancelSpeech()
+ if(cmd==='capture')announceCapture()
+ else{msg('변환 중');cancelSpeech()}
  readTimeout=setTimeout(()=>{
   finishRequest()
   if(mode==='read')inform('처리가 지연되고 있어요. 장치 상태를 확인한 뒤 다시 시도해 주세요.')
@@ -726,6 +739,11 @@ async function pollPi(){
  if(mode!=='read'||token!==bookToken)return
  if(s.version===undefined)throw Error()
  $('connection').textContent='라즈베리파이 연결됨'
+ // 첫 글자가 안내를 끊지 않도록 안내 종료 후 최신 결과를 읽는다.
+ if(s.count&&s.version!==version&&captureNotice?.until>Date.now()){
+ watch=setTimeout(pollPi,200)
+ return
+ }
  if(seq!==s.seq){
  const fresh=version!==s.version
  const moved=fresh||index!==s.index-1||!cells.length
@@ -735,7 +753,7 @@ async function pollPi(){
  if(!s.count){
  cells=[];index=0;show();$('reading').hidden=true
  if(s.guide)buttonGuide(s.guide)
- else if(s.message==='촬영 중'){waiting=true;msg(s.message)}
+ else if(s.message==='촬영 중'){waiting=true;announceCapture()}
  else if(!first||waiting){finishRequest();readingText='';inform(s.message)}
  }else{
  if(fresh||cells.length!==s.count){
