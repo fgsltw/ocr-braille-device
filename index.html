@@ -1,0 +1,949 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>점점</title>
+<style>
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&display=swap');
+
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#162e32;font:17px/1.5 "Malgun Gothic",sans-serif;letter-spacing:-.035em}main{max-width:1100px;margin:auto;padding:22px 28px}header,.row,.between,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.between{justify-content:space-between}header{margin-bottom:22px}h1,h2,p{margin:0}h1{font-size:24px}h2{font-size:18px}.logo{color:#007468;font-size:32px;line-height:1}.tag,small{font-size:14px;color:#4c6263}.tag{font-weight:bold}button,textarea,select{font:inherit;color:inherit;letter-spacing:inherit;border:1px solid #cbd6d3;background:white;border-radius:12px;padding:10px 14px}button{cursor:pointer;font-weight:700;min-height:48px}button:hover{box-shadow:0 0 0 2px #70b7a7}button:active{transform:translateY(1px)}:focus-visible{outline:4px solid #ed8e2b;outline-offset:3px}.primary,button[aria-pressed=true]{background:#00675d;color:white;border-color:#00675d}.card{background:white;border-radius:22px;padding:23px;border:1px solid #dde2dc}.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:18px}textarea{resize:vertical;width:100%;background:#fafbf8;font-size:23px;line-height:1.55;padding:16px;margin:14px 0 9px;display:block}.actions button{flex:1;white-space:nowrap}.screen{background:#123c40;color:white;border-radius:22px;padding:24px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}.screen .between{color:#bde7dd;font-size:16px}.center{display:flex;align-items:center;justify-content:space-evenly;gap:20px;min-height:195px}.char{font-size:clamp(58px,7vw,88px);font-weight:bold;line-height:1.15;word-break:break-all}.char.long{font-size:38px}#dots{display:grid;grid-template-columns:repeat(2,43px);gap:14px 22px}i{width:43px;height:43px;display:grid;place-items:center;background:#204e51;border:1px solid #548083;border-radius:50%;font-style:normal;font-size:16px;color:#d5e4e2}.on{background:#96f0cc;color:#093d38;border-color:#96f0cc;font-weight:800;box-shadow:0 3px 0 #56a592}#rail{height:5px;background:#346064;border-radius:6px;margin-top:18px}#bar{height:100%;background:#96f0cc;border-radius:6px}#warn{color:#9e4024;font-size:15px}.strip{overflow-x:auto;display:flex;gap:6px;padding:8px 4px;margin:10px -4px 0}.strip button{flex:none;display:grid;padding:3px 10px;min-width:50px;font-size:27px;line-height:1.35}.strip span{font-size:14px}.strip .active{background:#d5f5e9;color:#074d45;border:2px solid #007467;padding:2px 9px}article{margin-top:17px}nav{display:grid;grid-template-columns:repeat(4,1fr);margin:15px 0}nav button{display:flex;align-items:center;justify-content:center;gap:10px;padding:13px 6px}b.dot{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 -3px 1px #0002;background:var(--c)}.row.tight{gap:8px}.tight button,.tight select{font-size:16px}.notice{margin-top:12px;font-size:16px;color:#165e57;min-height:24px}summary{cursor:pointer;font-weight:bold}details{padding:16px 4px;font-size:16px}details p{margin-top:10px}#mic,#dict{display:inline-flex;align-items:center;justify-content:center;gap:7px}svg{width:20px;height:20px}select{max-width:100%}#voice{max-width:220px}#state{font-weight:bold}#notice{overflow-wrap:anywhere}
+@media(max-width:790px){main{padding:14px}.grid{grid-template-columns:1fr}.card,.screen{padding:17px}nav{grid-template-columns:1fr 1fr;gap:8px}.center{min-height:175px}header{margin-bottom:14px}textarea{font-size:20px}.tag{display:none}.tight{gap:6px}.row{gap:8px}button{padding:9px 11px}.actions button{font-size:16px}#dots{gap:10px 16px}}
+[hidden]{display:none!important}.grid>*{min-width:0}.tabs{display:flex;gap:6px;background:#e4e9e3;border-radius:16px;padding:5px;margin-bottom:18px}.tabs button{flex:1;border:none;background:transparent;padding:8px}.tabs [aria-pressed=true]{background:#00675d}#study,#quiz{display:grid;gap:14px;align-content:center}#title{font-size:27px}#choices button{font-size:25px;flex:1}#hint,#feedback{background:#edf6ef;padding:13px;border-radius:12px}video{width:100%;max-height:240px}input{max-width:100%}button:disabled{opacity:.65;cursor:default}#stats{margin:16px 0;font-weight:bold;color:#22534d}#level{width:100%}.screen{min-height:305px}
+.sr,.notice.quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+main{max-width:990px;padding-top:30px}.tabs{margin-bottom:20px}#study{gap:22px}#hint{background:none;padding:0;line-height:1.8;font-size:19px;word-break:keep-all}
+#level{font-weight:bold;font-size:19px}#controls{padding:14px 20px;margin-bottom:16px}nav{margin:0}#strip{margin-top:6px}details{border-top:1px solid #ccd7d2}details[open]>:not(summary){margin-top:14px}
+#nextUnit{color:#00675d;background:#e3f5ee}#ocrStatus{display:block;margin:10px 0}#notice:empty{display:none}.notice{margin:8px 0 12px}#study .row{flex-wrap:nowrap}#nextUnit{white-space:nowrap}
+@media(max-width:790px){main{padding:14px}#study{gap:12px}#hint{font-size:16px}.screen{min-height:230px}.center{min-height:152px}#dots{gap:7px 16px}#controls{padding:10px}nav{grid-template-columns:repeat(4,1fr)}nav button{font-size:15px;padding:6px 2px}header .tight{width:100%}header button{flex:auto}#level{font-size:17px}}
+:root{--green:#569a43;--rule:#ddd;--paper:#f4f4f4}
+body{background:white;color:black;font:18px/1.6 "Roboto Condensed","Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;letter-spacing:-.04em}
+main{max-width:1200px;padding:0 4% 48px}
+header{min-height:94px;margin:0;border-bottom:1px solid var(--rule)}
+h1{font-size:30px;letter-spacing:-1.2px}.logo{color:var(--green);font-size:40px}
+button,select,textarea,.card,.screen,.tabs,.tabs button,#rail,#hint,#feedback,#dots i,#nextUnit{border-radius:0;box-shadow:none}
+button,select,textarea{border:1px solid var(--rule);padding:10px 20px;min-height:52px;font-weight:600}
+button{transition:background-color .3s linear,color .3s linear,border-color .3s linear}
+.primary,button[aria-pressed=true],#nextUnit{background:var(--green);border-color:var(--green);color:black}
+#nextUnit{background:white;border:2px solid black;flex:none;min-width:174px}
+button:hover:not(:disabled),#nextUnit:hover{background:black;color:white;border-color:black;box-shadow:none}
+:focus-visible{outline:3px solid black;outline-offset:4px}
+.tabs{margin:0 0 34px;padding:0;background:white;gap:40px;border-bottom:1px solid var(--rule)}
+.tabs button,.tabs button:hover:not(:disabled),.tabs [aria-pressed=true]{position:relative;flex:none;font-size:20px;padding:18px 2px;background:white;color:#555;font-weight:500}
+.tabs button:after{content:'';position:absolute;bottom:-1px;left:0;width:0;height:4px;background:var(--green);transition:width .3s linear}
+.tabs button[aria-pressed=true],.tabs button:hover:not(:disabled){color:black;font-weight:750}
+.tabs button[aria-pressed=true]:after,.tabs button:hover:after{width:100%}
+.grid{grid-template-columns: .92fr 1.12fr;gap:5%;align-items:stretch}
+.card{border:0;padding:0}#level,select,textarea{background:var(--paper);border:0;font-weight:500}
+#level{font-size:18px;height:60px}#study{gap:17px;padding:12px 0}
+#title.sr{position:static;clip-path:none;width:auto;height:auto;white-space:normal;font-size:30px;letter-spacing:-1.2px;line-height:1.4}
+#hint{font-size:18px;color:#444;line-height:1.65}#feedback{background:var(--paper)}
+.screen{background:#000;min-height:340px;padding:28px 34px;isolation:isolate}
+.screen:before{content:'';position:absolute;inset:0;z-index:-1;background:radial-gradient(circle,#fff3 1px,transparent 1.5px) 0 0/15px 15px;mask-image:linear-gradient(120deg,#000,transparent 40%,transparent 70%,#000)}
+.screen .between{color:white;font-size:18px}.char{font-size:clamp(68px,7vw,94px);letter-spacing:-.055em}
+#dots{gap:12px 23px}#dots i{border-radius:50%;width:48px;height:48px;color:white;background:black;border:2px solid #777;font-weight:500}
+#dots i.on{background:var(--green);color:black;border-color:var(--green);font-weight:800;font-size:20px}
+#rail{background:#444;height:3px}#bar{background:var(--green)}
+#controls{padding:0;margin:26px 0 12px}nav{gap:0;margin:0}nav button{border-color:var(--rule);min-height:60px}
+nav button+button{border-left:0}#blue{border-top-left-radius:30px}#red{border-bottom-right-radius:30px}
+#strip{gap:0;padding:6px 4px;margin-top:12px}.strip button{border:0;border-bottom:2px solid var(--rule);padding:6px 14px;min-width:60px}
+.strip .active{background:var(--paper);border:0;border-bottom:4px solid var(--green);color:black;padding:6px 14px 4px}
+.strip button:focus-visible{outline-offset:-3px;outline-color:var(--green)}
+small,.notice,#stats{color:#444}details{border-color:var(--rule);padding:16px 0}summary{font-size:18px;font-weight:600}
+@media(max-width:790px){
+main{padding:0 16px 28px}header{padding:16px 0;gap:14px}h1{font-size:24px}
+.tabs{gap:0;margin-bottom:18px}.tabs button{font-size:18px;flex:1;padding:12px 0}
+.grid{grid-template-columns:1fr;gap:16px}#study{padding:0;gap:10px}
+#title.sr{font-size:24px}#hint{font-size:16px}#level{height:50px}
+button,select,textarea{padding:9px 10px;font-size:16px}#nextUnit{min-width:0}
+.screen{min-height:260px;padding:18px}.screen .between{font-size:16px}
+#dots{gap:8px 16px}#dots i{width:40px;height:40px}.center{min-height:155px}
+#controls{margin-top:16px;padding:0}nav button{min-height:52px;padding:6px 0;font-size:15px}
+#blue{border-top-left-radius:20px}#red{border-bottom-right-radius:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{transition:none!important;animation:none!important}}
+
+main{max-width:800px;position:relative;padding:0 20px 30px}
+header{padding-right:110px;border:0}header h1{font-size:23px}
+#menu{border:0;padding:0}#menu>summary{position:absolute;right:20px;top:21px;padding:10px 8px;list-style:none}
+.panel{border-block:1px solid #ddd;padding-bottom:12px;margin-bottom:24px}
+.grid{display:flex;flex-direction:column;gap:20px}
+.screen{min-height:clamp(300px,49vh,480px);padding:28px 8%;background:#111}
+.screen:before{display:none}.screen .between{font-size:16px}
+.center{justify-content:center;gap:clamp(36px,12vw,130px)}
+#dots{grid-template-columns:repeat(2,54px);gap:15px 24px}#dots i{width:54px;height:54px}
+#rail{margin-top:10px}#controls{margin:14px 0}nav{grid-template-columns:repeat(3,1fr)}
+#red,#blue{border-radius:0}#hint,#title.sr{display:none}
+#study{display:flex;flex-wrap:wrap}#level{flex:1;min-width:210px}
+#quiz,#book{order:1}#quiz{gap:10px}#quiz h2{display:none}
+#book textarea{font-size:18px}#strip{max-width:100%}
+@media(max-width:790px){header{flex-wrap:nowrap;padding-right:75px;min-height:80px}header .tight{width:auto}header .logo{display:none}header h1{font-size:20px}#menu>summary{top:16px;font-size:16px;padding:10px 0}#dots{grid-template-columns:repeat(2,39px);gap:10px 14px}#dots i{width:39px;height:39px}.char{font-size:52px}.center{gap:30px}main{padding-inline:14px}.screen{padding:22px}.screen .between{font-size:15px}}
+.tabs{border-top:1px solid #ddd;margin-bottom:18px}
+#quizNav{margin-top:14px}#quizNav button{padding-inline:3px}#video{margin-top:12px}#notice{font-size:16px}main{max-width:1040px;width:100%;padding-bottom:16px}
+#menu>.panel{position:absolute;top:80px;right:20px;width:min(440px,calc(100% - 40px));max-height:calc(100dvh - 102px);overflow:auto;overscroll-behavior:contain;background:#fff;padding:12px 22px;border:1px solid #bbb;z-index:10;margin:0}
+#menu[open]>summary{background:#f4f4f4}
+#study{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;margin:0 0 14px;padding:0}
+#study #level,#study #nextUnit{height:50px;min-height:50px;padding:6px 16px;width:100%;min-width:0}
+#study #nextUnit{border:1px solid #ddd;color:black;background:white}
+#study #nextUnit:hover{color:white;background:black}
+.tabs{justify-content:space-around;gap:0;margin-bottom:14px}
+.tabs button{flex:1;padding:12px 0}
+.screen{min-height:clamp(250px,calc(100dvh - 360px),540px)}
+@media(max-height:800px){
+header{min-height:70px;padding-block:8px}#menu>summary{top:10px}
+#menu>.panel{top:64px;max-height:calc(100dvh - 82px)}
+.tabs button{padding:6px 0;min-height:46px}
+.tabs,#study{margin-bottom:10px}
+.screen{min-height:clamp(228px,calc(100dvh - 310px),475px);padding-block:14px}
+.center{min-height:152px}#dots{gap:9px 20px}#dots i{width:44px;height:44px}
+#controls,#quizNav{margin:10px 0}nav button{min-height:50px}
+}
+@media(max-width:600px){
+#study{gap:6px}#study #level,#study #nextUnit{font-size:15px;padding:5px 7px}
+#menu>.panel{right:14px;width:calc(100% - 28px);padding:10px 14px}
+}
+html{scrollbar-gutter:stable}
+main>.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;position:sticky;top:0;z-index:4;background:white}
+main>.tabs>button,main>.tabs>button:is(:hover,:active,[aria-pressed=true]):not(:disabled){
+ width:100%;min-width:0;height:clamp(48px,7vh,64px);min-height:0;padding:0;border:0;transform:none;transition:none;
+ font-weight:650;line-height:1.3;white-space:nowrap
+}
+main>.tabs>button:after,main>.tabs>button:hover:after{width:0;transition:none}
+main>.tabs>button[aria-pressed=true]:after{left:25%;width:50%}
+main>.tabs>button:focus-visible{outline-offset:-4px}
+#coach{min-width:7em}
+@media(max-width:480px){#coach{min-width:5.5em}}
+#range{width:100%;margin-bottom:12px;height:50px;padding:6px 16px}#feedback{overflow-wrap:anywhere}.char.long{font-size:clamp(18px,3vw,32px);max-width:48%}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px}#book{margin-bottom:10px}#reading{margin:14px 0 0;grid-template-columns:repeat(3,minmax(0,1fr))}#reading button{padding-inline:2px;border-radius:0}#reading button:disabled{opacity:.5}#connection:empty{display:none}.inputs button{height:50px;min-height:50px}#book textarea{margin:8px 0;padding:8px 12px}#connection{display:block;margin:5px 0}#editor .between{justify-content:flex-end;gap:6px}#editor button,.inputs button{padding:8px;font-size:16px}
+.brand-title{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand-braille{color:var(--green);font-size:1em;line-height:1;letter-spacing:0}
+@media(max-width:420px){.brand-title{gap:4px}.brand-braille{font-size:.85em}}
+</style>
+<main>
+<header><div class="row"><h1 class="brand-title">점점<span class="brand-braille" aria-hidden="true">⠨⠎⠢⠨⠎⠢</span></h1></div><div class="row tight"><button id="coach" class="primary" aria-pressed="false" aria-describedby="how">음성 학습</button></div></header><div class="tabs" role="group" aria-label="활동 선택"><button id="learn">점자 학습</button><button id="test">퀴즈</button><button id="read">독서</button></div><details id="menu"><summary>☰　메뉴</summary><div class="panel">
+<div class="card" id="quiz" hidden>
+<p id="feedback"></p>
+<div class="row" id="choices"></div>
+<button id="review">틀린 글자 복습</button></div>
+<details id="extra"><summary>읽기 도구</summary><div id="strip" class="strip" aria-label="전체 점자"></div>
+<div class="row tight">
+<button id="auto">자동 읽기</button><button id="green">처음으로</button><button id="yellow">다시 불러오기</button><button id="whole" hidden>전체 듣기</button><button id="example" hidden>예문</button><label for="speed">칸당 시간</label><select aria-label="한 칸 읽는 시간" id="speed"><option>3초</option><option selected>2초</option><option>1.5초</option><option>1초</option><option>0.7초</option></select>
+<button id="mic" class="primary"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4m-4 0h8"/></svg>음성 명령 (M)</button></div>
+</details>
+<details><summary>음성 설정과 사용법</summary><button id="sound" aria-pressed="false">음성 안내 켜기</button><button id="silence">소리 멈춤</button><button id="guide">사용법 듣기</button><div class="row"><label for="detail">칸별 음성</label><select id="detail"><option>글자와 점 위치</option><option>글자만</option><option>요청할 때만</option></select></div>
+<p class="row tight"><label for="voice">한국어 목소리</label><select id="voice"><option value="">자동 선택</option></select><button id="previewVoice">미리 듣기</button><label for="rate">말하기 속도</label><select id="rate"><option value=".75">느리게</option><option value=".94" selected>보통</option><option value="1.3">빠르게</option></select></p>
+<p>F2를 누르고 “학습 시작”, “퀴즈”, “독서” 중 하나를 말하세요. 퀴즈는 글자나 보기 번호로 답하고, 독서는 “촬영”, “문장 입력”, “전체 읽기”를 말하세요. “다시”, “다음 단원”, “일시 정지”, “계속”으로 조작하고 Esc로 종료해요. 다른 버튼을 눌러도 종료돼요.</p>
+<p>← 이전 · → 다음 · Space 자동 읽기 · M 한 번 말하기</p>
+<p>사진은 브라우저에서 처리해요. 음성이나 낭독 문장은 외부 음성 서비스로 전송될 수 있어요.</p>
+</details><details><summary>학습 기록</summary><p id="stats"></p></details></div></details>
+<p id="how" class="sr">안내가 끝나면 점자 학습, 퀴즈 또는 독서라고 말하세요. 종료는 Esc입니다. 마이크 음성이 외부 인식 서비스에 전송될 수 있습니다.</p>
+<div class="card" id="study">
+<select id="level" aria-label="학습 단원"></select>
+<h2 id="title" class="sr"></h2><p id="hint"></p>
+<div class="row"><button id="nextUnit">다음 단원 →</button></div></div>
+<select id="range" aria-label="퀴즈 단원" hidden></select><section id="book" hidden aria-label="독서">
+<div class="inputs"><button id="camera">카메라 촬영</button><button id="typeText" aria-expanded="false">문장 입력</button></div>
+<div id="editor" hidden><textarea rows="2" id="entry" aria-label="읽을 문장" maxlength="300" placeholder="읽을 문장을 입력하세요"></textarea>
+<div class="between"><small id="count"></small><button id="dict">받아쓰기</button><button id="load" class="primary">점자와 음성으로 읽기</button></div></div>
+<p id="warn" role="alert"></p><small id="connection"></small></section>
+<div class="grid">
+<section class="screen" aria-label="현재 점자"><div class="between"><span id="lessonName"></span><span id="state" class="sr">직접 읽기</span><span id="pos"></span></div>
+<div class="center"><div id="char" class="char"></div><div id="dots" aria-hidden="true"></div></div>
+<div><div class="between"><span id="raised"></span><span id="part"></span></div><div id="rail"><div id="bar"></div></div></div></section>
+</div>
+
+<nav id="quizNav" hidden><button id="answer">말로 답하기</button><button id="ask">문제 듣기</button><button id="more" class="primary">다음 문제</button></nav>
+<nav id="reading" hidden aria-label="독서 조작"><button id="backCell">← 이전 칸</button><button id="pause" class="primary">재생</button><button id="forwardCell">다음 칸 →</button></nav><article class="card" id="controls">
+<nav aria-label="점자 이동">
+<button id="blue">← 이전</button><button id="repeat">듣기</button><button id="red" class="primary">다음 →</button>
+</nav>
+</article><div role="status" id="notice" class="notice"></div>
+</main>
+<script>
+const T={"j":{"ㄱ":[8],"ㄴ":[9],"ㄷ":[10],"ㄹ":[16],"ㅁ":[17],"ㅂ":[24],"ㅅ":[32],"ㅇ":[],"ㅈ":[40],"ㅊ":[48],"ㅋ":[11],"ㅌ":[19],"ㅍ":[25],"ㅎ":[26],"ㄲ":[32,8],"ㄸ":[32,10],"ㅃ":[32,24],"ㅆ":[32,32],"ㅉ":[32,40],"ㅏ":[35],"ㅑ":[28],"ㅓ":[14],"ㅕ":[49],"ㅗ":[37],"ㅛ":[44],"ㅜ":[13],"ㅠ":[41],"ㅡ":[42],"ㅣ":[21],"ㅐ":[23],"ㅔ":[29],"ㅒ":[28,23],"ㅖ":[12],"ㅘ":[39],"ㅙ":[39,23],"ㅚ":[61],"ㅝ":[15],"ㅞ":[15,23],"ㅟ":[13,23],"ㅢ":[58]},"h":["⠫","⠫⠁","⠫⠁⠁","⠫⠁⠄","⠫⠒","⠫⠒⠅","⠫⠒⠴","⠫⠔","⠫⠂","⠫⠂⠁","⠫⠂⠢","⠫⠂⠃","⠫⠂⠄","⠫⠂⠦","⠫⠂⠲","⠫⠂⠴","⠫⠢","⠫⠃","⠫⠃⠄","⠫⠄","⠫⠌","⠫⠶","⠫⠅","⠫⠆","⠫⠖","⠫⠦","⠫⠲","⠫⠴","⠈⠗","⠈⠗⠁","⠈⠗⠁⠁","⠈⠗⠁⠄","⠈⠗⠒","⠈⠗⠒⠅","⠈⠗⠒⠴","⠈⠗⠔","⠈⠗⠂","⠈⠗⠂⠁","⠈⠗⠂⠢","⠈⠗⠂⠃","⠈⠗⠂⠄","⠈⠗⠂⠦","⠈⠗⠂⠲","⠈⠗⠂⠴","⠈⠗⠢","⠈⠗⠃","⠈⠗⠃⠄","⠈⠗⠄","⠈⠗⠌","⠈⠗⠶","⠈⠗⠅","⠈⠗⠆","⠈⠗⠖","⠈⠗⠦","⠈⠗⠲","⠈⠗⠴","⠈⠜","⠈⠜⠁","⠈⠜⠁⠁","⠈⠜⠁⠄","⠈⠜⠒","⠈⠜⠒⠅","⠈⠜⠒⠴","⠈⠜⠔","⠈⠜⠂","⠈⠜⠂⠁","⠈⠜⠂⠢","⠈⠜⠂⠃","⠈⠜⠂⠄","⠈⠜⠂⠦","⠈⠜⠂⠲","⠈⠜⠂⠴","⠈⠜⠢","⠈⠜⠃","⠈⠜⠃⠄","⠈⠜⠄","⠈⠜⠌","⠈⠜⠶","⠈⠜⠅","⠈⠜⠆","⠈⠜⠖","⠈⠜⠦","⠈⠜⠲","⠈⠜⠴","⠈⠜⠗","⠈⠜⠗⠁","⠈⠜⠗⠁⠁","⠈⠜⠗⠁⠄","⠈⠜⠗⠒","⠈⠜⠗⠒⠅","⠈⠜⠗⠒⠴","⠈⠜⠗⠔","⠈⠜⠗⠂","⠈⠜⠗⠂⠁","⠈⠜⠗⠂⠢","⠈⠜⠗⠂⠃","⠈⠜⠗⠂⠄","⠈⠜⠗⠂⠦","⠈⠜⠗⠂⠲","⠈⠜⠗⠂⠴","⠈⠜⠗⠢","⠈⠜⠗⠃","⠈⠜⠗⠃⠄","⠈⠜⠗⠄","⠈⠜⠗⠌","⠈⠜⠗⠶","⠈⠜⠗⠅","⠈⠜⠗⠆","⠈⠜⠗⠖","⠈⠜⠗⠦","⠈⠜⠗⠲","⠈⠜⠗⠴","⠈⠎","⠈⠹","⠈⠹⠁","⠈⠹⠄","⠈⠾","⠈⠾⠅","⠈⠾⠴","⠈⠎⠔","⠈⠞","⠈⠞⠁","⠈⠞⠢","⠈⠞⠃","⠈⠞⠄","⠈⠞⠦","⠈⠞⠲","⠈⠞⠴","⠈⠎⠢","⠈⠎⠃","⠈⠎⠃⠄","⠸⠎","⠈⠎⠌","⠈⠎⠶","⠈⠎⠅","⠈⠎⠆","⠈⠎⠖","⠈⠎⠦","⠈⠎⠲","⠈⠎⠴","⠈⠝","⠈⠝⠁","⠈⠝⠁⠁","⠈⠝⠁⠄","⠈⠝⠒","⠈⠝⠒⠅","⠈⠝⠒⠴","⠈⠝⠔","⠈⠝⠂","⠈⠝⠂⠁","⠈⠝⠂⠢","⠈⠝⠂⠃","⠈⠝⠂⠄","⠈⠝⠂⠦","⠈⠝⠂⠲","⠈⠝⠂⠴","⠈⠝⠢","⠈⠝⠃","⠈⠝⠃⠄","⠈⠝⠄","⠈⠝⠌","⠈⠝⠶","⠈⠝⠅","⠈⠝⠆","⠈⠝⠖","⠈⠝⠦","⠈⠝⠲","⠈⠝⠴","⠈⠱","⠈⠱⠁","⠈⠱⠁⠁","⠈⠱⠁⠄","⠈⠡","⠈⠡⠅","⠈⠡⠴","⠈⠱⠔","⠈⠳","⠈⠳⠁","⠈⠳⠢","⠈⠳⠃","⠈⠳⠄","⠈⠳⠦","⠈⠳⠲","⠈⠳⠴","⠈⠱⠢","⠈⠱⠃","⠈⠱⠃⠄","⠈⠱⠄","⠈⠱⠌","⠈⠻","⠈⠱⠅","⠈⠱⠆","⠈⠱⠖","⠈⠱⠦","⠈⠱⠲","⠈⠱⠴","⠈⠌","⠈⠌⠁","⠈⠌⠁⠁","⠈⠌⠁⠄","⠈⠌⠒","⠈⠌⠒⠅","⠈⠌⠒⠴","⠈⠌⠔","⠈⠌⠂","⠈⠌⠂⠁","⠈⠌⠂⠢","⠈⠌⠂⠃","⠈⠌⠂⠄","⠈⠌⠂⠦","⠈⠌⠂⠲","⠈⠌⠂⠴","⠈⠌⠢","⠈⠌⠃","⠈⠌⠃⠄","⠈⠌⠄","⠈⠌⠌","⠈⠌⠶","⠈⠌⠅","⠈⠌⠆","⠈⠌⠖","⠈⠌⠦","⠈⠌⠲","⠈⠌⠴","⠈⠥","⠈⠭","⠈⠭⠁","⠈⠭⠄","⠈⠷","⠈⠷⠅","⠈⠷⠴","⠈⠥⠔","⠈⠥⠂","⠈⠥⠂⠁","⠈⠥⠂⠢","⠈⠥⠂⠃","⠈⠥⠂⠄","⠈⠥⠂⠦","⠈⠥⠂⠲","⠈⠥⠂⠴","⠈⠥⠢","⠈⠥⠃","⠈⠥⠃⠄","⠈⠥⠄","⠈⠥⠌","⠈⠿","⠈⠥⠅","⠈⠥⠆","⠈⠥⠖","⠈⠥⠦","⠈⠥⠲","⠈⠥⠴","⠈⠧","⠈⠧⠁","⠈⠧⠁⠁","⠈⠧⠁⠄","⠈⠧⠒","⠈⠧⠒⠅","⠈⠧⠒⠴","⠈⠧⠔","⠈⠧⠂","⠈⠧⠂⠁","⠈⠧⠂⠢","⠈⠧⠂⠃","⠈⠧⠂⠄","⠈⠧⠂⠦","⠈⠧⠂⠲","⠈⠧⠂⠴","⠈⠧⠢","⠈⠧⠃","⠈⠧⠃⠄","⠈⠧⠄","⠈⠧⠌","⠈⠧⠶","⠈⠧⠅","⠈⠧⠆","⠈⠧⠖","⠈⠧⠦","⠈⠧⠲","⠈⠧⠴","⠈⠧⠗","⠈⠧⠗⠁","⠈⠧⠗⠁⠁","⠈⠧⠗⠁⠄","⠈⠧⠗⠒","⠈⠧⠗⠒⠅","⠈⠧⠗⠒⠴","⠈⠧⠗⠔","⠈⠧⠗⠂","⠈⠧⠗⠂⠁","⠈⠧⠗⠂⠢","⠈⠧⠗⠂⠃","⠈⠧⠗⠂⠄","⠈⠧⠗⠂⠦","⠈⠧⠗⠂⠲","⠈⠧⠗⠂⠴","⠈⠧⠗⠢","⠈⠧⠗⠃","⠈⠧⠗⠃⠄","⠈⠧⠗⠄","⠈⠧⠗⠌","⠈⠧⠗⠶","⠈⠧⠗⠅","⠈⠧⠗⠆","⠈⠧⠗⠖","⠈⠧⠗⠦","⠈⠧⠗⠲","⠈⠧⠗⠴","⠈⠽","⠈⠽⠁","⠈⠽⠁⠁","⠈⠽⠁⠄","⠈⠽⠒","⠈⠽⠒⠅","⠈⠽⠒⠴","⠈⠽⠔","⠈⠽⠂","⠈⠽⠂⠁","⠈⠽⠂⠢","⠈⠽⠂⠃","⠈⠽⠂⠄","⠈⠽⠂⠦","⠈⠽⠂⠲","⠈⠽⠂⠴","⠈⠽⠢","⠈⠽⠃","⠈⠽⠃⠄","⠈⠽⠄","⠈⠽⠌","⠈⠽⠶","⠈⠽⠅","⠈⠽⠆","⠈⠽⠖","⠈⠽⠦","⠈⠽⠲","⠈⠽⠴","⠈⠬","⠈⠬⠁","⠈⠬⠁⠁","⠈⠬⠁⠄","⠈⠬⠒","⠈⠬⠒⠅","⠈⠬⠒⠴","⠈⠬⠔","⠈⠬⠂","⠈⠬⠂⠁","⠈⠬⠂⠢","⠈⠬⠂⠃","⠈⠬⠂⠄","⠈⠬⠂⠦","⠈⠬⠂⠲","⠈⠬⠂⠴","⠈⠬⠢","⠈⠬⠃","⠈⠬⠃⠄","⠈⠬⠄","⠈⠬⠌","⠈⠬⠶","⠈⠬⠅","⠈⠬⠆","⠈⠬⠖","⠈⠬⠦","⠈⠬⠲","⠈⠬⠴","⠈⠍","⠈⠍⠁","⠈⠍⠁⠁","⠈⠍⠁⠄","⠈⠛","⠈⠛⠅","⠈⠛⠴","⠈⠍⠔","⠈⠯","⠈⠯⠁","⠈⠯⠢","⠈⠯⠃","⠈⠯⠄","⠈⠯⠦","⠈⠯⠲","⠈⠯⠴","⠈⠍⠢","⠈⠍⠃","⠈⠍⠃⠄","⠈⠍⠄","⠈⠍⠌","⠈⠍⠶","⠈⠍⠅","⠈⠍⠆","⠈⠍⠖","⠈⠍⠦","⠈⠍⠲","⠈⠍⠴","⠈⠏","⠈⠏⠁","⠈⠏⠁⠁","⠈⠏⠁⠄","⠈⠏⠒","⠈⠏⠒⠅","⠈⠏⠒⠴","⠈⠏⠔","⠈⠏⠂","⠈⠏⠂⠁","⠈⠏⠂⠢","⠈⠏⠂⠃","⠈⠏⠂⠄","⠈⠏⠂⠦","⠈⠏⠂⠲","⠈⠏⠂⠴","⠈⠏⠢","⠈⠏⠃","⠈⠏⠃⠄","⠈⠏⠄","⠈⠏⠌","⠈⠏⠶","⠈⠏⠅","⠈⠏⠆","⠈⠏⠖","⠈⠏⠦","⠈⠏⠲","⠈⠏⠴","⠈⠏⠗","⠈⠏⠗⠁","⠈⠏⠗⠁⠁","⠈⠏⠗⠁⠄","⠈⠏⠗⠒","⠈⠏⠗⠒⠅","⠈⠏⠗⠒⠴","⠈⠏⠗⠔","⠈⠏⠗⠂","⠈⠏⠗⠂⠁","⠈⠏⠗⠂⠢","⠈⠏⠗⠂⠃","⠈⠏⠗⠂⠄","⠈⠏⠗⠂⠦","⠈⠏⠗⠂⠲","⠈⠏⠗⠂⠴","⠈⠏⠗⠢","⠈⠏⠗⠃","⠈⠏⠗⠃⠄","⠈⠏⠗⠄","⠈⠏⠗⠌","⠈⠏⠗⠶","⠈⠏⠗⠅","⠈⠏⠗⠆","⠈⠏⠗⠖","⠈⠏⠗⠦","⠈⠏⠗⠲","⠈⠏⠗⠴","⠈⠍⠗","⠈⠍⠗⠁","⠈⠍⠗⠁⠁","⠈⠍⠗⠁⠄","⠈⠍⠗⠒","⠈⠍⠗⠒⠅","⠈⠍⠗⠒⠴","⠈⠍⠗⠔","⠈⠍⠗⠂","⠈⠍⠗⠂⠁","⠈⠍⠗⠂⠢","⠈⠍⠗⠂⠃","⠈⠍⠗⠂⠄","⠈⠍⠗⠂⠦","⠈⠍⠗⠂⠲","⠈⠍⠗⠂⠴","⠈⠍⠗⠢","⠈⠍⠗⠃","⠈⠍⠗⠃⠄","⠈⠍⠗⠄","⠈⠍⠗⠌","⠈⠍⠗⠶","⠈⠍⠗⠅","⠈⠍⠗⠆","⠈⠍⠗⠖","⠈⠍⠗⠦","⠈⠍⠗⠲","⠈⠍⠗⠴","⠈⠩","⠈⠩⠁","⠈⠩⠁⠁","⠈⠩⠁⠄","⠈⠩⠒","⠈⠩⠒⠅","⠈⠩⠒⠴","⠈⠩⠔","⠈⠩⠂","⠈⠩⠂⠁","⠈⠩⠂⠢","⠈⠩⠂⠃","⠈⠩⠂⠄","⠈⠩⠂⠦","⠈⠩⠂⠲","⠈⠩⠂⠴","⠈⠩⠢","⠈⠩⠃","⠈⠩⠃⠄","⠈⠩⠄","⠈⠩⠌","⠈⠩⠶","⠈⠩⠅","⠈⠩⠆","⠈⠩⠖","⠈⠩⠦","⠈⠩⠲","⠈⠩⠴","⠈⠪","⠈⠪⠁","⠈⠪⠁⠁","⠈⠪⠁⠄","⠈⠵","⠈⠵⠅","⠈⠵⠴","⠈⠪⠔","⠈⠮","⠈⠮⠁","⠈⠮⠢","⠈⠮⠃","⠈⠮⠄","⠈⠮⠦","⠈⠮⠲","⠈⠮⠴","⠈⠪⠢","⠈⠪⠃","⠈⠪⠃⠄","⠈⠪⠄","⠈⠪⠌","⠈⠪⠶","⠈⠪⠅","⠈⠪⠆","⠈⠪⠖","⠈⠪⠦","⠈⠪⠲","⠈⠪⠴","⠈⠺","⠈⠺⠁","⠈⠺⠁⠁","⠈⠺⠁⠄","⠈⠺⠒","⠈⠺⠒⠅","⠈⠺⠒⠴","⠈⠺⠔","⠈⠺⠂","⠈⠺⠂⠁","⠈⠺⠂⠢","⠈⠺⠂⠃","⠈⠺⠂⠄","⠈⠺⠂⠦","⠈⠺⠂⠲","⠈⠺⠂⠴","⠈⠺⠢","⠈⠺⠃","⠈⠺⠃⠄","⠈⠺⠄","⠈⠺⠌","⠈⠺⠶","⠈⠺⠅","⠈⠺⠆","⠈⠺⠖","⠈⠺⠦","⠈⠺⠲","⠈⠺⠴","⠈⠕","⠈⠕⠁","⠈⠕⠁⠁","⠈⠕⠁⠄","⠈⠟","⠈⠟⠅","⠈⠟⠴","⠈⠕⠔","⠈⠕⠂","⠈⠕⠂⠁","⠈⠕⠂⠢","⠈⠕⠂⠃","⠈⠕⠂⠄","⠈⠕⠂⠦","⠈⠕⠂⠲","⠈⠕⠂⠴","⠈⠕⠢","⠈⠕⠃","⠈⠕⠃⠄","⠈⠕⠄","⠈⠕⠌","⠈⠕⠶","⠈⠕⠅","⠈⠕⠆","⠈⠕⠖","⠈⠕⠦","⠈⠕⠲","⠈⠕⠴","⠠⠫","⠠⠫⠁","⠠⠫⠁⠁","⠠⠫⠁⠄","⠠⠫⠒","⠠⠫⠒⠅","⠠⠫⠒⠴","⠠⠫⠔","⠠⠫⠂","⠠⠫⠂⠁","⠠⠫⠂⠢","⠠⠫⠂⠃","⠠⠫⠂⠄","⠠⠫⠂⠦","⠠⠫⠂⠲","⠠⠫⠂⠴","⠠⠫⠢","⠠⠫⠃","⠠⠫⠃⠄","⠠⠫⠄","⠠⠫⠌","⠠⠫⠶","⠠⠫⠅","⠠⠫⠆","⠠⠫⠖","⠠⠫⠦","⠠⠫⠲","⠠⠫⠴","⠠⠈⠗","⠠⠈⠗⠁","⠠⠈⠗⠁⠁","⠠⠈⠗⠁⠄","⠠⠈⠗⠒","⠠⠈⠗⠒⠅","⠠⠈⠗⠒⠴","⠠⠈⠗⠔","⠠⠈⠗⠂","⠠⠈⠗⠂⠁","⠠⠈⠗⠂⠢","⠠⠈⠗⠂⠃","⠠⠈⠗⠂⠄","⠠⠈⠗⠂⠦","⠠⠈⠗⠂⠲","⠠⠈⠗⠂⠴","⠠⠈⠗⠢","⠠⠈⠗⠃","⠠⠈⠗⠃⠄","⠠⠈⠗⠄","⠠⠈⠗⠌","⠠⠈⠗⠶","⠠⠈⠗⠅","⠠⠈⠗⠆","⠠⠈⠗⠖","⠠⠈⠗⠦","⠠⠈⠗⠲","⠠⠈⠗⠴","⠠⠈⠜","⠠⠈⠜⠁","⠠⠈⠜⠁⠁","⠠⠈⠜⠁⠄","⠠⠈⠜⠒","⠠⠈⠜⠒⠅","⠠⠈⠜⠒⠴","⠠⠈⠜⠔","⠠⠈⠜⠂","⠠⠈⠜⠂⠁","⠠⠈⠜⠂⠢","⠠⠈⠜⠂⠃","⠠⠈⠜⠂⠄","⠠⠈⠜⠂⠦","⠠⠈⠜⠂⠲","⠠⠈⠜⠂⠴","⠠⠈⠜⠢","⠠⠈⠜⠃","⠠⠈⠜⠃⠄","⠠⠈⠜⠄","⠠⠈⠜⠌","⠠⠈⠜⠶","⠠⠈⠜⠅","⠠⠈⠜⠆","⠠⠈⠜⠖","⠠⠈⠜⠦","⠠⠈⠜⠲","⠠⠈⠜⠴","⠠⠈⠜⠗","⠠⠈⠜⠗⠁","⠠⠈⠜⠗⠁⠁","⠠⠈⠜⠗⠁⠄","⠠⠈⠜⠗⠒","⠠⠈⠜⠗⠒⠅","⠠⠈⠜⠗⠒⠴","⠠⠈⠜⠗⠔","⠠⠈⠜⠗⠂","⠠⠈⠜⠗⠂⠁","⠠⠈⠜⠗⠂⠢","⠠⠈⠜⠗⠂⠃","⠠⠈⠜⠗⠂⠄","⠠⠈⠜⠗⠂⠦","⠠⠈⠜⠗⠂⠲","⠠⠈⠜⠗⠂⠴","⠠⠈⠜⠗⠢","⠠⠈⠜⠗⠃","⠠⠈⠜⠗⠃⠄","⠠⠈⠜⠗⠄","⠠⠈⠜⠗⠌","⠠⠈⠜⠗⠶","⠠⠈⠜⠗⠅","⠠⠈⠜⠗⠆","⠠⠈⠜⠗⠖","⠠⠈⠜⠗⠦","⠠⠈⠜⠗⠲","⠠⠈⠜⠗⠴","⠠⠈⠎","⠠⠈⠹","⠠⠈⠹⠁","⠠⠈⠹⠄","⠠⠈⠾","⠠⠈⠾⠅","⠠⠈⠾⠴","⠠⠈⠎⠔","⠠⠈⠞","⠠⠈⠞⠁","⠠⠈⠞⠢","⠠⠈⠞⠃","⠠⠈⠞⠄","⠠⠈⠞⠦","⠠⠈⠞⠲","⠠⠈⠞⠴","⠠⠈⠎⠢","⠠⠈⠎⠃","⠠⠈⠎⠃⠄","⠠⠸⠎","⠠⠈⠎⠌","⠠⠈⠎⠶","⠠⠈⠎⠅","⠠⠈⠎⠆","⠠⠈⠎⠖","⠠⠈⠎⠦","⠠⠈⠎⠲","⠠⠈⠎⠴","⠠⠈⠝","⠠⠈⠝⠁","⠠⠈⠝⠁⠁","⠠⠈⠝⠁⠄","⠠⠈⠝⠒","⠠⠈⠝⠒⠅","⠠⠈⠝⠒⠴","⠠⠈⠝⠔","⠠⠈⠝⠂","⠠⠈⠝⠂⠁","⠠⠈⠝⠂⠢","⠠⠈⠝⠂⠃","⠠⠈⠝⠂⠄","⠠⠈⠝⠂⠦","⠠⠈⠝⠂⠲","⠠⠈⠝⠂⠴","⠠⠈⠝⠢","⠠⠈⠝⠃","⠠⠈⠝⠃⠄","⠠⠈⠝⠄","⠠⠈⠝⠌","⠠⠈⠝⠶","⠠⠈⠝⠅","⠠⠈⠝⠆","⠠⠈⠝⠖","⠠⠈⠝⠦","⠠⠈⠝⠲","⠠⠈⠝⠴","⠠⠈⠱","⠠⠈⠱⠁","⠠⠈⠱⠁⠁","⠠⠈⠱⠁⠄","⠠⠈⠡","⠠⠈⠡⠅","⠠⠈⠡⠴","⠠⠈⠱⠔","⠠⠈⠳","⠠⠈⠳⠁","⠠⠈⠳⠢","⠠⠈⠳⠃","⠠⠈⠳⠄","⠠⠈⠳⠦","⠠⠈⠳⠲","⠠⠈⠳⠴","⠠⠈⠱⠢","⠠⠈⠱⠃","⠠⠈⠱⠃⠄","⠠⠈⠱⠄","⠠⠈⠱⠌","⠠⠈⠻","⠠⠈⠱⠅","⠠⠈⠱⠆","⠠⠈⠱⠖","⠠⠈⠱⠦","⠠⠈⠱⠲","⠠⠈⠱⠴","⠠⠈⠌","⠠⠈⠌⠁","⠠⠈⠌⠁⠁","⠠⠈⠌⠁⠄","⠠⠈⠌⠒","⠠⠈⠌⠒⠅","⠠⠈⠌⠒⠴","⠠⠈⠌⠔","⠠⠈⠌⠂","⠠⠈⠌⠂⠁","⠠⠈⠌⠂⠢","⠠⠈⠌⠂⠃","⠠⠈⠌⠂⠄","⠠⠈⠌⠂⠦","⠠⠈⠌⠂⠲","⠠⠈⠌⠂⠴","⠠⠈⠌⠢","⠠⠈⠌⠃","⠠⠈⠌⠃⠄","⠠⠈⠌⠄","⠠⠈⠌⠌","⠠⠈⠌⠶","⠠⠈⠌⠅","⠠⠈⠌⠆","⠠⠈⠌⠖","⠠⠈⠌⠦","⠠⠈⠌⠲","⠠⠈⠌⠴","⠠⠈⠥","⠠⠈⠭","⠠⠈⠭⠁","⠠⠈⠭⠄","⠠⠈⠷","⠠⠈⠷⠅","⠠⠈⠷⠴","⠠⠈⠥⠔","⠠⠈⠥⠂","⠠⠈⠥⠂⠁","⠠⠈⠥⠂⠢","⠠⠈⠥⠂⠃","⠠⠈⠥⠂⠄","⠠⠈⠥⠂⠦","⠠⠈⠥⠂⠲","⠠⠈⠥⠂⠴","⠠⠈⠥⠢","⠠⠈⠥⠃","⠠⠈⠥⠃⠄","⠠⠈⠥⠄","⠠⠈⠥⠌","⠠⠈⠿","⠠⠈⠥⠅","⠠⠈⠥⠆","⠠⠈⠥⠖","⠠⠈⠥⠦","⠠⠈⠥⠲","⠠⠈⠥⠴","⠠⠈⠧","⠠⠈⠧⠁","⠠⠈⠧⠁⠁","⠠⠈⠧⠁⠄","⠠⠈⠧⠒","⠠⠈⠧⠒⠅","⠠⠈⠧⠒⠴","⠠⠈⠧⠔","⠠⠈⠧⠂","⠠⠈⠧⠂⠁","⠠⠈⠧⠂⠢","⠠⠈⠧⠂⠃","⠠⠈⠧⠂⠄","⠠⠈⠧⠂⠦","⠠⠈⠧⠂⠲","⠠⠈⠧⠂⠴","⠠⠈⠧⠢","⠠⠈⠧⠃","⠠⠈⠧⠃⠄","⠠⠈⠧⠄","⠠⠈⠧⠌","⠠⠈⠧⠶","⠠⠈⠧⠅","⠠⠈⠧⠆","⠠⠈⠧⠖","⠠⠈⠧⠦","⠠⠈⠧⠲","⠠⠈⠧⠴","⠠⠈⠧⠗","⠠⠈⠧⠗⠁","⠠⠈⠧⠗⠁⠁","⠠⠈⠧⠗⠁⠄","⠠⠈⠧⠗⠒","⠠⠈⠧⠗⠒⠅","⠠⠈⠧⠗⠒⠴","⠠⠈⠧⠗⠔","⠠⠈⠧⠗⠂","⠠⠈⠧⠗⠂⠁","⠠⠈⠧⠗⠂⠢","⠠⠈⠧⠗⠂⠃","⠠⠈⠧⠗⠂⠄","⠠⠈⠧⠗⠂⠦","⠠⠈⠧⠗⠂⠲","⠠⠈⠧⠗⠂⠴","⠠⠈⠧⠗⠢","⠠⠈⠧⠗⠃","⠠⠈⠧⠗⠃⠄","⠠⠈⠧⠗⠄","⠠⠈⠧⠗⠌","⠠⠈⠧⠗⠶","⠠⠈⠧⠗⠅","⠠⠈⠧⠗⠆","⠠⠈⠧⠗⠖","⠠⠈⠧⠗⠦","⠠⠈⠧⠗⠲","⠠⠈⠧⠗⠴","⠠⠈⠽","⠠⠈⠽⠁","⠠⠈⠽⠁⠁","⠠⠈⠽⠁⠄","⠠⠈⠽⠒","⠠⠈⠽⠒⠅","⠠⠈⠽⠒⠴","⠠⠈⠽⠔","⠠⠈⠽⠂","⠠⠈⠽⠂⠁","⠠⠈⠽⠂⠢","⠠⠈⠽⠂⠃","⠠⠈⠽⠂⠄","⠠⠈⠽⠂⠦","⠠⠈⠽⠂⠲","⠠⠈⠽⠂⠴","⠠⠈⠽⠢","⠠⠈⠽⠃","⠠⠈⠽⠃⠄","⠠⠈⠽⠄","⠠⠈⠽⠌","⠠⠈⠽⠶","⠠⠈⠽⠅","⠠⠈⠽⠆","⠠⠈⠽⠖","⠠⠈⠽⠦","⠠⠈⠽⠲","⠠⠈⠽⠴","⠠⠈⠬","⠠⠈⠬⠁","⠠⠈⠬⠁⠁","⠠⠈⠬⠁⠄","⠠⠈⠬⠒","⠠⠈⠬⠒⠅","⠠⠈⠬⠒⠴","⠠⠈⠬⠔","⠠⠈⠬⠂","⠠⠈⠬⠂⠁","⠠⠈⠬⠂⠢","⠠⠈⠬⠂⠃","⠠⠈⠬⠂⠄","⠠⠈⠬⠂⠦","⠠⠈⠬⠂⠲","⠠⠈⠬⠂⠴","⠠⠈⠬⠢","⠠⠈⠬⠃","⠠⠈⠬⠃⠄","⠠⠈⠬⠄","⠠⠈⠬⠌","⠠⠈⠬⠶","⠠⠈⠬⠅","⠠⠈⠬⠆","⠠⠈⠬⠖","⠠⠈⠬⠦","⠠⠈⠬⠲","⠠⠈⠬⠴","⠠⠈⠍","⠠⠈⠍⠁","⠠⠈⠍⠁⠁","⠠⠈⠍⠁⠄","⠠⠈⠛","⠠⠈⠛⠅","⠠⠈⠛⠴","⠠⠈⠍⠔","⠠⠈⠯","⠠⠈⠯⠁","⠠⠈⠯⠢","⠠⠈⠯⠃","⠠⠈⠯⠄","⠠⠈⠯⠦","⠠⠈⠯⠲","⠠⠈⠯⠴","⠠⠈⠍⠢","⠠⠈⠍⠃","⠠⠈⠍⠃⠄","⠠⠈⠍⠄","⠠⠈⠍⠌","⠠⠈⠍⠶","⠠⠈⠍⠅","⠠⠈⠍⠆","⠠⠈⠍⠖","⠠⠈⠍⠦","⠠⠈⠍⠲","⠠⠈⠍⠴","⠠⠈⠏","⠠⠈⠏⠁","⠠⠈⠏⠁⠁","⠠⠈⠏⠁⠄","⠠⠈⠏⠒","⠠⠈⠏⠒⠅","⠠⠈⠏⠒⠴","⠠⠈⠏⠔","⠠⠈⠏⠂","⠠⠈⠏⠂⠁","⠠⠈⠏⠂⠢","⠠⠈⠏⠂⠃","⠠⠈⠏⠂⠄","⠠⠈⠏⠂⠦","⠠⠈⠏⠂⠲","⠠⠈⠏⠂⠴","⠠⠈⠏⠢","⠠⠈⠏⠃","⠠⠈⠏⠃⠄","⠠⠈⠏⠄","⠠⠈⠏⠌","⠠⠈⠏⠶","⠠⠈⠏⠅","⠠⠈⠏⠆","⠠⠈⠏⠖","⠠⠈⠏⠦","⠠⠈⠏⠲","⠠⠈⠏⠴","⠠⠈⠏⠗","⠠⠈⠏⠗⠁","⠠⠈⠏⠗⠁⠁","⠠⠈⠏⠗⠁⠄","⠠⠈⠏⠗⠒","⠠⠈⠏⠗⠒⠅","⠠⠈⠏⠗⠒⠴","⠠⠈⠏⠗⠔","⠠⠈⠏⠗⠂","⠠⠈⠏⠗⠂⠁","⠠⠈⠏⠗⠂⠢","⠠⠈⠏⠗⠂⠃","⠠⠈⠏⠗⠂⠄","⠠⠈⠏⠗⠂⠦","⠠⠈⠏⠗⠂⠲","⠠⠈⠏⠗⠂⠴","⠠⠈⠏⠗⠢","⠠⠈⠏⠗⠃","⠠⠈⠏⠗⠃⠄","⠠⠈⠏⠗⠄","⠠⠈⠏⠗⠌","⠠⠈⠏⠗⠶","⠠⠈⠏⠗⠅","⠠⠈⠏⠗⠆","⠠⠈⠏⠗⠖","⠠⠈⠏⠗⠦","⠠⠈⠏⠗⠲","⠠⠈⠏⠗⠴","⠠⠈⠍⠗","⠠⠈⠍⠗⠁","⠠⠈⠍⠗⠁⠁","⠠⠈⠍⠗⠁⠄","⠠⠈⠍⠗⠒","⠠⠈⠍⠗⠒⠅","⠠⠈⠍⠗⠒⠴","⠠⠈⠍⠗⠔","⠠⠈⠍⠗⠂","⠠⠈⠍⠗⠂⠁","⠠⠈⠍⠗⠂⠢","⠠⠈⠍⠗⠂⠃","⠠⠈⠍⠗⠂⠄","⠠⠈⠍⠗⠂⠦","⠠⠈⠍⠗⠂⠲","⠠⠈⠍⠗⠂⠴","⠠⠈⠍⠗⠢","⠠⠈⠍⠗⠃","⠠⠈⠍⠗⠃⠄","⠠⠈⠍⠗⠄","⠠⠈⠍⠗⠌","⠠⠈⠍⠗⠶","⠠⠈⠍⠗⠅","⠠⠈⠍⠗⠆","⠠⠈⠍⠗⠖","⠠⠈⠍⠗⠦","⠠⠈⠍⠗⠲","⠠⠈⠍⠗⠴","⠠⠈⠩","⠠⠈⠩⠁","⠠⠈⠩⠁⠁","⠠⠈⠩⠁⠄","⠠⠈⠩⠒","⠠⠈⠩⠒⠅","⠠⠈⠩⠒⠴","⠠⠈⠩⠔","⠠⠈⠩⠂","⠠⠈⠩⠂⠁","⠠⠈⠩⠂⠢","⠠⠈⠩⠂⠃","⠠⠈⠩⠂⠄","⠠⠈⠩⠂⠦","⠠⠈⠩⠂⠲","⠠⠈⠩⠂⠴","⠠⠈⠩⠢","⠠⠈⠩⠃","⠠⠈⠩⠃⠄","⠠⠈⠩⠄","⠠⠈⠩⠌","⠠⠈⠩⠶","⠠⠈⠩⠅","⠠⠈⠩⠆","⠠⠈⠩⠖","⠠⠈⠩⠦","⠠⠈⠩⠲","⠠⠈⠩⠴","⠠⠈⠪","⠠⠈⠪⠁","⠠⠈⠪⠁⠁","⠠⠈⠪⠁⠄","⠠⠈⠵","⠠⠈⠵⠅","⠠⠈⠵⠴","⠠⠈⠪⠔","⠠⠈⠮","⠠⠈⠮⠁","⠠⠈⠮⠢","⠠⠈⠮⠃","⠠⠈⠮⠄","⠠⠈⠮⠦","⠠⠈⠮⠲","⠠⠈⠮⠴","⠠⠈⠪⠢","⠠⠈⠪⠃","⠠⠈⠪⠃⠄","⠠⠈⠪⠄","⠠⠈⠪⠌","⠠⠈⠪⠶","⠠⠈⠪⠅","⠠⠈⠪⠆","⠠⠈⠪⠖","⠠⠈⠪⠦","⠠⠈⠪⠲","⠠⠈⠪⠴","⠠⠈⠺","⠠⠈⠺⠁","⠠⠈⠺⠁⠁","⠠⠈⠺⠁⠄","⠠⠈⠺⠒","⠠⠈⠺⠒⠅","⠠⠈⠺⠒⠴","⠠⠈⠺⠔","⠠⠈⠺⠂","⠠⠈⠺⠂⠁","⠠⠈⠺⠂⠢","⠠⠈⠺⠂⠃","⠠⠈⠺⠂⠄","⠠⠈⠺⠂⠦","⠠⠈⠺⠂⠲","⠠⠈⠺⠂⠴","⠠⠈⠺⠢","⠠⠈⠺⠃","⠠⠈⠺⠃⠄","⠠⠈⠺⠄","⠠⠈⠺⠌","⠠⠈⠺⠶","⠠⠈⠺⠅","⠠⠈⠺⠆","⠠⠈⠺⠖","⠠⠈⠺⠦","⠠⠈⠺⠲","⠠⠈⠺⠴","⠠⠈⠕","⠠⠈⠕⠁","⠠⠈⠕⠁⠁","⠠⠈⠕⠁⠄","⠠⠈⠟","⠠⠈⠟⠅","⠠⠈⠟⠴","⠠⠈⠕⠔","⠠⠈⠕⠂","⠠⠈⠕⠂⠁","⠠⠈⠕⠂⠢","⠠⠈⠕⠂⠃","⠠⠈⠕⠂⠄","⠠⠈⠕⠂⠦","⠠⠈⠕⠂⠲","⠠⠈⠕⠂⠴","⠠⠈⠕⠢","⠠⠈⠕⠃","⠠⠈⠕⠃⠄","⠠⠈⠕⠄","⠠⠈⠕⠌","⠠⠈⠕⠶","⠠⠈⠕⠅","⠠⠈⠕⠆","⠠⠈⠕⠖","⠠⠈⠕⠦","⠠⠈⠕⠲","⠠⠈⠕⠴","⠉","⠉⠁","⠉⠁⠁","⠉⠁⠄","⠉⠒","⠉⠒⠅","⠉⠒⠴","⠉⠔","⠉⠂","⠉⠂⠁","⠉⠂⠢","⠉⠂⠃","⠉⠂⠄","⠉⠂⠦","⠉⠂⠲","⠉⠂⠴","⠉⠢","⠉⠃","⠉⠃⠄","⠉⠄","⠉⠌","⠉⠶","⠉⠅","⠉⠆","⠉⠖","⠉⠦","⠉⠲","⠉⠴","⠉⠗","⠉⠗⠁","⠉⠗⠁⠁","⠉⠗⠁⠄","⠉⠗⠒","⠉⠗⠒⠅","⠉⠗⠒⠴","⠉⠗⠔","⠉⠗⠂","⠉⠗⠂⠁","⠉⠗⠂⠢","⠉⠗⠂⠃","⠉⠗⠂⠄","⠉⠗⠂⠦","⠉⠗⠂⠲","⠉⠗⠂⠴","⠉⠗⠢","⠉⠗⠃","⠉⠗⠃⠄","⠉⠗⠄","⠉⠗⠌","⠉⠗⠶","⠉⠗⠅","⠉⠗⠆","⠉⠗⠖","⠉⠗⠦","⠉⠗⠲","⠉⠗⠴","⠉⠜","⠉⠜⠁","⠉⠜⠁⠁","⠉⠜⠁⠄","⠉⠜⠒","⠉⠜⠒⠅","⠉⠜⠒⠴","⠉⠜⠔","⠉⠜⠂","⠉⠜⠂⠁","⠉⠜⠂⠢","⠉⠜⠂⠃","⠉⠜⠂⠄","⠉⠜⠂⠦","⠉⠜⠂⠲","⠉⠜⠂⠴","⠉⠜⠢","⠉⠜⠃","⠉⠜⠃⠄","⠉⠜⠄","⠉⠜⠌","⠉⠜⠶","⠉⠜⠅","⠉⠜⠆","⠉⠜⠖","⠉⠜⠦","⠉⠜⠲","⠉⠜⠴","⠉⠜⠗","⠉⠜⠗⠁","⠉⠜⠗⠁⠁","⠉⠜⠗⠁⠄","⠉⠜⠗⠒","⠉⠜⠗⠒⠅","⠉⠜⠗⠒⠴","⠉⠜⠗⠔","⠉⠜⠗⠂","⠉⠜⠗⠂⠁","⠉⠜⠗⠂⠢","⠉⠜⠗⠂⠃","⠉⠜⠗⠂⠄","⠉⠜⠗⠂⠦","⠉⠜⠗⠂⠲","⠉⠜⠗⠂⠴","⠉⠜⠗⠢","⠉⠜⠗⠃","⠉⠜⠗⠃⠄","⠉⠜⠗⠄","⠉⠜⠗⠌","⠉⠜⠗⠶","⠉⠜⠗⠅","⠉⠜⠗⠆","⠉⠜⠗⠖","⠉⠜⠗⠦","⠉⠜⠗⠲","⠉⠜⠗⠴","⠉⠎","⠉⠹","⠉⠹⠁","⠉⠹⠄","⠉⠾","⠉⠾⠅","⠉⠾⠴","⠉⠎⠔","⠉⠞","⠉⠞⠁","⠉⠞⠢","⠉⠞⠃","⠉⠞⠄","⠉⠞⠦","⠉⠞⠲","⠉⠞⠴","⠉⠎⠢","⠉⠎⠃","⠉⠎⠃⠄","⠉⠎⠄","⠉⠎⠌","⠉⠎⠶","⠉⠎⠅","⠉⠎⠆","⠉⠎⠖","⠉⠎⠦","⠉⠎⠲","⠉⠎⠴","⠉⠝","⠉⠝⠁","⠉⠝⠁⠁","⠉⠝⠁⠄","⠉⠝⠒","⠉⠝⠒⠅","⠉⠝⠒⠴","⠉⠝⠔","⠉⠝⠂","⠉⠝⠂⠁","⠉⠝⠂⠢","⠉⠝⠂⠃","⠉⠝⠂⠄","⠉⠝⠂⠦","⠉⠝⠂⠲","⠉⠝⠂⠴","⠉⠝⠢","⠉⠝⠃","⠉⠝⠃⠄","⠉⠝⠄","⠉⠝⠌","⠉⠝⠶","⠉⠝⠅","⠉⠝⠆","⠉⠝⠖","⠉⠝⠦","⠉⠝⠲","⠉⠝⠴","⠉⠱","⠉⠱⠁","⠉⠱⠁⠁","⠉⠱⠁⠄","⠉⠡","⠉⠡⠅","⠉⠡⠴","⠉⠱⠔","⠉⠳","⠉⠳⠁","⠉⠳⠢","⠉⠳⠃","⠉⠳⠄","⠉⠳⠦","⠉⠳⠲","⠉⠳⠴","⠉⠱⠢","⠉⠱⠃","⠉⠱⠃⠄","⠉⠱⠄","⠉⠱⠌","⠉⠻","⠉⠱⠅","⠉⠱⠆","⠉⠱⠖","⠉⠱⠦","⠉⠱⠲","⠉⠱⠴","⠉⠌","⠉⠌⠁","⠉⠌⠁⠁","⠉⠌⠁⠄","⠉⠌⠒","⠉⠌⠒⠅","⠉⠌⠒⠴","⠉⠌⠔","⠉⠌⠂","⠉⠌⠂⠁","⠉⠌⠂⠢","⠉⠌⠂⠃","⠉⠌⠂⠄","⠉⠌⠂⠦","⠉⠌⠂⠲","⠉⠌⠂⠴","⠉⠌⠢","⠉⠌⠃","⠉⠌⠃⠄","⠉⠌⠄","⠉⠌⠌","⠉⠌⠶","⠉⠌⠅","⠉⠌⠆","⠉⠌⠖","⠉⠌⠦","⠉⠌⠲","⠉⠌⠴","⠉⠥","⠉⠭","⠉⠭⠁","⠉⠭⠄","⠉⠷","⠉⠷⠅","⠉⠷⠴","⠉⠥⠔","⠉⠥⠂","⠉⠥⠂⠁","⠉⠥⠂⠢","⠉⠥⠂⠃","⠉⠥⠂⠄","⠉⠥⠂⠦","⠉⠥⠂⠲","⠉⠥⠂⠴","⠉⠥⠢","⠉⠥⠃","⠉⠥⠃⠄","⠉⠥⠄","⠉⠥⠌","⠉⠿","⠉⠥⠅","⠉⠥⠆","⠉⠥⠖","⠉⠥⠦","⠉⠥⠲","⠉⠥⠴","⠉⠧","⠉⠧⠁","⠉⠧⠁⠁","⠉⠧⠁⠄","⠉⠧⠒","⠉⠧⠒⠅","⠉⠧⠒⠴","⠉⠧⠔","⠉⠧⠂","⠉⠧⠂⠁","⠉⠧⠂⠢","⠉⠧⠂⠃","⠉⠧⠂⠄","⠉⠧⠂⠦","⠉⠧⠂⠲","⠉⠧⠂⠴","⠉⠧⠢","⠉⠧⠃","⠉⠧⠃⠄","⠉⠧⠄","⠉⠧⠌","⠉⠧⠶","⠉⠧⠅","⠉⠧⠆","⠉⠧⠖","⠉⠧⠦","⠉⠧⠲","⠉⠧⠴","⠉⠧⠗","⠉⠧⠗⠁","⠉⠧⠗⠁⠁","⠉⠧⠗⠁⠄","⠉⠧⠗⠒","⠉⠧⠗⠒⠅","⠉⠧⠗⠒⠴","⠉⠧⠗⠔","⠉⠧⠗⠂","⠉⠧⠗⠂⠁","⠉⠧⠗⠂⠢","⠉⠧⠗⠂⠃","⠉⠧⠗⠂⠄","⠉⠧⠗⠂⠦","⠉⠧⠗⠂⠲","⠉⠧⠗⠂⠴","⠉⠧⠗⠢","⠉⠧⠗⠃","⠉⠧⠗⠃⠄","⠉⠧⠗⠄","⠉⠧⠗⠌","⠉⠧⠗⠶","⠉⠧⠗⠅","⠉⠧⠗⠆","⠉⠧⠗⠖","⠉⠧⠗⠦","⠉⠧⠗⠲","⠉⠧⠗⠴","⠉⠽","⠉⠽⠁","⠉⠽⠁⠁","⠉⠽⠁⠄","⠉⠽⠒","⠉⠽⠒⠅","⠉⠽⠒⠴","⠉⠽⠔","⠉⠽⠂","⠉⠽⠂⠁","⠉⠽⠂⠢","⠉⠽⠂⠃","⠉⠽⠂⠄","⠉⠽⠂⠦","⠉⠽⠂⠲","⠉⠽⠂⠴","⠉⠽⠢","⠉⠽⠃","⠉⠽⠃⠄","⠉⠽⠄","⠉⠽⠌","⠉⠽⠶","⠉⠽⠅","⠉⠽⠆","⠉⠽⠖","⠉⠽⠦","⠉⠽⠲","⠉⠽⠴","⠉⠬","⠉⠬⠁","⠉⠬⠁⠁","⠉⠬⠁⠄","⠉⠬⠒","⠉⠬⠒⠅","⠉⠬⠒⠴","⠉⠬⠔","⠉⠬⠂","⠉⠬⠂⠁","⠉⠬⠂⠢","⠉⠬⠂⠃","⠉⠬⠂⠄","⠉⠬⠂⠦","⠉⠬⠂⠲","⠉⠬⠂⠴","⠉⠬⠢","⠉⠬⠃","⠉⠬⠃⠄","⠉⠬⠄","⠉⠬⠌","⠉⠬⠶","⠉⠬⠅","⠉⠬⠆","⠉⠬⠖","⠉⠬⠦","⠉⠬⠲","⠉⠬⠴","⠉⠍","⠉⠍⠁","⠉⠍⠁⠁","⠉⠍⠁⠄","⠉⠛","⠉⠛⠅","⠉⠛⠴","⠉⠍⠔","⠉⠯","⠉⠯⠁","⠉⠯⠢","⠉⠯⠃","⠉⠯⠄","⠉⠯⠦","⠉⠯⠲","⠉⠯⠴","⠉⠍⠢","⠉⠍⠃","⠉⠍⠃⠄","⠉⠍⠄","⠉⠍⠌","⠉⠍⠶","⠉⠍⠅","⠉⠍⠆","⠉⠍⠖","⠉⠍⠦","⠉⠍⠲","⠉⠍⠴","⠉⠏","⠉⠏⠁","⠉⠏⠁⠁","⠉⠏⠁⠄","⠉⠏⠒","⠉⠏⠒⠅","⠉⠏⠒⠴","⠉⠏⠔","⠉⠏⠂","⠉⠏⠂⠁","⠉⠏⠂⠢","⠉⠏⠂⠃","⠉⠏⠂⠄","⠉⠏⠂⠦","⠉⠏⠂⠲","⠉⠏⠂⠴","⠉⠏⠢","⠉⠏⠃","⠉⠏⠃⠄","⠉⠏⠄","⠉⠏⠌","⠉⠏⠶","⠉⠏⠅","⠉⠏⠆","⠉⠏⠖","⠉⠏⠦","⠉⠏⠲","⠉⠏⠴","⠉⠏⠗","⠉⠏⠗⠁","⠉⠏⠗⠁⠁","⠉⠏⠗⠁⠄","⠉⠏⠗⠒","⠉⠏⠗⠒⠅","⠉⠏⠗⠒⠴","⠉⠏⠗⠔","⠉⠏⠗⠂","⠉⠏⠗⠂⠁","⠉⠏⠗⠂⠢","⠉⠏⠗⠂⠃","⠉⠏⠗⠂⠄","⠉⠏⠗⠂⠦","⠉⠏⠗⠂⠲","⠉⠏⠗⠂⠴","⠉⠏⠗⠢","⠉⠏⠗⠃","⠉⠏⠗⠃⠄","⠉⠏⠗⠄","⠉⠏⠗⠌","⠉⠏⠗⠶","⠉⠏⠗⠅","⠉⠏⠗⠆","⠉⠏⠗⠖","⠉⠏⠗⠦","⠉⠏⠗⠲","⠉⠏⠗⠴","⠉⠍⠗","⠉⠍⠗⠁","⠉⠍⠗⠁⠁","⠉⠍⠗⠁⠄","⠉⠍⠗⠒","⠉⠍⠗⠒⠅","⠉⠍⠗⠒⠴","⠉⠍⠗⠔","⠉⠍⠗⠂","⠉⠍⠗⠂⠁","⠉⠍⠗⠂⠢","⠉⠍⠗⠂⠃","⠉⠍⠗⠂⠄","⠉⠍⠗⠂⠦","⠉⠍⠗⠂⠲","⠉⠍⠗⠂⠴","⠉⠍⠗⠢","⠉⠍⠗⠃","⠉⠍⠗⠃⠄","⠉⠍⠗⠄","⠉⠍⠗⠌","⠉⠍⠗⠶","⠉⠍⠗⠅","⠉⠍⠗⠆","⠉⠍⠗⠖","⠉⠍⠗⠦","⠉⠍⠗⠲","⠉⠍⠗⠴","⠉⠩","⠉⠩⠁","⠉⠩⠁⠁","⠉⠩⠁⠄","⠉⠩⠒","⠉⠩⠒⠅","⠉⠩⠒⠴","⠉⠩⠔","⠉⠩⠂","⠉⠩⠂⠁","⠉⠩⠂⠢","⠉⠩⠂⠃","⠉⠩⠂⠄","⠉⠩⠂⠦","⠉⠩⠂⠲","⠉⠩⠂⠴","⠉⠩⠢","⠉⠩⠃","⠉⠩⠃⠄","⠉⠩⠄","⠉⠩⠌","⠉⠩⠶","⠉⠩⠅","⠉⠩⠆","⠉⠩⠖","⠉⠩⠦","⠉⠩⠲","⠉⠩⠴","⠉⠪","⠉⠪⠁","⠉⠪⠁⠁","⠉⠪⠁⠄","⠉⠵","⠉⠵⠅","⠉⠵⠴","⠉⠪⠔","⠉⠮","⠉⠮⠁","⠉⠮⠢","⠉⠮⠃","⠉⠮⠄","⠉⠮⠦","⠉⠮⠲","⠉⠮⠴","⠉⠪⠢","⠉⠪⠃","⠉⠪⠃⠄","⠉⠪⠄","⠉⠪⠌","⠉⠪⠶","⠉⠪⠅","⠉⠪⠆","⠉⠪⠖","⠉⠪⠦","⠉⠪⠲","⠉⠪⠴","⠉⠺","⠉⠺⠁","⠉⠺⠁⠁","⠉⠺⠁⠄","⠉⠺⠒","⠉⠺⠒⠅","⠉⠺⠒⠴","⠉⠺⠔","⠉⠺⠂","⠉⠺⠂⠁","⠉⠺⠂⠢","⠉⠺⠂⠃","⠉⠺⠂⠄","⠉⠺⠂⠦","⠉⠺⠂⠲","⠉⠺⠂⠴","⠉⠺⠢","⠉⠺⠃","⠉⠺⠃⠄","⠉⠺⠄","⠉⠺⠌","⠉⠺⠶","⠉⠺⠅","⠉⠺⠆","⠉⠺⠖","⠉⠺⠦","⠉⠺⠲","⠉⠺⠴","⠉⠕","⠉⠕⠁","⠉⠕⠁⠁","⠉⠕⠁⠄","⠉⠟","⠉⠟⠅","⠉⠟⠴","⠉⠕⠔","⠉⠕⠂","⠉⠕⠂⠁","⠉⠕⠂⠢","⠉⠕⠂⠃","⠉⠕⠂⠄","⠉⠕⠂⠦","⠉⠕⠂⠲","⠉⠕⠂⠴","⠉⠕⠢","⠉⠕⠃","⠉⠕⠃⠄","⠉⠕⠄","⠉⠕⠌","⠉⠕⠶","⠉⠕⠅","⠉⠕⠆","⠉⠕⠖","⠉⠕⠦","⠉⠕⠲","⠉⠕⠴","⠊","⠊⠁","⠊⠁⠁","⠊⠁⠄","⠊⠒","⠊⠒⠅","⠊⠒⠴","⠊⠔","⠊⠂","⠊⠂⠁","⠊⠂⠢","⠊⠂⠃","⠊⠂⠄","⠊⠂⠦","⠊⠂⠲","⠊⠂⠴","⠊⠢","⠊⠃","⠊⠃⠄","⠊⠄","⠊⠌","⠊⠶","⠊⠅","⠊⠆","⠊⠖","⠊⠦","⠊⠲","⠊⠴","⠊⠗","⠊⠗⠁","⠊⠗⠁⠁","⠊⠗⠁⠄","⠊⠗⠒","⠊⠗⠒⠅","⠊⠗⠒⠴","⠊⠗⠔","⠊⠗⠂","⠊⠗⠂⠁","⠊⠗⠂⠢","⠊⠗⠂⠃","⠊⠗⠂⠄","⠊⠗⠂⠦","⠊⠗⠂⠲","⠊⠗⠂⠴","⠊⠗⠢","⠊⠗⠃","⠊⠗⠃⠄","⠊⠗⠄","⠊⠗⠌","⠊⠗⠶","⠊⠗⠅","⠊⠗⠆","⠊⠗⠖","⠊⠗⠦","⠊⠗⠲","⠊⠗⠴","⠊⠜","⠊⠜⠁","⠊⠜⠁⠁","⠊⠜⠁⠄","⠊⠜⠒","⠊⠜⠒⠅","⠊⠜⠒⠴","⠊⠜⠔","⠊⠜⠂","⠊⠜⠂⠁","⠊⠜⠂⠢","⠊⠜⠂⠃","⠊⠜⠂⠄","⠊⠜⠂⠦","⠊⠜⠂⠲","⠊⠜⠂⠴","⠊⠜⠢","⠊⠜⠃","⠊⠜⠃⠄","⠊⠜⠄","⠊⠜⠌","⠊⠜⠶","⠊⠜⠅","⠊⠜⠆","⠊⠜⠖","⠊⠜⠦","⠊⠜⠲","⠊⠜⠴","⠊⠜⠗","⠊⠜⠗⠁","⠊⠜⠗⠁⠁","⠊⠜⠗⠁⠄","⠊⠜⠗⠒","⠊⠜⠗⠒⠅","⠊⠜⠗⠒⠴","⠊⠜⠗⠔","⠊⠜⠗⠂","⠊⠜⠗⠂⠁","⠊⠜⠗⠂⠢","⠊⠜⠗⠂⠃","⠊⠜⠗⠂⠄","⠊⠜⠗⠂⠦","⠊⠜⠗⠂⠲","⠊⠜⠗⠂⠴","⠊⠜⠗⠢","⠊⠜⠗⠃","⠊⠜⠗⠃⠄","⠊⠜⠗⠄","⠊⠜⠗⠌","⠊⠜⠗⠶","⠊⠜⠗⠅","⠊⠜⠗⠆","⠊⠜⠗⠖","⠊⠜⠗⠦","⠊⠜⠗⠲","⠊⠜⠗⠴","⠊⠎","⠊⠹","⠊⠹⠁","⠊⠹⠄","⠊⠾","⠊⠾⠅","⠊⠾⠴","⠊⠎⠔","⠊⠞","⠊⠞⠁","⠊⠞⠢","⠊⠞⠃","⠊⠞⠄","⠊⠞⠦","⠊⠞⠲","⠊⠞⠴","⠊⠎⠢","⠊⠎⠃","⠊⠎⠃⠄","⠊⠎⠄","⠊⠎⠌","⠊⠎⠶","⠊⠎⠅","⠊⠎⠆","⠊⠎⠖","⠊⠎⠦","⠊⠎⠲","⠊⠎⠴","⠊⠝","⠊⠝⠁","⠊⠝⠁⠁","⠊⠝⠁⠄","⠊⠝⠒","⠊⠝⠒⠅","⠊⠝⠒⠴","⠊⠝⠔","⠊⠝⠂","⠊⠝⠂⠁","⠊⠝⠂⠢","⠊⠝⠂⠃","⠊⠝⠂⠄","⠊⠝⠂⠦","⠊⠝⠂⠲","⠊⠝⠂⠴","⠊⠝⠢","⠊⠝⠃","⠊⠝⠃⠄","⠊⠝⠄","⠊⠝⠌","⠊⠝⠶","⠊⠝⠅","⠊⠝⠆","⠊⠝⠖","⠊⠝⠦","⠊⠝⠲","⠊⠝⠴","⠊⠱","⠊⠱⠁","⠊⠱⠁⠁","⠊⠱⠁⠄","⠊⠡","⠊⠡⠅","⠊⠡⠴","⠊⠱⠔","⠊⠳","⠊⠳⠁","⠊⠳⠢","⠊⠳⠃","⠊⠳⠄","⠊⠳⠦","⠊⠳⠲","⠊⠳⠴","⠊⠱⠢","⠊⠱⠃","⠊⠱⠃⠄","⠊⠱⠄","⠊⠱⠌","⠊⠻","⠊⠱⠅","⠊⠱⠆","⠊⠱⠖","⠊⠱⠦","⠊⠱⠲","⠊⠱⠴","⠊⠌","⠊⠌⠁","⠊⠌⠁⠁","⠊⠌⠁⠄","⠊⠌⠒","⠊⠌⠒⠅","⠊⠌⠒⠴","⠊⠌⠔","⠊⠌⠂","⠊⠌⠂⠁","⠊⠌⠂⠢","⠊⠌⠂⠃","⠊⠌⠂⠄","⠊⠌⠂⠦","⠊⠌⠂⠲","⠊⠌⠂⠴","⠊⠌⠢","⠊⠌⠃","⠊⠌⠃⠄","⠊⠌⠄","⠊⠌⠌","⠊⠌⠶","⠊⠌⠅","⠊⠌⠆","⠊⠌⠖","⠊⠌⠦","⠊⠌⠲","⠊⠌⠴","⠊⠥","⠊⠭","⠊⠭⠁","⠊⠭⠄","⠊⠷","⠊⠷⠅","⠊⠷⠴","⠊⠥⠔","⠊⠥⠂","⠊⠥⠂⠁","⠊⠥⠂⠢","⠊⠥⠂⠃","⠊⠥⠂⠄","⠊⠥⠂⠦","⠊⠥⠂⠲","⠊⠥⠂⠴","⠊⠥⠢","⠊⠥⠃","⠊⠥⠃⠄","⠊⠥⠄","⠊⠥⠌","⠊⠿","⠊⠥⠅","⠊⠥⠆","⠊⠥⠖","⠊⠥⠦","⠊⠥⠲","⠊⠥⠴","⠊⠧","⠊⠧⠁","⠊⠧⠁⠁","⠊⠧⠁⠄","⠊⠧⠒","⠊⠧⠒⠅","⠊⠧⠒⠴","⠊⠧⠔","⠊⠧⠂","⠊⠧⠂⠁","⠊⠧⠂⠢","⠊⠧⠂⠃","⠊⠧⠂⠄","⠊⠧⠂⠦","⠊⠧⠂⠲","⠊⠧⠂⠴","⠊⠧⠢","⠊⠧⠃","⠊⠧⠃⠄","⠊⠧⠄","⠊⠧⠌","⠊⠧⠶","⠊⠧⠅","⠊⠧⠆","⠊⠧⠖","⠊⠧⠦","⠊⠧⠲","⠊⠧⠴","⠊⠧⠗","⠊⠧⠗⠁","⠊⠧⠗⠁⠁","⠊⠧⠗⠁⠄","⠊⠧⠗⠒","⠊⠧⠗⠒⠅","⠊⠧⠗⠒⠴","⠊⠧⠗⠔","⠊⠧⠗⠂","⠊⠧⠗⠂⠁","⠊⠧⠗⠂⠢","⠊⠧⠗⠂⠃","⠊⠧⠗⠂⠄","⠊⠧⠗⠂⠦","⠊⠧⠗⠂⠲","⠊⠧⠗⠂⠴","⠊⠧⠗⠢","⠊⠧⠗⠃","⠊⠧⠗⠃⠄","⠊⠧⠗⠄","⠊⠧⠗⠌","⠊⠧⠗⠶","⠊⠧⠗⠅","⠊⠧⠗⠆","⠊⠧⠗⠖","⠊⠧⠗⠦","⠊⠧⠗⠲","⠊⠧⠗⠴","⠊⠽","⠊⠽⠁","⠊⠽⠁⠁","⠊⠽⠁⠄","⠊⠽⠒","⠊⠽⠒⠅","⠊⠽⠒⠴","⠊⠽⠔","⠊⠽⠂","⠊⠽⠂⠁","⠊⠽⠂⠢","⠊⠽⠂⠃","⠊⠽⠂⠄","⠊⠽⠂⠦","⠊⠽⠂⠲","⠊⠽⠂⠴","⠊⠽⠢","⠊⠽⠃","⠊⠽⠃⠄","⠊⠽⠄","⠊⠽⠌","⠊⠽⠶","⠊⠽⠅","⠊⠽⠆","⠊⠽⠖","⠊⠽⠦","⠊⠽⠲","⠊⠽⠴","⠊⠬","⠊⠬⠁","⠊⠬⠁⠁","⠊⠬⠁⠄","⠊⠬⠒","⠊⠬⠒⠅","⠊⠬⠒⠴","⠊⠬⠔","⠊⠬⠂","⠊⠬⠂⠁","⠊⠬⠂⠢","⠊⠬⠂⠃","⠊⠬⠂⠄","⠊⠬⠂⠦","⠊⠬⠂⠲","⠊⠬⠂⠴","⠊⠬⠢","⠊⠬⠃","⠊⠬⠃⠄","⠊⠬⠄","⠊⠬⠌","⠊⠬⠶","⠊⠬⠅","⠊⠬⠆","⠊⠬⠖","⠊⠬⠦","⠊⠬⠲","⠊⠬⠴","⠊⠍","⠊⠍⠁","⠊⠍⠁⠁","⠊⠍⠁⠄","⠊⠛","⠊⠛⠅","⠊⠛⠴","⠊⠍⠔","⠊⠯","⠊⠯⠁","⠊⠯⠢","⠊⠯⠃","⠊⠯⠄","⠊⠯⠦","⠊⠯⠲","⠊⠯⠴","⠊⠍⠢","⠊⠍⠃","⠊⠍⠃⠄","⠊⠍⠄","⠊⠍⠌","⠊⠍⠶","⠊⠍⠅","⠊⠍⠆","⠊⠍⠖","⠊⠍⠦","⠊⠍⠲","⠊⠍⠴","⠊⠏","⠊⠏⠁","⠊⠏⠁⠁","⠊⠏⠁⠄","⠊⠏⠒","⠊⠏⠒⠅","⠊⠏⠒⠴","⠊⠏⠔","⠊⠏⠂","⠊⠏⠂⠁","⠊⠏⠂⠢","⠊⠏⠂⠃","⠊⠏⠂⠄","⠊⠏⠂⠦","⠊⠏⠂⠲","⠊⠏⠂⠴","⠊⠏⠢","⠊⠏⠃","⠊⠏⠃⠄","⠊⠏⠄","⠊⠏⠌","⠊⠏⠶","⠊⠏⠅","⠊⠏⠆","⠊⠏⠖","⠊⠏⠦","⠊⠏⠲","⠊⠏⠴","⠊⠏⠗","⠊⠏⠗⠁","⠊⠏⠗⠁⠁","⠊⠏⠗⠁⠄","⠊⠏⠗⠒","⠊⠏⠗⠒⠅","⠊⠏⠗⠒⠴","⠊⠏⠗⠔","⠊⠏⠗⠂","⠊⠏⠗⠂⠁","⠊⠏⠗⠂⠢","⠊⠏⠗⠂⠃","⠊⠏⠗⠂⠄","⠊⠏⠗⠂⠦","⠊⠏⠗⠂⠲","⠊⠏⠗⠂⠴","⠊⠏⠗⠢","⠊⠏⠗⠃","⠊⠏⠗⠃⠄","⠊⠏⠗⠄","⠊⠏⠗⠌","⠊⠏⠗⠶","⠊⠏⠗⠅","⠊⠏⠗⠆","⠊⠏⠗⠖","⠊⠏⠗⠦","⠊⠏⠗⠲","⠊⠏⠗⠴","⠊⠍⠗","⠊⠍⠗⠁","⠊⠍⠗⠁⠁","⠊⠍⠗⠁⠄","⠊⠍⠗⠒","⠊⠍⠗⠒⠅","⠊⠍⠗⠒⠴","⠊⠍⠗⠔","⠊⠍⠗⠂","⠊⠍⠗⠂⠁","⠊⠍⠗⠂⠢","⠊⠍⠗⠂⠃","⠊⠍⠗⠂⠄","⠊⠍⠗⠂⠦","⠊⠍⠗⠂⠲","⠊⠍⠗⠂⠴","⠊⠍⠗⠢","⠊⠍⠗⠃","⠊⠍⠗⠃⠄","⠊⠍⠗⠄","⠊⠍⠗⠌","⠊⠍⠗⠶","⠊⠍⠗⠅","⠊⠍⠗⠆","⠊⠍⠗⠖","⠊⠍⠗⠦","⠊⠍⠗⠲","⠊⠍⠗⠴","⠊⠩","⠊⠩⠁","⠊⠩⠁⠁","⠊⠩⠁⠄","⠊⠩⠒","⠊⠩⠒⠅","⠊⠩⠒⠴","⠊⠩⠔","⠊⠩⠂","⠊⠩⠂⠁","⠊⠩⠂⠢","⠊⠩⠂⠃","⠊⠩⠂⠄","⠊⠩⠂⠦","⠊⠩⠂⠲","⠊⠩⠂⠴","⠊⠩⠢","⠊⠩⠃","⠊⠩⠃⠄","⠊⠩⠄","⠊⠩⠌","⠊⠩⠶","⠊⠩⠅","⠊⠩⠆","⠊⠩⠖","⠊⠩⠦","⠊⠩⠲","⠊⠩⠴","⠊⠪","⠊⠪⠁","⠊⠪⠁⠁","⠊⠪⠁⠄","⠊⠵","⠊⠵⠅","⠊⠵⠴","⠊⠪⠔","⠊⠮","⠊⠮⠁","⠊⠮⠢","⠊⠮⠃","⠊⠮⠄","⠊⠮⠦","⠊⠮⠲","⠊⠮⠴","⠊⠪⠢","⠊⠪⠃","⠊⠪⠃⠄","⠊⠪⠄","⠊⠪⠌","⠊⠪⠶","⠊⠪⠅","⠊⠪⠆","⠊⠪⠖","⠊⠪⠦","⠊⠪⠲","⠊⠪⠴","⠊⠺","⠊⠺⠁","⠊⠺⠁⠁","⠊⠺⠁⠄","⠊⠺⠒","⠊⠺⠒⠅","⠊⠺⠒⠴","⠊⠺⠔","⠊⠺⠂","⠊⠺⠂⠁","⠊⠺⠂⠢","⠊⠺⠂⠃","⠊⠺⠂⠄","⠊⠺⠂⠦","⠊⠺⠂⠲","⠊⠺⠂⠴","⠊⠺⠢","⠊⠺⠃","⠊⠺⠃⠄","⠊⠺⠄","⠊⠺⠌","⠊⠺⠶","⠊⠺⠅","⠊⠺⠆","⠊⠺⠖","⠊⠺⠦","⠊⠺⠲","⠊⠺⠴","⠊⠕","⠊⠕⠁","⠊⠕⠁⠁","⠊⠕⠁⠄","⠊⠟","⠊⠟⠅","⠊⠟⠴","⠊⠕⠔","⠊⠕⠂","⠊⠕⠂⠁","⠊⠕⠂⠢","⠊⠕⠂⠃","⠊⠕⠂⠄","⠊⠕⠂⠦","⠊⠕⠂⠲","⠊⠕⠂⠴","⠊⠕⠢","⠊⠕⠃","⠊⠕⠃⠄","⠊⠕⠄","⠊⠕⠌","⠊⠕⠶","⠊⠕⠅","⠊⠕⠆","⠊⠕⠖","⠊⠕⠦","⠊⠕⠲","⠊⠕⠴","⠠⠊","⠠⠊⠁","⠠⠊⠁⠁","⠠⠊⠁⠄","⠠⠊⠒","⠠⠊⠒⠅","⠠⠊⠒⠴","⠠⠊⠔","⠠⠊⠂","⠠⠊⠂⠁","⠠⠊⠂⠢","⠠⠊⠂⠃","⠠⠊⠂⠄","⠠⠊⠂⠦","⠠⠊⠂⠲","⠠⠊⠂⠴","⠠⠊⠢","⠠⠊⠃","⠠⠊⠃⠄","⠠⠊⠄","⠠⠊⠌","⠠⠊⠶","⠠⠊⠅","⠠⠊⠆","⠠⠊⠖","⠠⠊⠦","⠠⠊⠲","⠠⠊⠴","⠠⠊⠗","⠠⠊⠗⠁","⠠⠊⠗⠁⠁","⠠⠊⠗⠁⠄","⠠⠊⠗⠒","⠠⠊⠗⠒⠅","⠠⠊⠗⠒⠴","⠠⠊⠗⠔","⠠⠊⠗⠂","⠠⠊⠗⠂⠁","⠠⠊⠗⠂⠢","⠠⠊⠗⠂⠃","⠠⠊⠗⠂⠄","⠠⠊⠗⠂⠦","⠠⠊⠗⠂⠲","⠠⠊⠗⠂⠴","⠠⠊⠗⠢","⠠⠊⠗⠃","⠠⠊⠗⠃⠄","⠠⠊⠗⠄","⠠⠊⠗⠌","⠠⠊⠗⠶","⠠⠊⠗⠅","⠠⠊⠗⠆","⠠⠊⠗⠖","⠠⠊⠗⠦","⠠⠊⠗⠲","⠠⠊⠗⠴","⠠⠊⠜","⠠⠊⠜⠁","⠠⠊⠜⠁⠁","⠠⠊⠜⠁⠄","⠠⠊⠜⠒","⠠⠊⠜⠒⠅","⠠⠊⠜⠒⠴","⠠⠊⠜⠔","⠠⠊⠜⠂","⠠⠊⠜⠂⠁","⠠⠊⠜⠂⠢","⠠⠊⠜⠂⠃","⠠⠊⠜⠂⠄","⠠⠊⠜⠂⠦","⠠⠊⠜⠂⠲","⠠⠊⠜⠂⠴","⠠⠊⠜⠢","⠠⠊⠜⠃","⠠⠊⠜⠃⠄","⠠⠊⠜⠄","⠠⠊⠜⠌","⠠⠊⠜⠶","⠠⠊⠜⠅","⠠⠊⠜⠆","⠠⠊⠜⠖","⠠⠊⠜⠦","⠠⠊⠜⠲","⠠⠊⠜⠴","⠠⠊⠜⠗","⠠⠊⠜⠗⠁","⠠⠊⠜⠗⠁⠁","⠠⠊⠜⠗⠁⠄","⠠⠊⠜⠗⠒","⠠⠊⠜⠗⠒⠅","⠠⠊⠜⠗⠒⠴","⠠⠊⠜⠗⠔","⠠⠊⠜⠗⠂","⠠⠊⠜⠗⠂⠁","⠠⠊⠜⠗⠂⠢","⠠⠊⠜⠗⠂⠃","⠠⠊⠜⠗⠂⠄","⠠⠊⠜⠗⠂⠦","⠠⠊⠜⠗⠂⠲","⠠⠊⠜⠗⠂⠴","⠠⠊⠜⠗⠢","⠠⠊⠜⠗⠃","⠠⠊⠜⠗⠃⠄","⠠⠊⠜⠗⠄","⠠⠊⠜⠗⠌","⠠⠊⠜⠗⠶","⠠⠊⠜⠗⠅","⠠⠊⠜⠗⠆","⠠⠊⠜⠗⠖","⠠⠊⠜⠗⠦","⠠⠊⠜⠗⠲","⠠⠊⠜⠗⠴","⠠⠊⠎","⠠⠊⠹","⠠⠊⠹⠁","⠠⠊⠹⠄","⠠⠊⠾","⠠⠊⠾⠅","⠠⠊⠾⠴","⠠⠊⠎⠔","⠠⠊⠞","⠠⠊⠞⠁","⠠⠊⠞⠢","⠠⠊⠞⠃","⠠⠊⠞⠄","⠠⠊⠞⠦","⠠⠊⠞⠲","⠠⠊⠞⠴","⠠⠊⠎⠢","⠠⠊⠎⠃","⠠⠊⠎⠃⠄","⠠⠊⠎⠄","⠠⠊⠎⠌","⠠⠊⠎⠶","⠠⠊⠎⠅","⠠⠊⠎⠆","⠠⠊⠎⠖","⠠⠊⠎⠦","⠠⠊⠎⠲","⠠⠊⠎⠴","⠠⠊⠝","⠠⠊⠝⠁","⠠⠊⠝⠁⠁","⠠⠊⠝⠁⠄","⠠⠊⠝⠒","⠠⠊⠝⠒⠅","⠠⠊⠝⠒⠴","⠠⠊⠝⠔","⠠⠊⠝⠂","⠠⠊⠝⠂⠁","⠠⠊⠝⠂⠢","⠠⠊⠝⠂⠃","⠠⠊⠝⠂⠄","⠠⠊⠝⠂⠦","⠠⠊⠝⠂⠲","⠠⠊⠝⠂⠴","⠠⠊⠝⠢","⠠⠊⠝⠃","⠠⠊⠝⠃⠄","⠠⠊⠝⠄","⠠⠊⠝⠌","⠠⠊⠝⠶","⠠⠊⠝⠅","⠠⠊⠝⠆","⠠⠊⠝⠖","⠠⠊⠝⠦","⠠⠊⠝⠲","⠠⠊⠝⠴","⠠⠊⠱","⠠⠊⠱⠁","⠠⠊⠱⠁⠁","⠠⠊⠱⠁⠄","⠠⠊⠡","⠠⠊⠡⠅","⠠⠊⠡⠴","⠠⠊⠱⠔","⠠⠊⠳","⠠⠊⠳⠁","⠠⠊⠳⠢","⠠⠊⠳⠃","⠠⠊⠳⠄","⠠⠊⠳⠦","⠠⠊⠳⠲","⠠⠊⠳⠴","⠠⠊⠱⠢","⠠⠊⠱⠃","⠠⠊⠱⠃⠄","⠠⠊⠱⠄","⠠⠊⠱⠌","⠠⠊⠻","⠠⠊⠱⠅","⠠⠊⠱⠆","⠠⠊⠱⠖","⠠⠊⠱⠦","⠠⠊⠱⠲","⠠⠊⠱⠴","⠠⠊⠌","⠠⠊⠌⠁","⠠⠊⠌⠁⠁","⠠⠊⠌⠁⠄","⠠⠊⠌⠒","⠠⠊⠌⠒⠅","⠠⠊⠌⠒⠴","⠠⠊⠌⠔","⠠⠊⠌⠂","⠠⠊⠌⠂⠁","⠠⠊⠌⠂⠢","⠠⠊⠌⠂⠃","⠠⠊⠌⠂⠄","⠠⠊⠌⠂⠦","⠠⠊⠌⠂⠲","⠠⠊⠌⠂⠴","⠠⠊⠌⠢","⠠⠊⠌⠃","⠠⠊⠌⠃⠄","⠠⠊⠌⠄","⠠⠊⠌⠌","⠠⠊⠌⠶","⠠⠊⠌⠅","⠠⠊⠌⠆","⠠⠊⠌⠖","⠠⠊⠌⠦","⠠⠊⠌⠲","⠠⠊⠌⠴","⠠⠊⠥","⠠⠊⠭","⠠⠊⠭⠁","⠠⠊⠭⠄","⠠⠊⠷","⠠⠊⠷⠅","⠠⠊⠷⠴","⠠⠊⠥⠔","⠠⠊⠥⠂","⠠⠊⠥⠂⠁","⠠⠊⠥⠂⠢","⠠⠊⠥⠂⠃","⠠⠊⠥⠂⠄","⠠⠊⠥⠂⠦","⠠⠊⠥⠂⠲","⠠⠊⠥⠂⠴","⠠⠊⠥⠢","⠠⠊⠥⠃","⠠⠊⠥⠃⠄","⠠⠊⠥⠄","⠠⠊⠥⠌","⠠⠊⠿","⠠⠊⠥⠅","⠠⠊⠥⠆","⠠⠊⠥⠖","⠠⠊⠥⠦","⠠⠊⠥⠲","⠠⠊⠥⠴","⠠⠊⠧","⠠⠊⠧⠁","⠠⠊⠧⠁⠁","⠠⠊⠧⠁⠄","⠠⠊⠧⠒","⠠⠊⠧⠒⠅","⠠⠊⠧⠒⠴","⠠⠊⠧⠔","⠠⠊⠧⠂","⠠⠊⠧⠂⠁","⠠⠊⠧⠂⠢","⠠⠊⠧⠂⠃","⠠⠊⠧⠂⠄","⠠⠊⠧⠂⠦","⠠⠊⠧⠂⠲","⠠⠊⠧⠂⠴","⠠⠊⠧⠢","⠠⠊⠧⠃","⠠⠊⠧⠃⠄","⠠⠊⠧⠄","⠠⠊⠧⠌","⠠⠊⠧⠶","⠠⠊⠧⠅","⠠⠊⠧⠆","⠠⠊⠧⠖","⠠⠊⠧⠦","⠠⠊⠧⠲","⠠⠊⠧⠴","⠠⠊⠧⠗","⠠⠊⠧⠗⠁","⠠⠊⠧⠗⠁⠁","⠠⠊⠧⠗⠁⠄","⠠⠊⠧⠗⠒","⠠⠊⠧⠗⠒⠅","⠠⠊⠧⠗⠒⠴","⠠⠊⠧⠗⠔","⠠⠊⠧⠗⠂","⠠⠊⠧⠗⠂⠁","⠠⠊⠧⠗⠂⠢","⠠⠊⠧⠗⠂⠃","⠠⠊⠧⠗⠂⠄","⠠⠊⠧⠗⠂⠦","⠠⠊⠧⠗⠂⠲","⠠⠊⠧⠗⠂⠴","⠠⠊⠧⠗⠢","⠠⠊⠧⠗⠃","⠠⠊⠧⠗⠃⠄","⠠⠊⠧⠗⠄","⠠⠊⠧⠗⠌","⠠⠊⠧⠗⠶","⠠⠊⠧⠗⠅","⠠⠊⠧⠗⠆","⠠⠊⠧⠗⠖","⠠⠊⠧⠗⠦","⠠⠊⠧⠗⠲","⠠⠊⠧⠗⠴","⠠⠊⠽","⠠⠊⠽⠁","⠠⠊⠽⠁⠁","⠠⠊⠽⠁⠄","⠠⠊⠽⠒","⠠⠊⠽⠒⠅","⠠⠊⠽⠒⠴","⠠⠊⠽⠔","⠠⠊⠽⠂","⠠⠊⠽⠂⠁","⠠⠊⠽⠂⠢","⠠⠊⠽⠂⠃","⠠⠊⠽⠂⠄","⠠⠊⠽⠂⠦","⠠⠊⠽⠂⠲","⠠⠊⠽⠂⠴","⠠⠊⠽⠢","⠠⠊⠽⠃","⠠⠊⠽⠃⠄","⠠⠊⠽⠄","⠠⠊⠽⠌","⠠⠊⠽⠶","⠠⠊⠽⠅","⠠⠊⠽⠆","⠠⠊⠽⠖","⠠⠊⠽⠦","⠠⠊⠽⠲","⠠⠊⠽⠴","⠠⠊⠬","⠠⠊⠬⠁","⠠⠊⠬⠁⠁","⠠⠊⠬⠁⠄","⠠⠊⠬⠒","⠠⠊⠬⠒⠅","⠠⠊⠬⠒⠴","⠠⠊⠬⠔","⠠⠊⠬⠂","⠠⠊⠬⠂⠁","⠠⠊⠬⠂⠢","⠠⠊⠬⠂⠃","⠠⠊⠬⠂⠄","⠠⠊⠬⠂⠦","⠠⠊⠬⠂⠲","⠠⠊⠬⠂⠴","⠠⠊⠬⠢","⠠⠊⠬⠃","⠠⠊⠬⠃⠄","⠠⠊⠬⠄","⠠⠊⠬⠌","⠠⠊⠬⠶","⠠⠊⠬⠅","⠠⠊⠬⠆","⠠⠊⠬⠖","⠠⠊⠬⠦","⠠⠊⠬⠲","⠠⠊⠬⠴","⠠⠊⠍","⠠⠊⠍⠁","⠠⠊⠍⠁⠁","⠠⠊⠍⠁⠄","⠠⠊⠛","⠠⠊⠛⠅","⠠⠊⠛⠴","⠠⠊⠍⠔","⠠⠊⠯","⠠⠊⠯⠁","⠠⠊⠯⠢","⠠⠊⠯⠃","⠠⠊⠯⠄","⠠⠊⠯⠦","⠠⠊⠯⠲","⠠⠊⠯⠴","⠠⠊⠍⠢","⠠⠊⠍⠃","⠠⠊⠍⠃⠄","⠠⠊⠍⠄","⠠⠊⠍⠌","⠠⠊⠍⠶","⠠⠊⠍⠅","⠠⠊⠍⠆","⠠⠊⠍⠖","⠠⠊⠍⠦","⠠⠊⠍⠲","⠠⠊⠍⠴","⠠⠊⠏","⠠⠊⠏⠁","⠠⠊⠏⠁⠁","⠠⠊⠏⠁⠄","⠠⠊⠏⠒","⠠⠊⠏⠒⠅","⠠⠊⠏⠒⠴","⠠⠊⠏⠔","⠠⠊⠏⠂","⠠⠊⠏⠂⠁","⠠⠊⠏⠂⠢","⠠⠊⠏⠂⠃","⠠⠊⠏⠂⠄","⠠⠊⠏⠂⠦","⠠⠊⠏⠂⠲","⠠⠊⠏⠂⠴","⠠⠊⠏⠢","⠠⠊⠏⠃","⠠⠊⠏⠃⠄","⠠⠊⠏⠄","⠠⠊⠏⠌","⠠⠊⠏⠶","⠠⠊⠏⠅","⠠⠊⠏⠆","⠠⠊⠏⠖","⠠⠊⠏⠦","⠠⠊⠏⠲","⠠⠊⠏⠴","⠠⠊⠏⠗","⠠⠊⠏⠗⠁","⠠⠊⠏⠗⠁⠁","⠠⠊⠏⠗⠁⠄","⠠⠊⠏⠗⠒","⠠⠊⠏⠗⠒⠅","⠠⠊⠏⠗⠒⠴","⠠⠊⠏⠗⠔","⠠⠊⠏⠗⠂","⠠⠊⠏⠗⠂⠁","⠠⠊⠏⠗⠂⠢","⠠⠊⠏⠗⠂⠃","⠠⠊⠏⠗⠂⠄","⠠⠊⠏⠗⠂⠦","⠠⠊⠏⠗⠂⠲","⠠⠊⠏⠗⠂⠴","⠠⠊⠏⠗⠢","⠠⠊⠏⠗⠃","⠠⠊⠏⠗⠃⠄","⠠⠊⠏⠗⠄","⠠⠊⠏⠗⠌","⠠⠊⠏⠗⠶","⠠⠊⠏⠗⠅","⠠⠊⠏⠗⠆","⠠⠊⠏⠗⠖","⠠⠊⠏⠗⠦","⠠⠊⠏⠗⠲","⠠⠊⠏⠗⠴","⠠⠊⠍⠗","⠠⠊⠍⠗⠁","⠠⠊⠍⠗⠁⠁","⠠⠊⠍⠗⠁⠄","⠠⠊⠍⠗⠒","⠠⠊⠍⠗⠒⠅","⠠⠊⠍⠗⠒⠴","⠠⠊⠍⠗⠔","⠠⠊⠍⠗⠂","⠠⠊⠍⠗⠂⠁","⠠⠊⠍⠗⠂⠢","⠠⠊⠍⠗⠂⠃","⠠⠊⠍⠗⠂⠄","⠠⠊⠍⠗⠂⠦","⠠⠊⠍⠗⠂⠲","⠠⠊⠍⠗⠂⠴","⠠⠊⠍⠗⠢","⠠⠊⠍⠗⠃","⠠⠊⠍⠗⠃⠄","⠠⠊⠍⠗⠄","⠠⠊⠍⠗⠌","⠠⠊⠍⠗⠶","⠠⠊⠍⠗⠅","⠠⠊⠍⠗⠆","⠠⠊⠍⠗⠖","⠠⠊⠍⠗⠦","⠠⠊⠍⠗⠲","⠠⠊⠍⠗⠴","⠠⠊⠩","⠠⠊⠩⠁","⠠⠊⠩⠁⠁","⠠⠊⠩⠁⠄","⠠⠊⠩⠒","⠠⠊⠩⠒⠅","⠠⠊⠩⠒⠴","⠠⠊⠩⠔","⠠⠊⠩⠂","⠠⠊⠩⠂⠁","⠠⠊⠩⠂⠢","⠠⠊⠩⠂⠃","⠠⠊⠩⠂⠄","⠠⠊⠩⠂⠦","⠠⠊⠩⠂⠲","⠠⠊⠩⠂⠴","⠠⠊⠩⠢","⠠⠊⠩⠃","⠠⠊⠩⠃⠄","⠠⠊⠩⠄","⠠⠊⠩⠌","⠠⠊⠩⠶","⠠⠊⠩⠅","⠠⠊⠩⠆","⠠⠊⠩⠖","⠠⠊⠩⠦","⠠⠊⠩⠲","⠠⠊⠩⠴","⠠⠊⠪","⠠⠊⠪⠁","⠠⠊⠪⠁⠁","⠠⠊⠪⠁⠄","⠠⠊⠵","⠠⠊⠵⠅","⠠⠊⠵⠴","⠠⠊⠪⠔","⠠⠊⠮","⠠⠊⠮⠁","⠠⠊⠮⠢","⠠⠊⠮⠃","⠠⠊⠮⠄","⠠⠊⠮⠦","⠠⠊⠮⠲","⠠⠊⠮⠴","⠠⠊⠪⠢","⠠⠊⠪⠃","⠠⠊⠪⠃⠄","⠠⠊⠪⠄","⠠⠊⠪⠌","⠠⠊⠪⠶","⠠⠊⠪⠅","⠠⠊⠪⠆","⠠⠊⠪⠖","⠠⠊⠪⠦","⠠⠊⠪⠲","⠠⠊⠪⠴","⠠⠊⠺","⠠⠊⠺⠁","⠠⠊⠺⠁⠁","⠠⠊⠺⠁⠄","⠠⠊⠺⠒","⠠⠊⠺⠒⠅","⠠⠊⠺⠒⠴","⠠⠊⠺⠔","⠠⠊⠺⠂","⠠⠊⠺⠂⠁","⠠⠊⠺⠂⠢","⠠⠊⠺⠂⠃","⠠⠊⠺⠂⠄","⠠⠊⠺⠂⠦","⠠⠊⠺⠂⠲","⠠⠊⠺⠂⠴","⠠⠊⠺⠢","⠠⠊⠺⠃","⠠⠊⠺⠃⠄","⠠⠊⠺⠄","⠠⠊⠺⠌","⠠⠊⠺⠶","⠠⠊⠺⠅","⠠⠊⠺⠆","⠠⠊⠺⠖","⠠⠊⠺⠦","⠠⠊⠺⠲","⠠⠊⠺⠴","⠠⠊⠕","⠠⠊⠕⠁","⠠⠊⠕⠁⠁","⠠⠊⠕⠁⠄","⠠⠊⠟","⠠⠊⠟⠅","⠠⠊⠟⠴","⠠⠊⠕⠔","⠠⠊⠕⠂","⠠⠊⠕⠂⠁","⠠⠊⠕⠂⠢","⠠⠊⠕⠂⠃","⠠⠊⠕⠂⠄","⠠⠊⠕⠂⠦","⠠⠊⠕⠂⠲","⠠⠊⠕⠂⠴","⠠⠊⠕⠢","⠠⠊⠕⠃","⠠⠊⠕⠃⠄","⠠⠊⠕⠄","⠠⠊⠕⠌","⠠⠊⠕⠶","⠠⠊⠕⠅","⠠⠊⠕⠆","⠠⠊⠕⠖","⠠⠊⠕⠦","⠠⠊⠕⠲","⠠⠊⠕⠴","⠐⠣","⠐⠣⠁","⠐⠣⠁⠁","⠐⠣⠁⠄","⠐⠣⠒","⠐⠣⠒⠅","⠐⠣⠒⠴","⠐⠣⠔","⠐⠣⠂","⠐⠣⠂⠁","⠐⠣⠂⠢","⠐⠣⠂⠃","⠐⠣⠂⠄","⠐⠣⠂⠦","⠐⠣⠂⠲","⠐⠣⠂⠴","⠐⠣⠢","⠐⠣⠃","⠐⠣⠃⠄","⠐⠣⠄","⠐⠣⠌","⠐⠣⠶","⠐⠣⠅","⠐⠣⠆","⠐⠣⠖","⠐⠣⠦","⠐⠣⠲","⠐⠣⠴","⠐⠗","⠐⠗⠁","⠐⠗⠁⠁","⠐⠗⠁⠄","⠐⠗⠒","⠐⠗⠒⠅","⠐⠗⠒⠴","⠐⠗⠔","⠐⠗⠂","⠐⠗⠂⠁","⠐⠗⠂⠢","⠐⠗⠂⠃","⠐⠗⠂⠄","⠐⠗⠂⠦","⠐⠗⠂⠲","⠐⠗⠂⠴","⠐⠗⠢","⠐⠗⠃","⠐⠗⠃⠄","⠐⠗⠄","⠐⠗⠌","⠐⠗⠶","⠐⠗⠅","⠐⠗⠆","⠐⠗⠖","⠐⠗⠦","⠐⠗⠲","⠐⠗⠴","⠐⠜","⠐⠜⠁","⠐⠜⠁⠁","⠐⠜⠁⠄","⠐⠜⠒","⠐⠜⠒⠅","⠐⠜⠒⠴","⠐⠜⠔","⠐⠜⠂","⠐⠜⠂⠁","⠐⠜⠂⠢","⠐⠜⠂⠃","⠐⠜⠂⠄","⠐⠜⠂⠦","⠐⠜⠂⠲","⠐⠜⠂⠴","⠐⠜⠢","⠐⠜⠃","⠐⠜⠃⠄","⠐⠜⠄","⠐⠜⠌","⠐⠜⠶","⠐⠜⠅","⠐⠜⠆","⠐⠜⠖","⠐⠜⠦","⠐⠜⠲","⠐⠜⠴","⠐⠜⠗","⠐⠜⠗⠁","⠐⠜⠗⠁⠁","⠐⠜⠗⠁⠄","⠐⠜⠗⠒","⠐⠜⠗⠒⠅","⠐⠜⠗⠒⠴","⠐⠜⠗⠔","⠐⠜⠗⠂","⠐⠜⠗⠂⠁","⠐⠜⠗⠂⠢","⠐⠜⠗⠂⠃","⠐⠜⠗⠂⠄","⠐⠜⠗⠂⠦","⠐⠜⠗⠂⠲","⠐⠜⠗⠂⠴","⠐⠜⠗⠢","⠐⠜⠗⠃","⠐⠜⠗⠃⠄","⠐⠜⠗⠄","⠐⠜⠗⠌","⠐⠜⠗⠶","⠐⠜⠗⠅","⠐⠜⠗⠆","⠐⠜⠗⠖","⠐⠜⠗⠦","⠐⠜⠗⠲","⠐⠜⠗⠴","⠐⠎","⠐⠹","⠐⠹⠁","⠐⠹⠄","⠐⠾","⠐⠾⠅","⠐⠾⠴","⠐⠎⠔","⠐⠞","⠐⠞⠁","⠐⠞⠢","⠐⠞⠃","⠐⠞⠄","⠐⠞⠦","⠐⠞⠲","⠐⠞⠴","⠐⠎⠢","⠐⠎⠃","⠐⠎⠃⠄","⠐⠎⠄","⠐⠎⠌","⠐⠎⠶","⠐⠎⠅","⠐⠎⠆","⠐⠎⠖","⠐⠎⠦","⠐⠎⠲","⠐⠎⠴","⠐⠝","⠐⠝⠁","⠐⠝⠁⠁","⠐⠝⠁⠄","⠐⠝⠒","⠐⠝⠒⠅","⠐⠝⠒⠴","⠐⠝⠔","⠐⠝⠂","⠐⠝⠂⠁","⠐⠝⠂⠢","⠐⠝⠂⠃","⠐⠝⠂⠄","⠐⠝⠂⠦","⠐⠝⠂⠲","⠐⠝⠂⠴","⠐⠝⠢","⠐⠝⠃","⠐⠝⠃⠄","⠐⠝⠄","⠐⠝⠌","⠐⠝⠶","⠐⠝⠅","⠐⠝⠆","⠐⠝⠖","⠐⠝⠦","⠐⠝⠲","⠐⠝⠴","⠐⠱","⠐⠱⠁","⠐⠱⠁⠁","⠐⠱⠁⠄","⠐⠡","⠐⠡⠅","⠐⠡⠴","⠐⠱⠔","⠐⠳","⠐⠳⠁","⠐⠳⠢","⠐⠳⠃","⠐⠳⠄","⠐⠳⠦","⠐⠳⠲","⠐⠳⠴","⠐⠱⠢","⠐⠱⠃","⠐⠱⠃⠄","⠐⠱⠄","⠐⠱⠌","⠐⠻","⠐⠱⠅","⠐⠱⠆","⠐⠱⠖","⠐⠱⠦","⠐⠱⠲","⠐⠱⠴","⠐⠌","⠐⠌⠁","⠐⠌⠁⠁","⠐⠌⠁⠄","⠐⠌⠒","⠐⠌⠒⠅","⠐⠌⠒⠴","⠐⠌⠔","⠐⠌⠂","⠐⠌⠂⠁","⠐⠌⠂⠢","⠐⠌⠂⠃","⠐⠌⠂⠄","⠐⠌⠂⠦","⠐⠌⠂⠲","⠐⠌⠂⠴","⠐⠌⠢","⠐⠌⠃","⠐⠌⠃⠄","⠐⠌⠄","⠐⠌⠌","⠐⠌⠶","⠐⠌⠅","⠐⠌⠆","⠐⠌⠖","⠐⠌⠦","⠐⠌⠲","⠐⠌⠴","⠐⠥","⠐⠭","⠐⠭⠁","⠐⠭⠄","⠐⠷","⠐⠷⠅","⠐⠷⠴","⠐⠥⠔","⠐⠥⠂","⠐⠥⠂⠁","⠐⠥⠂⠢","⠐⠥⠂⠃","⠐⠥⠂⠄","⠐⠥⠂⠦","⠐⠥⠂⠲","⠐⠥⠂⠴","⠐⠥⠢","⠐⠥⠃","⠐⠥⠃⠄","⠐⠥⠄","⠐⠥⠌","⠐⠿","⠐⠥⠅","⠐⠥⠆","⠐⠥⠖","⠐⠥⠦","⠐⠥⠲","⠐⠥⠴","⠐⠧","⠐⠧⠁","⠐⠧⠁⠁","⠐⠧⠁⠄","⠐⠧⠒","⠐⠧⠒⠅","⠐⠧⠒⠴","⠐⠧⠔","⠐⠧⠂","⠐⠧⠂⠁","⠐⠧⠂⠢","⠐⠧⠂⠃","⠐⠧⠂⠄","⠐⠧⠂⠦","⠐⠧⠂⠲","⠐⠧⠂⠴","⠐⠧⠢","⠐⠧⠃","⠐⠧⠃⠄","⠐⠧⠄","⠐⠧⠌","⠐⠧⠶","⠐⠧⠅","⠐⠧⠆","⠐⠧⠖","⠐⠧⠦","⠐⠧⠲","⠐⠧⠴","⠐⠧⠗","⠐⠧⠗⠁","⠐⠧⠗⠁⠁","⠐⠧⠗⠁⠄","⠐⠧⠗⠒","⠐⠧⠗⠒⠅","⠐⠧⠗⠒⠴","⠐⠧⠗⠔","⠐⠧⠗⠂","⠐⠧⠗⠂⠁","⠐⠧⠗⠂⠢","⠐⠧⠗⠂⠃","⠐⠧⠗⠂⠄","⠐⠧⠗⠂⠦","⠐⠧⠗⠂⠲","⠐⠧⠗⠂⠴","⠐⠧⠗⠢","⠐⠧⠗⠃","⠐⠧⠗⠃⠄","⠐⠧⠗⠄","⠐⠧⠗⠌","⠐⠧⠗⠶","⠐⠧⠗⠅","⠐⠧⠗⠆","⠐⠧⠗⠖","⠐⠧⠗⠦","⠐⠧⠗⠲","⠐⠧⠗⠴","⠐⠽","⠐⠽⠁","⠐⠽⠁⠁","⠐⠽⠁⠄","⠐⠽⠒","⠐⠽⠒⠅","⠐⠽⠒⠴","⠐⠽⠔","⠐⠽⠂","⠐⠽⠂⠁","⠐⠽⠂⠢","⠐⠽⠂⠃","⠐⠽⠂⠄","⠐⠽⠂⠦","⠐⠽⠂⠲","⠐⠽⠂⠴","⠐⠽⠢","⠐⠽⠃","⠐⠽⠃⠄","⠐⠽⠄","⠐⠽⠌","⠐⠽⠶","⠐⠽⠅","⠐⠽⠆","⠐⠽⠖","⠐⠽⠦","⠐⠽⠲","⠐⠽⠴","⠐⠬","⠐⠬⠁","⠐⠬⠁⠁","⠐⠬⠁⠄","⠐⠬⠒","⠐⠬⠒⠅","⠐⠬⠒⠴","⠐⠬⠔","⠐⠬⠂","⠐⠬⠂⠁","⠐⠬⠂⠢","⠐⠬⠂⠃","⠐⠬⠂⠄","⠐⠬⠂⠦","⠐⠬⠂⠲","⠐⠬⠂⠴","⠐⠬⠢","⠐⠬⠃","⠐⠬⠃⠄","⠐⠬⠄","⠐⠬⠌","⠐⠬⠶","⠐⠬⠅","⠐⠬⠆","⠐⠬⠖","⠐⠬⠦","⠐⠬⠲","⠐⠬⠴","⠐⠍","⠐⠍⠁","⠐⠍⠁⠁","⠐⠍⠁⠄","⠐⠛","⠐⠛⠅","⠐⠛⠴","⠐⠍⠔","⠐⠯","⠐⠯⠁","⠐⠯⠢","⠐⠯⠃","⠐⠯⠄","⠐⠯⠦","⠐⠯⠲","⠐⠯⠴","⠐⠍⠢","⠐⠍⠃","⠐⠍⠃⠄","⠐⠍⠄","⠐⠍⠌","⠐⠍⠶","⠐⠍⠅","⠐⠍⠆","⠐⠍⠖","⠐⠍⠦","⠐⠍⠲","⠐⠍⠴","⠐⠏","⠐⠏⠁","⠐⠏⠁⠁","⠐⠏⠁⠄","⠐⠏⠒","⠐⠏⠒⠅","⠐⠏⠒⠴","⠐⠏⠔","⠐⠏⠂","⠐⠏⠂⠁","⠐⠏⠂⠢","⠐⠏⠂⠃","⠐⠏⠂⠄","⠐⠏⠂⠦","⠐⠏⠂⠲","⠐⠏⠂⠴","⠐⠏⠢","⠐⠏⠃","⠐⠏⠃⠄","⠐⠏⠄","⠐⠏⠌","⠐⠏⠶","⠐⠏⠅","⠐⠏⠆","⠐⠏⠖","⠐⠏⠦","⠐⠏⠲","⠐⠏⠴","⠐⠏⠗","⠐⠏⠗⠁","⠐⠏⠗⠁⠁","⠐⠏⠗⠁⠄","⠐⠏⠗⠒","⠐⠏⠗⠒⠅","⠐⠏⠗⠒⠴","⠐⠏⠗⠔","⠐⠏⠗⠂","⠐⠏⠗⠂⠁","⠐⠏⠗⠂⠢","⠐⠏⠗⠂⠃","⠐⠏⠗⠂⠄","⠐⠏⠗⠂⠦","⠐⠏⠗⠂⠲","⠐⠏⠗⠂⠴","⠐⠏⠗⠢","⠐⠏⠗⠃","⠐⠏⠗⠃⠄","⠐⠏⠗⠄","⠐⠏⠗⠌","⠐⠏⠗⠶","⠐⠏⠗⠅","⠐⠏⠗⠆","⠐⠏⠗⠖","⠐⠏⠗⠦","⠐⠏⠗⠲","⠐⠏⠗⠴","⠐⠍⠗","⠐⠍⠗⠁","⠐⠍⠗⠁⠁","⠐⠍⠗⠁⠄","⠐⠍⠗⠒","⠐⠍⠗⠒⠅","⠐⠍⠗⠒⠴","⠐⠍⠗⠔","⠐⠍⠗⠂","⠐⠍⠗⠂⠁","⠐⠍⠗⠂⠢","⠐⠍⠗⠂⠃","⠐⠍⠗⠂⠄","⠐⠍⠗⠂⠦","⠐⠍⠗⠂⠲","⠐⠍⠗⠂⠴","⠐⠍⠗⠢","⠐⠍⠗⠃","⠐⠍⠗⠃⠄","⠐⠍⠗⠄","⠐⠍⠗⠌","⠐⠍⠗⠶","⠐⠍⠗⠅","⠐⠍⠗⠆","⠐⠍⠗⠖","⠐⠍⠗⠦","⠐⠍⠗⠲","⠐⠍⠗⠴","⠐⠩","⠐⠩⠁","⠐⠩⠁⠁","⠐⠩⠁⠄","⠐⠩⠒","⠐⠩⠒⠅","⠐⠩⠒⠴","⠐⠩⠔","⠐⠩⠂","⠐⠩⠂⠁","⠐⠩⠂⠢","⠐⠩⠂⠃","⠐⠩⠂⠄","⠐⠩⠂⠦","⠐⠩⠂⠲","⠐⠩⠂⠴","⠐⠩⠢","⠐⠩⠃","⠐⠩⠃⠄","⠐⠩⠄","⠐⠩⠌","⠐⠩⠶","⠐⠩⠅","⠐⠩⠆","⠐⠩⠖","⠐⠩⠦","⠐⠩⠲","⠐⠩⠴","⠐⠪","⠐⠪⠁","⠐⠪⠁⠁","⠐⠪⠁⠄","⠐⠵","⠐⠵⠅","⠐⠵⠴","⠐⠪⠔","⠐⠮","⠐⠮⠁","⠐⠮⠢","⠐⠮⠃","⠐⠮⠄","⠐⠮⠦","⠐⠮⠲","⠐⠮⠴","⠐⠪⠢","⠐⠪⠃","⠐⠪⠃⠄","⠐⠪⠄","⠐⠪⠌","⠐⠪⠶","⠐⠪⠅","⠐⠪⠆","⠐⠪⠖","⠐⠪⠦","⠐⠪⠲","⠐⠪⠴","⠐⠺","⠐⠺⠁","⠐⠺⠁⠁","⠐⠺⠁⠄","⠐⠺⠒","⠐⠺⠒⠅","⠐⠺⠒⠴","⠐⠺⠔","⠐⠺⠂","⠐⠺⠂⠁","⠐⠺⠂⠢","⠐⠺⠂⠃","⠐⠺⠂⠄","⠐⠺⠂⠦","⠐⠺⠂⠲","⠐⠺⠂⠴","⠐⠺⠢","⠐⠺⠃","⠐⠺⠃⠄","⠐⠺⠄","⠐⠺⠌","⠐⠺⠶","⠐⠺⠅","⠐⠺⠆","⠐⠺⠖","⠐⠺⠦","⠐⠺⠲","⠐⠺⠴","⠐⠕","⠐⠕⠁","⠐⠕⠁⠁","⠐⠕⠁⠄","⠐⠟","⠐⠟⠅","⠐⠟⠴","⠐⠕⠔","⠐⠕⠂","⠐⠕⠂⠁","⠐⠕⠂⠢","⠐⠕⠂⠃","⠐⠕⠂⠄","⠐⠕⠂⠦","⠐⠕⠂⠲","⠐⠕⠂⠴","⠐⠕⠢","⠐⠕⠃","⠐⠕⠃⠄","⠐⠕⠄","⠐⠕⠌","⠐⠕⠶","⠐⠕⠅","⠐⠕⠆","⠐⠕⠖","⠐⠕⠦","⠐⠕⠲","⠐⠕⠴","⠑","⠑⠁","⠑⠁⠁","⠑⠁⠄","⠑⠒","⠑⠒⠅","⠑⠒⠴","⠑⠔","⠑⠂","⠑⠂⠁","⠑⠂⠢","⠑⠂⠃","⠑⠂⠄","⠑⠂⠦","⠑⠂⠲","⠑⠂⠴","⠑⠢","⠑⠃","⠑⠃⠄","⠑⠄","⠑⠌","⠑⠶","⠑⠅","⠑⠆","⠑⠖","⠑⠦","⠑⠲","⠑⠴","⠑⠗","⠑⠗⠁","⠑⠗⠁⠁","⠑⠗⠁⠄","⠑⠗⠒","⠑⠗⠒⠅","⠑⠗⠒⠴","⠑⠗⠔","⠑⠗⠂","⠑⠗⠂⠁","⠑⠗⠂⠢","⠑⠗⠂⠃","⠑⠗⠂⠄","⠑⠗⠂⠦","⠑⠗⠂⠲","⠑⠗⠂⠴","⠑⠗⠢","⠑⠗⠃","⠑⠗⠃⠄","⠑⠗⠄","⠑⠗⠌","⠑⠗⠶","⠑⠗⠅","⠑⠗⠆","⠑⠗⠖","⠑⠗⠦","⠑⠗⠲","⠑⠗⠴","⠑⠜","⠑⠜⠁","⠑⠜⠁⠁","⠑⠜⠁⠄","⠑⠜⠒","⠑⠜⠒⠅","⠑⠜⠒⠴","⠑⠜⠔","⠑⠜⠂","⠑⠜⠂⠁","⠑⠜⠂⠢","⠑⠜⠂⠃","⠑⠜⠂⠄","⠑⠜⠂⠦","⠑⠜⠂⠲","⠑⠜⠂⠴","⠑⠜⠢","⠑⠜⠃","⠑⠜⠃⠄","⠑⠜⠄","⠑⠜⠌","⠑⠜⠶","⠑⠜⠅","⠑⠜⠆","⠑⠜⠖","⠑⠜⠦","⠑⠜⠲","⠑⠜⠴","⠑⠜⠗","⠑⠜⠗⠁","⠑⠜⠗⠁⠁","⠑⠜⠗⠁⠄","⠑⠜⠗⠒","⠑⠜⠗⠒⠅","⠑⠜⠗⠒⠴","⠑⠜⠗⠔","⠑⠜⠗⠂","⠑⠜⠗⠂⠁","⠑⠜⠗⠂⠢","⠑⠜⠗⠂⠃","⠑⠜⠗⠂⠄","⠑⠜⠗⠂⠦","⠑⠜⠗⠂⠲","⠑⠜⠗⠂⠴","⠑⠜⠗⠢","⠑⠜⠗⠃","⠑⠜⠗⠃⠄","⠑⠜⠗⠄","⠑⠜⠗⠌","⠑⠜⠗⠶","⠑⠜⠗⠅","⠑⠜⠗⠆","⠑⠜⠗⠖","⠑⠜⠗⠦","⠑⠜⠗⠲","⠑⠜⠗⠴","⠑⠎","⠑⠹","⠑⠹⠁","⠑⠹⠄","⠑⠾","⠑⠾⠅","⠑⠾⠴","⠑⠎⠔","⠑⠞","⠑⠞⠁","⠑⠞⠢","⠑⠞⠃","⠑⠞⠄","⠑⠞⠦","⠑⠞⠲","⠑⠞⠴","⠑⠎⠢","⠑⠎⠃","⠑⠎⠃⠄","⠑⠎⠄","⠑⠎⠌","⠑⠎⠶","⠑⠎⠅","⠑⠎⠆","⠑⠎⠖","⠑⠎⠦","⠑⠎⠲","⠑⠎⠴","⠑⠝","⠑⠝⠁","⠑⠝⠁⠁","⠑⠝⠁⠄","⠑⠝⠒","⠑⠝⠒⠅","⠑⠝⠒⠴","⠑⠝⠔","⠑⠝⠂","⠑⠝⠂⠁","⠑⠝⠂⠢","⠑⠝⠂⠃","⠑⠝⠂⠄","⠑⠝⠂⠦","⠑⠝⠂⠲","⠑⠝⠂⠴","⠑⠝⠢","⠑⠝⠃","⠑⠝⠃⠄","⠑⠝⠄","⠑⠝⠌","⠑⠝⠶","⠑⠝⠅","⠑⠝⠆","⠑⠝⠖","⠑⠝⠦","⠑⠝⠲","⠑⠝⠴","⠑⠱","⠑⠱⠁","⠑⠱⠁⠁","⠑⠱⠁⠄","⠑⠡","⠑⠡⠅","⠑⠡⠴","⠑⠱⠔","⠑⠳","⠑⠳⠁","⠑⠳⠢","⠑⠳⠃","⠑⠳⠄","⠑⠳⠦","⠑⠳⠲","⠑⠳⠴","⠑⠱⠢","⠑⠱⠃","⠑⠱⠃⠄","⠑⠱⠄","⠑⠱⠌","⠑⠻","⠑⠱⠅","⠑⠱⠆","⠑⠱⠖","⠑⠱⠦","⠑⠱⠲","⠑⠱⠴","⠑⠌","⠑⠌⠁","⠑⠌⠁⠁","⠑⠌⠁⠄","⠑⠌⠒","⠑⠌⠒⠅","⠑⠌⠒⠴","⠑⠌⠔","⠑⠌⠂","⠑⠌⠂⠁","⠑⠌⠂⠢","⠑⠌⠂⠃","⠑⠌⠂⠄","⠑⠌⠂⠦","⠑⠌⠂⠲","⠑⠌⠂⠴","⠑⠌⠢","⠑⠌⠃","⠑⠌⠃⠄","⠑⠌⠄","⠑⠌⠌","⠑⠌⠶","⠑⠌⠅","⠑⠌⠆","⠑⠌⠖","⠑⠌⠦","⠑⠌⠲","⠑⠌⠴","⠑⠥","⠑⠭","⠑⠭⠁","⠑⠭⠄","⠑⠷","⠑⠷⠅","⠑⠷⠴","⠑⠥⠔","⠑⠥⠂","⠑⠥⠂⠁","⠑⠥⠂⠢","⠑⠥⠂⠃","⠑⠥⠂⠄","⠑⠥⠂⠦","⠑⠥⠂⠲","⠑⠥⠂⠴","⠑⠥⠢","⠑⠥⠃","⠑⠥⠃⠄","⠑⠥⠄","⠑⠥⠌","⠑⠿","⠑⠥⠅","⠑⠥⠆","⠑⠥⠖","⠑⠥⠦","⠑⠥⠲","⠑⠥⠴","⠑⠧","⠑⠧⠁","⠑⠧⠁⠁","⠑⠧⠁⠄","⠑⠧⠒","⠑⠧⠒⠅","⠑⠧⠒⠴","⠑⠧⠔","⠑⠧⠂","⠑⠧⠂⠁","⠑⠧⠂⠢","⠑⠧⠂⠃","⠑⠧⠂⠄","⠑⠧⠂⠦","⠑⠧⠂⠲","⠑⠧⠂⠴","⠑⠧⠢","⠑⠧⠃","⠑⠧⠃⠄","⠑⠧⠄","⠑⠧⠌","⠑⠧⠶","⠑⠧⠅","⠑⠧⠆","⠑⠧⠖","⠑⠧⠦","⠑⠧⠲","⠑⠧⠴","⠑⠧⠗","⠑⠧⠗⠁","⠑⠧⠗⠁⠁","⠑⠧⠗⠁⠄","⠑⠧⠗⠒","⠑⠧⠗⠒⠅","⠑⠧⠗⠒⠴","⠑⠧⠗⠔","⠑⠧⠗⠂","⠑⠧⠗⠂⠁","⠑⠧⠗⠂⠢","⠑⠧⠗⠂⠃","⠑⠧⠗⠂⠄","⠑⠧⠗⠂⠦","⠑⠧⠗⠂⠲","⠑⠧⠗⠂⠴","⠑⠧⠗⠢","⠑⠧⠗⠃","⠑⠧⠗⠃⠄","⠑⠧⠗⠄","⠑⠧⠗⠌","⠑⠧⠗⠶","⠑⠧⠗⠅","⠑⠧⠗⠆","⠑⠧⠗⠖","⠑⠧⠗⠦","⠑⠧⠗⠲","⠑⠧⠗⠴","⠑⠽","⠑⠽⠁","⠑⠽⠁⠁","⠑⠽⠁⠄","⠑⠽⠒","⠑⠽⠒⠅","⠑⠽⠒⠴","⠑⠽⠔","⠑⠽⠂","⠑⠽⠂⠁","⠑⠽⠂⠢","⠑⠽⠂⠃","⠑⠽⠂⠄","⠑⠽⠂⠦","⠑⠽⠂⠲","⠑⠽⠂⠴","⠑⠽⠢","⠑⠽⠃","⠑⠽⠃⠄","⠑⠽⠄","⠑⠽⠌","⠑⠽⠶","⠑⠽⠅","⠑⠽⠆","⠑⠽⠖","⠑⠽⠦","⠑⠽⠲","⠑⠽⠴","⠑⠬","⠑⠬⠁","⠑⠬⠁⠁","⠑⠬⠁⠄","⠑⠬⠒","⠑⠬⠒⠅","⠑⠬⠒⠴","⠑⠬⠔","⠑⠬⠂","⠑⠬⠂⠁","⠑⠬⠂⠢","⠑⠬⠂⠃","⠑⠬⠂⠄","⠑⠬⠂⠦","⠑⠬⠂⠲","⠑⠬⠂⠴","⠑⠬⠢","⠑⠬⠃","⠑⠬⠃⠄","⠑⠬⠄","⠑⠬⠌","⠑⠬⠶","⠑⠬⠅","⠑⠬⠆","⠑⠬⠖","⠑⠬⠦","⠑⠬⠲","⠑⠬⠴","⠑⠍","⠑⠍⠁","⠑⠍⠁⠁","⠑⠍⠁⠄","⠑⠛","⠑⠛⠅","⠑⠛⠴","⠑⠍⠔","⠑⠯","⠑⠯⠁","⠑⠯⠢","⠑⠯⠃","⠑⠯⠄","⠑⠯⠦","⠑⠯⠲","⠑⠯⠴","⠑⠍⠢","⠑⠍⠃","⠑⠍⠃⠄","⠑⠍⠄","⠑⠍⠌","⠑⠍⠶","⠑⠍⠅","⠑⠍⠆","⠑⠍⠖","⠑⠍⠦","⠑⠍⠲","⠑⠍⠴","⠑⠏","⠑⠏⠁","⠑⠏⠁⠁","⠑⠏⠁⠄","⠑⠏⠒","⠑⠏⠒⠅","⠑⠏⠒⠴","⠑⠏⠔","⠑⠏⠂","⠑⠏⠂⠁","⠑⠏⠂⠢","⠑⠏⠂⠃","⠑⠏⠂⠄","⠑⠏⠂⠦","⠑⠏⠂⠲","⠑⠏⠂⠴","⠑⠏⠢","⠑⠏⠃","⠑⠏⠃⠄","⠑⠏⠄","⠑⠏⠌","⠑⠏⠶","⠑⠏⠅","⠑⠏⠆","⠑⠏⠖","⠑⠏⠦","⠑⠏⠲","⠑⠏⠴","⠑⠏⠗","⠑⠏⠗⠁","⠑⠏⠗⠁⠁","⠑⠏⠗⠁⠄","⠑⠏⠗⠒","⠑⠏⠗⠒⠅","⠑⠏⠗⠒⠴","⠑⠏⠗⠔","⠑⠏⠗⠂","⠑⠏⠗⠂⠁","⠑⠏⠗⠂⠢","⠑⠏⠗⠂⠃","⠑⠏⠗⠂⠄","⠑⠏⠗⠂⠦","⠑⠏⠗⠂⠲","⠑⠏⠗⠂⠴","⠑⠏⠗⠢","⠑⠏⠗⠃","⠑⠏⠗⠃⠄","⠑⠏⠗⠄","⠑⠏⠗⠌","⠑⠏⠗⠶","⠑⠏⠗⠅","⠑⠏⠗⠆","⠑⠏⠗⠖","⠑⠏⠗⠦","⠑⠏⠗⠲","⠑⠏⠗⠴","⠑⠍⠗","⠑⠍⠗⠁","⠑⠍⠗⠁⠁","⠑⠍⠗⠁⠄","⠑⠍⠗⠒","⠑⠍⠗⠒⠅","⠑⠍⠗⠒⠴","⠑⠍⠗⠔","⠑⠍⠗⠂","⠑⠍⠗⠂⠁","⠑⠍⠗⠂⠢","⠑⠍⠗⠂⠃","⠑⠍⠗⠂⠄","⠑⠍⠗⠂⠦","⠑⠍⠗⠂⠲","⠑⠍⠗⠂⠴","⠑⠍⠗⠢","⠑⠍⠗⠃","⠑⠍⠗⠃⠄","⠑⠍⠗⠄","⠑⠍⠗⠌","⠑⠍⠗⠶","⠑⠍⠗⠅","⠑⠍⠗⠆","⠑⠍⠗⠖","⠑⠍⠗⠦","⠑⠍⠗⠲","⠑⠍⠗⠴","⠑⠩","⠑⠩⠁","⠑⠩⠁⠁","⠑⠩⠁⠄","⠑⠩⠒","⠑⠩⠒⠅","⠑⠩⠒⠴","⠑⠩⠔","⠑⠩⠂","⠑⠩⠂⠁","⠑⠩⠂⠢","⠑⠩⠂⠃","⠑⠩⠂⠄","⠑⠩⠂⠦","⠑⠩⠂⠲","⠑⠩⠂⠴","⠑⠩⠢","⠑⠩⠃","⠑⠩⠃⠄","⠑⠩⠄","⠑⠩⠌","⠑⠩⠶","⠑⠩⠅","⠑⠩⠆","⠑⠩⠖","⠑⠩⠦","⠑⠩⠲","⠑⠩⠴","⠑⠪","⠑⠪⠁","⠑⠪⠁⠁","⠑⠪⠁⠄","⠑⠵","⠑⠵⠅","⠑⠵⠴","⠑⠪⠔","⠑⠮","⠑⠮⠁","⠑⠮⠢","⠑⠮⠃","⠑⠮⠄","⠑⠮⠦","⠑⠮⠲","⠑⠮⠴","⠑⠪⠢","⠑⠪⠃","⠑⠪⠃⠄","⠑⠪⠄","⠑⠪⠌","⠑⠪⠶","⠑⠪⠅","⠑⠪⠆","⠑⠪⠖","⠑⠪⠦","⠑⠪⠲","⠑⠪⠴","⠑⠺","⠑⠺⠁","⠑⠺⠁⠁","⠑⠺⠁⠄","⠑⠺⠒","⠑⠺⠒⠅","⠑⠺⠒⠴","⠑⠺⠔","⠑⠺⠂","⠑⠺⠂⠁","⠑⠺⠂⠢","⠑⠺⠂⠃","⠑⠺⠂⠄","⠑⠺⠂⠦","⠑⠺⠂⠲","⠑⠺⠂⠴","⠑⠺⠢","⠑⠺⠃","⠑⠺⠃⠄","⠑⠺⠄","⠑⠺⠌","⠑⠺⠶","⠑⠺⠅","⠑⠺⠆","⠑⠺⠖","⠑⠺⠦","⠑⠺⠲","⠑⠺⠴","⠑⠕","⠑⠕⠁","⠑⠕⠁⠁","⠑⠕⠁⠄","⠑⠟","⠑⠟⠅","⠑⠟⠴","⠑⠕⠔","⠑⠕⠂","⠑⠕⠂⠁","⠑⠕⠂⠢","⠑⠕⠂⠃","⠑⠕⠂⠄","⠑⠕⠂⠦","⠑⠕⠂⠲","⠑⠕⠂⠴","⠑⠕⠢","⠑⠕⠃","⠑⠕⠃⠄","⠑⠕⠄","⠑⠕⠌","⠑⠕⠶","⠑⠕⠅","⠑⠕⠆","⠑⠕⠖","⠑⠕⠦","⠑⠕⠲","⠑⠕⠴","⠘","⠘⠁","⠘⠁⠁","⠘⠁⠄","⠘⠒","⠘⠒⠅","⠘⠒⠴","⠘⠔","⠘⠂","⠘⠂⠁","⠘⠂⠢","⠘⠂⠃","⠘⠂⠄","⠘⠂⠦","⠘⠂⠲","⠘⠂⠴","⠘⠢","⠘⠃","⠘⠃⠄","⠘⠄","⠘⠌","⠘⠶","⠘⠅","⠘⠆","⠘⠖","⠘⠦","⠘⠲","⠘⠴","⠘⠗","⠘⠗⠁","⠘⠗⠁⠁","⠘⠗⠁⠄","⠘⠗⠒","⠘⠗⠒⠅","⠘⠗⠒⠴","⠘⠗⠔","⠘⠗⠂","⠘⠗⠂⠁","⠘⠗⠂⠢","⠘⠗⠂⠃","⠘⠗⠂⠄","⠘⠗⠂⠦","⠘⠗⠂⠲","⠘⠗⠂⠴","⠘⠗⠢","⠘⠗⠃","⠘⠗⠃⠄","⠘⠗⠄","⠘⠗⠌","⠘⠗⠶","⠘⠗⠅","⠘⠗⠆","⠘⠗⠖","⠘⠗⠦","⠘⠗⠲","⠘⠗⠴","⠘⠜","⠘⠜⠁","⠘⠜⠁⠁","⠘⠜⠁⠄","⠘⠜⠒","⠘⠜⠒⠅","⠘⠜⠒⠴","⠘⠜⠔","⠘⠜⠂","⠘⠜⠂⠁","⠘⠜⠂⠢","⠘⠜⠂⠃","⠘⠜⠂⠄","⠘⠜⠂⠦","⠘⠜⠂⠲","⠘⠜⠂⠴","⠘⠜⠢","⠘⠜⠃","⠘⠜⠃⠄","⠘⠜⠄","⠘⠜⠌","⠘⠜⠶","⠘⠜⠅","⠘⠜⠆","⠘⠜⠖","⠘⠜⠦","⠘⠜⠲","⠘⠜⠴","⠘⠜⠗","⠘⠜⠗⠁","⠘⠜⠗⠁⠁","⠘⠜⠗⠁⠄","⠘⠜⠗⠒","⠘⠜⠗⠒⠅","⠘⠜⠗⠒⠴","⠘⠜⠗⠔","⠘⠜⠗⠂","⠘⠜⠗⠂⠁","⠘⠜⠗⠂⠢","⠘⠜⠗⠂⠃","⠘⠜⠗⠂⠄","⠘⠜⠗⠂⠦","⠘⠜⠗⠂⠲","⠘⠜⠗⠂⠴","⠘⠜⠗⠢","⠘⠜⠗⠃","⠘⠜⠗⠃⠄","⠘⠜⠗⠄","⠘⠜⠗⠌","⠘⠜⠗⠶","⠘⠜⠗⠅","⠘⠜⠗⠆","⠘⠜⠗⠖","⠘⠜⠗⠦","⠘⠜⠗⠲","⠘⠜⠗⠴","⠘⠎","⠘⠹","⠘⠹⠁","⠘⠹⠄","⠘⠾","⠘⠾⠅","⠘⠾⠴","⠘⠎⠔","⠘⠞","⠘⠞⠁","⠘⠞⠢","⠘⠞⠃","⠘⠞⠄","⠘⠞⠦","⠘⠞⠲","⠘⠞⠴","⠘⠎⠢","⠘⠎⠃","⠘⠎⠃⠄","⠘⠎⠄","⠘⠎⠌","⠘⠎⠶","⠘⠎⠅","⠘⠎⠆","⠘⠎⠖","⠘⠎⠦","⠘⠎⠲","⠘⠎⠴","⠘⠝","⠘⠝⠁","⠘⠝⠁⠁","⠘⠝⠁⠄","⠘⠝⠒","⠘⠝⠒⠅","⠘⠝⠒⠴","⠘⠝⠔","⠘⠝⠂","⠘⠝⠂⠁","⠘⠝⠂⠢","⠘⠝⠂⠃","⠘⠝⠂⠄","⠘⠝⠂⠦","⠘⠝⠂⠲","⠘⠝⠂⠴","⠘⠝⠢","⠘⠝⠃","⠘⠝⠃⠄","⠘⠝⠄","⠘⠝⠌","⠘⠝⠶","⠘⠝⠅","⠘⠝⠆","⠘⠝⠖","⠘⠝⠦","⠘⠝⠲","⠘⠝⠴","⠘⠱","⠘⠱⠁","⠘⠱⠁⠁","⠘⠱⠁⠄","⠘⠡","⠘⠡⠅","⠘⠡⠴","⠘⠱⠔","⠘⠳","⠘⠳⠁","⠘⠳⠢","⠘⠳⠃","⠘⠳⠄","⠘⠳⠦","⠘⠳⠲","⠘⠳⠴","⠘⠱⠢","⠘⠱⠃","⠘⠱⠃⠄","⠘⠱⠄","⠘⠱⠌","⠘⠻","⠘⠱⠅","⠘⠱⠆","⠘⠱⠖","⠘⠱⠦","⠘⠱⠲","⠘⠱⠴","⠘⠌","⠘⠌⠁","⠘⠌⠁⠁","⠘⠌⠁⠄","⠘⠌⠒","⠘⠌⠒⠅","⠘⠌⠒⠴","⠘⠌⠔","⠘⠌⠂","⠘⠌⠂⠁","⠘⠌⠂⠢","⠘⠌⠂⠃","⠘⠌⠂⠄","⠘⠌⠂⠦","⠘⠌⠂⠲","⠘⠌⠂⠴","⠘⠌⠢","⠘⠌⠃","⠘⠌⠃⠄","⠘⠌⠄","⠘⠌⠌","⠘⠌⠶","⠘⠌⠅","⠘⠌⠆","⠘⠌⠖","⠘⠌⠦","⠘⠌⠲","⠘⠌⠴","⠘⠥","⠘⠭","⠘⠭⠁","⠘⠭⠄","⠘⠷","⠘⠷⠅","⠘⠷⠴","⠘⠥⠔","⠘⠥⠂","⠘⠥⠂⠁","⠘⠥⠂⠢","⠘⠥⠂⠃","⠘⠥⠂⠄","⠘⠥⠂⠦","⠘⠥⠂⠲","⠘⠥⠂⠴","⠘⠥⠢","⠘⠥⠃","⠘⠥⠃⠄","⠘⠥⠄","⠘⠥⠌","⠘⠿","⠘⠥⠅","⠘⠥⠆","⠘⠥⠖","⠘⠥⠦","⠘⠥⠲","⠘⠥⠴","⠘⠧","⠘⠧⠁","⠘⠧⠁⠁","⠘⠧⠁⠄","⠘⠧⠒","⠘⠧⠒⠅","⠘⠧⠒⠴","⠘⠧⠔","⠘⠧⠂","⠘⠧⠂⠁","⠘⠧⠂⠢","⠘⠧⠂⠃","⠘⠧⠂⠄","⠘⠧⠂⠦","⠘⠧⠂⠲","⠘⠧⠂⠴","⠘⠧⠢","⠘⠧⠃","⠘⠧⠃⠄","⠘⠧⠄","⠘⠧⠌","⠘⠧⠶","⠘⠧⠅","⠘⠧⠆","⠘⠧⠖","⠘⠧⠦","⠘⠧⠲","⠘⠧⠴","⠘⠧⠗","⠘⠧⠗⠁","⠘⠧⠗⠁⠁","⠘⠧⠗⠁⠄","⠘⠧⠗⠒","⠘⠧⠗⠒⠅","⠘⠧⠗⠒⠴","⠘⠧⠗⠔","⠘⠧⠗⠂","⠘⠧⠗⠂⠁","⠘⠧⠗⠂⠢","⠘⠧⠗⠂⠃","⠘⠧⠗⠂⠄","⠘⠧⠗⠂⠦","⠘⠧⠗⠂⠲","⠘⠧⠗⠂⠴","⠘⠧⠗⠢","⠘⠧⠗⠃","⠘⠧⠗⠃⠄","⠘⠧⠗⠄","⠘⠧⠗⠌","⠘⠧⠗⠶","⠘⠧⠗⠅","⠘⠧⠗⠆","⠘⠧⠗⠖","⠘⠧⠗⠦","⠘⠧⠗⠲","⠘⠧⠗⠴","⠘⠽","⠘⠽⠁","⠘⠽⠁⠁","⠘⠽⠁⠄","⠘⠽⠒","⠘⠽⠒⠅","⠘⠽⠒⠴","⠘⠽⠔","⠘⠽⠂","⠘⠽⠂⠁","⠘⠽⠂⠢","⠘⠽⠂⠃","⠘⠽⠂⠄","⠘⠽⠂⠦","⠘⠽⠂⠲","⠘⠽⠂⠴","⠘⠽⠢","⠘⠽⠃","⠘⠽⠃⠄","⠘⠽⠄","⠘⠽⠌","⠘⠽⠶","⠘⠽⠅","⠘⠽⠆","⠘⠽⠖","⠘⠽⠦","⠘⠽⠲","⠘⠽⠴","⠘⠬","⠘⠬⠁","⠘⠬⠁⠁","⠘⠬⠁⠄","⠘⠬⠒","⠘⠬⠒⠅","⠘⠬⠒⠴","⠘⠬⠔","⠘⠬⠂","⠘⠬⠂⠁","⠘⠬⠂⠢","⠘⠬⠂⠃","⠘⠬⠂⠄","⠘⠬⠂⠦","⠘⠬⠂⠲","⠘⠬⠂⠴","⠘⠬⠢","⠘⠬⠃","⠘⠬⠃⠄","⠘⠬⠄","⠘⠬⠌","⠘⠬⠶","⠘⠬⠅","⠘⠬⠆","⠘⠬⠖","⠘⠬⠦","⠘⠬⠲","⠘⠬⠴","⠘⠍","⠘⠍⠁","⠘⠍⠁⠁","⠘⠍⠁⠄","⠘⠛","⠘⠛⠅","⠘⠛⠴","⠘⠍⠔","⠘⠯","⠘⠯⠁","⠘⠯⠢","⠘⠯⠃","⠘⠯⠄","⠘⠯⠦","⠘⠯⠲","⠘⠯⠴","⠘⠍⠢","⠘⠍⠃","⠘⠍⠃⠄","⠘⠍⠄","⠘⠍⠌","⠘⠍⠶","⠘⠍⠅","⠘⠍⠆","⠘⠍⠖","⠘⠍⠦","⠘⠍⠲","⠘⠍⠴","⠘⠏","⠘⠏⠁","⠘⠏⠁⠁","⠘⠏⠁⠄","⠘⠏⠒","⠘⠏⠒⠅","⠘⠏⠒⠴","⠘⠏⠔","⠘⠏⠂","⠘⠏⠂⠁","⠘⠏⠂⠢","⠘⠏⠂⠃","⠘⠏⠂⠄","⠘⠏⠂⠦","⠘⠏⠂⠲","⠘⠏⠂⠴","⠘⠏⠢","⠘⠏⠃","⠘⠏⠃⠄","⠘⠏⠄","⠘⠏⠌","⠘⠏⠶","⠘⠏⠅","⠘⠏⠆","⠘⠏⠖","⠘⠏⠦","⠘⠏⠲","⠘⠏⠴","⠘⠏⠗","⠘⠏⠗⠁","⠘⠏⠗⠁⠁","⠘⠏⠗⠁⠄","⠘⠏⠗⠒","⠘⠏⠗⠒⠅","⠘⠏⠗⠒⠴","⠘⠏⠗⠔","⠘⠏⠗⠂","⠘⠏⠗⠂⠁","⠘⠏⠗⠂⠢","⠘⠏⠗⠂⠃","⠘⠏⠗⠂⠄","⠘⠏⠗⠂⠦","⠘⠏⠗⠂⠲","⠘⠏⠗⠂⠴","⠘⠏⠗⠢","⠘⠏⠗⠃","⠘⠏⠗⠃⠄","⠘⠏⠗⠄","⠘⠏⠗⠌","⠘⠏⠗⠶","⠘⠏⠗⠅","⠘⠏⠗⠆","⠘⠏⠗⠖","⠘⠏⠗⠦","⠘⠏⠗⠲","⠘⠏⠗⠴","⠘⠍⠗","⠘⠍⠗⠁","⠘⠍⠗⠁⠁","⠘⠍⠗⠁⠄","⠘⠍⠗⠒","⠘⠍⠗⠒⠅","⠘⠍⠗⠒⠴","⠘⠍⠗⠔","⠘⠍⠗⠂","⠘⠍⠗⠂⠁","⠘⠍⠗⠂⠢","⠘⠍⠗⠂⠃","⠘⠍⠗⠂⠄","⠘⠍⠗⠂⠦","⠘⠍⠗⠂⠲","⠘⠍⠗⠂⠴","⠘⠍⠗⠢","⠘⠍⠗⠃","⠘⠍⠗⠃⠄","⠘⠍⠗⠄","⠘⠍⠗⠌","⠘⠍⠗⠶","⠘⠍⠗⠅","⠘⠍⠗⠆","⠘⠍⠗⠖","⠘⠍⠗⠦","⠘⠍⠗⠲","⠘⠍⠗⠴","⠘⠩","⠘⠩⠁","⠘⠩⠁⠁","⠘⠩⠁⠄","⠘⠩⠒","⠘⠩⠒⠅","⠘⠩⠒⠴","⠘⠩⠔","⠘⠩⠂","⠘⠩⠂⠁","⠘⠩⠂⠢","⠘⠩⠂⠃","⠘⠩⠂⠄","⠘⠩⠂⠦","⠘⠩⠂⠲","⠘⠩⠂⠴","⠘⠩⠢","⠘⠩⠃","⠘⠩⠃⠄","⠘⠩⠄","⠘⠩⠌","⠘⠩⠶","⠘⠩⠅","⠘⠩⠆","⠘⠩⠖","⠘⠩⠦","⠘⠩⠲","⠘⠩⠴","⠘⠪","⠘⠪⠁","⠘⠪⠁⠁","⠘⠪⠁⠄","⠘⠵","⠘⠵⠅","⠘⠵⠴","⠘⠪⠔","⠘⠮","⠘⠮⠁","⠘⠮⠢","⠘⠮⠃","⠘⠮⠄","⠘⠮⠦","⠘⠮⠲","⠘⠮⠴","⠘⠪⠢","⠘⠪⠃","⠘⠪⠃⠄","⠘⠪⠄","⠘⠪⠌","⠘⠪⠶","⠘⠪⠅","⠘⠪⠆","⠘⠪⠖","⠘⠪⠦","⠘⠪⠲","⠘⠪⠴","⠘⠺","⠘⠺⠁","⠘⠺⠁⠁","⠘⠺⠁⠄","⠘⠺⠒","⠘⠺⠒⠅","⠘⠺⠒⠴","⠘⠺⠔","⠘⠺⠂","⠘⠺⠂⠁","⠘⠺⠂⠢","⠘⠺⠂⠃","⠘⠺⠂⠄","⠘⠺⠂⠦","⠘⠺⠂⠲","⠘⠺⠂⠴","⠘⠺⠢","⠘⠺⠃","⠘⠺⠃⠄","⠘⠺⠄","⠘⠺⠌","⠘⠺⠶","⠘⠺⠅","⠘⠺⠆","⠘⠺⠖","⠘⠺⠦","⠘⠺⠲","⠘⠺⠴","⠘⠕","⠘⠕⠁","⠘⠕⠁⠁","⠘⠕⠁⠄","⠘⠟","⠘⠟⠅","⠘⠟⠴","⠘⠕⠔","⠘⠕⠂","⠘⠕⠂⠁","⠘⠕⠂⠢","⠘⠕⠂⠃","⠘⠕⠂⠄","⠘⠕⠂⠦","⠘⠕⠂⠲","⠘⠕⠂⠴","⠘⠕⠢","⠘⠕⠃","⠘⠕⠃⠄","⠘⠕⠄","⠘⠕⠌","⠘⠕⠶","⠘⠕⠅","⠘⠕⠆","⠘⠕⠖","⠘⠕⠦","⠘⠕⠲","⠘⠕⠴","⠠⠘","⠠⠘⠁","⠠⠘⠁⠁","⠠⠘⠁⠄","⠠⠘⠒","⠠⠘⠒⠅","⠠⠘⠒⠴","⠠⠘⠔","⠠⠘⠂","⠠⠘⠂⠁","⠠⠘⠂⠢","⠠⠘⠂⠃","⠠⠘⠂⠄","⠠⠘⠂⠦","⠠⠘⠂⠲","⠠⠘⠂⠴","⠠⠘⠢","⠠⠘⠃","⠠⠘⠃⠄","⠠⠘⠄","⠠⠘⠌","⠠⠘⠶","⠠⠘⠅","⠠⠘⠆","⠠⠘⠖","⠠⠘⠦","⠠⠘⠲","⠠⠘⠴","⠠⠘⠗","⠠⠘⠗⠁","⠠⠘⠗⠁⠁","⠠⠘⠗⠁⠄","⠠⠘⠗⠒","⠠⠘⠗⠒⠅","⠠⠘⠗⠒⠴","⠠⠘⠗⠔","⠠⠘⠗⠂","⠠⠘⠗⠂⠁","⠠⠘⠗⠂⠢","⠠⠘⠗⠂⠃","⠠⠘⠗⠂⠄","⠠⠘⠗⠂⠦","⠠⠘⠗⠂⠲","⠠⠘⠗⠂⠴","⠠⠘⠗⠢","⠠⠘⠗⠃","⠠⠘⠗⠃⠄","⠠⠘⠗⠄","⠠⠘⠗⠌","⠠⠘⠗⠶","⠠⠘⠗⠅","⠠⠘⠗⠆","⠠⠘⠗⠖","⠠⠘⠗⠦","⠠⠘⠗⠲","⠠⠘⠗⠴","⠠⠘⠜","⠠⠘⠜⠁","⠠⠘⠜⠁⠁","⠠⠘⠜⠁⠄","⠠⠘⠜⠒","⠠⠘⠜⠒⠅","⠠⠘⠜⠒⠴","⠠⠘⠜⠔","⠠⠘⠜⠂","⠠⠘⠜⠂⠁","⠠⠘⠜⠂⠢","⠠⠘⠜⠂⠃","⠠⠘⠜⠂⠄","⠠⠘⠜⠂⠦","⠠⠘⠜⠂⠲","⠠⠘⠜⠂⠴","⠠⠘⠜⠢","⠠⠘⠜⠃","⠠⠘⠜⠃⠄","⠠⠘⠜⠄","⠠⠘⠜⠌","⠠⠘⠜⠶","⠠⠘⠜⠅","⠠⠘⠜⠆","⠠⠘⠜⠖","⠠⠘⠜⠦","⠠⠘⠜⠲","⠠⠘⠜⠴","⠠⠘⠜⠗","⠠⠘⠜⠗⠁","⠠⠘⠜⠗⠁⠁","⠠⠘⠜⠗⠁⠄","⠠⠘⠜⠗⠒","⠠⠘⠜⠗⠒⠅","⠠⠘⠜⠗⠒⠴","⠠⠘⠜⠗⠔","⠠⠘⠜⠗⠂","⠠⠘⠜⠗⠂⠁","⠠⠘⠜⠗⠂⠢","⠠⠘⠜⠗⠂⠃","⠠⠘⠜⠗⠂⠄","⠠⠘⠜⠗⠂⠦","⠠⠘⠜⠗⠂⠲","⠠⠘⠜⠗⠂⠴","⠠⠘⠜⠗⠢","⠠⠘⠜⠗⠃","⠠⠘⠜⠗⠃⠄","⠠⠘⠜⠗⠄","⠠⠘⠜⠗⠌","⠠⠘⠜⠗⠶","⠠⠘⠜⠗⠅","⠠⠘⠜⠗⠆","⠠⠘⠜⠗⠖","⠠⠘⠜⠗⠦","⠠⠘⠜⠗⠲","⠠⠘⠜⠗⠴","⠠⠘⠎","⠠⠘⠹","⠠⠘⠹⠁","⠠⠘⠹⠄","⠠⠘⠾","⠠⠘⠾⠅","⠠⠘⠾⠴","⠠⠘⠎⠔","⠠⠘⠞","⠠⠘⠞⠁","⠠⠘⠞⠢","⠠⠘⠞⠃","⠠⠘⠞⠄","⠠⠘⠞⠦","⠠⠘⠞⠲","⠠⠘⠞⠴","⠠⠘⠎⠢","⠠⠘⠎⠃","⠠⠘⠎⠃⠄","⠠⠘⠎⠄","⠠⠘⠎⠌","⠠⠘⠎⠶","⠠⠘⠎⠅","⠠⠘⠎⠆","⠠⠘⠎⠖","⠠⠘⠎⠦","⠠⠘⠎⠲","⠠⠘⠎⠴","⠠⠘⠝","⠠⠘⠝⠁","⠠⠘⠝⠁⠁","⠠⠘⠝⠁⠄","⠠⠘⠝⠒","⠠⠘⠝⠒⠅","⠠⠘⠝⠒⠴","⠠⠘⠝⠔","⠠⠘⠝⠂","⠠⠘⠝⠂⠁","⠠⠘⠝⠂⠢","⠠⠘⠝⠂⠃","⠠⠘⠝⠂⠄","⠠⠘⠝⠂⠦","⠠⠘⠝⠂⠲","⠠⠘⠝⠂⠴","⠠⠘⠝⠢","⠠⠘⠝⠃","⠠⠘⠝⠃⠄","⠠⠘⠝⠄","⠠⠘⠝⠌","⠠⠘⠝⠶","⠠⠘⠝⠅","⠠⠘⠝⠆","⠠⠘⠝⠖","⠠⠘⠝⠦","⠠⠘⠝⠲","⠠⠘⠝⠴","⠠⠘⠱","⠠⠘⠱⠁","⠠⠘⠱⠁⠁","⠠⠘⠱⠁⠄","⠠⠘⠡","⠠⠘⠡⠅","⠠⠘⠡⠴","⠠⠘⠱⠔","⠠⠘⠳","⠠⠘⠳⠁","⠠⠘⠳⠢","⠠⠘⠳⠃","⠠⠘⠳⠄","⠠⠘⠳⠦","⠠⠘⠳⠲","⠠⠘⠳⠴","⠠⠘⠱⠢","⠠⠘⠱⠃","⠠⠘⠱⠃⠄","⠠⠘⠱⠄","⠠⠘⠱⠌","⠠⠘⠻","⠠⠘⠱⠅","⠠⠘⠱⠆","⠠⠘⠱⠖","⠠⠘⠱⠦","⠠⠘⠱⠲","⠠⠘⠱⠴","⠠⠘⠌","⠠⠘⠌⠁","⠠⠘⠌⠁⠁","⠠⠘⠌⠁⠄","⠠⠘⠌⠒","⠠⠘⠌⠒⠅","⠠⠘⠌⠒⠴","⠠⠘⠌⠔","⠠⠘⠌⠂","⠠⠘⠌⠂⠁","⠠⠘⠌⠂⠢","⠠⠘⠌⠂⠃","⠠⠘⠌⠂⠄","⠠⠘⠌⠂⠦","⠠⠘⠌⠂⠲","⠠⠘⠌⠂⠴","⠠⠘⠌⠢","⠠⠘⠌⠃","⠠⠘⠌⠃⠄","⠠⠘⠌⠄","⠠⠘⠌⠌","⠠⠘⠌⠶","⠠⠘⠌⠅","⠠⠘⠌⠆","⠠⠘⠌⠖","⠠⠘⠌⠦","⠠⠘⠌⠲","⠠⠘⠌⠴","⠠⠘⠥","⠠⠘⠭","⠠⠘⠭⠁","⠠⠘⠭⠄","⠠⠘⠷","⠠⠘⠷⠅","⠠⠘⠷⠴","⠠⠘⠥⠔","⠠⠘⠥⠂","⠠⠘⠥⠂⠁","⠠⠘⠥⠂⠢","⠠⠘⠥⠂⠃","⠠⠘⠥⠂⠄","⠠⠘⠥⠂⠦","⠠⠘⠥⠂⠲","⠠⠘⠥⠂⠴","⠠⠘⠥⠢","⠠⠘⠥⠃","⠠⠘⠥⠃⠄","⠠⠘⠥⠄","⠠⠘⠥⠌","⠠⠘⠿","⠠⠘⠥⠅","⠠⠘⠥⠆","⠠⠘⠥⠖","⠠⠘⠥⠦","⠠⠘⠥⠲","⠠⠘⠥⠴","⠠⠘⠧","⠠⠘⠧⠁","⠠⠘⠧⠁⠁","⠠⠘⠧⠁⠄","⠠⠘⠧⠒","⠠⠘⠧⠒⠅","⠠⠘⠧⠒⠴","⠠⠘⠧⠔","⠠⠘⠧⠂","⠠⠘⠧⠂⠁","⠠⠘⠧⠂⠢","⠠⠘⠧⠂⠃","⠠⠘⠧⠂⠄","⠠⠘⠧⠂⠦","⠠⠘⠧⠂⠲","⠠⠘⠧⠂⠴","⠠⠘⠧⠢","⠠⠘⠧⠃","⠠⠘⠧⠃⠄","⠠⠘⠧⠄","⠠⠘⠧⠌","⠠⠘⠧⠶","⠠⠘⠧⠅","⠠⠘⠧⠆","⠠⠘⠧⠖","⠠⠘⠧⠦","⠠⠘⠧⠲","⠠⠘⠧⠴","⠠⠘⠧⠗","⠠⠘⠧⠗⠁","⠠⠘⠧⠗⠁⠁","⠠⠘⠧⠗⠁⠄","⠠⠘⠧⠗⠒","⠠⠘⠧⠗⠒⠅","⠠⠘⠧⠗⠒⠴","⠠⠘⠧⠗⠔","⠠⠘⠧⠗⠂","⠠⠘⠧⠗⠂⠁","⠠⠘⠧⠗⠂⠢","⠠⠘⠧⠗⠂⠃","⠠⠘⠧⠗⠂⠄","⠠⠘⠧⠗⠂⠦","⠠⠘⠧⠗⠂⠲","⠠⠘⠧⠗⠂⠴","⠠⠘⠧⠗⠢","⠠⠘⠧⠗⠃","⠠⠘⠧⠗⠃⠄","⠠⠘⠧⠗⠄","⠠⠘⠧⠗⠌","⠠⠘⠧⠗⠶","⠠⠘⠧⠗⠅","⠠⠘⠧⠗⠆","⠠⠘⠧⠗⠖","⠠⠘⠧⠗⠦","⠠⠘⠧⠗⠲","⠠⠘⠧⠗⠴","⠠⠘⠽","⠠⠘⠽⠁","⠠⠘⠽⠁⠁","⠠⠘⠽⠁⠄","⠠⠘⠽⠒","⠠⠘⠽⠒⠅","⠠⠘⠽⠒⠴","⠠⠘⠽⠔","⠠⠘⠽⠂","⠠⠘⠽⠂⠁","⠠⠘⠽⠂⠢","⠠⠘⠽⠂⠃","⠠⠘⠽⠂⠄","⠠⠘⠽⠂⠦","⠠⠘⠽⠂⠲","⠠⠘⠽⠂⠴","⠠⠘⠽⠢","⠠⠘⠽⠃","⠠⠘⠽⠃⠄","⠠⠘⠽⠄","⠠⠘⠽⠌","⠠⠘⠽⠶","⠠⠘⠽⠅","⠠⠘⠽⠆","⠠⠘⠽⠖","⠠⠘⠽⠦","⠠⠘⠽⠲","⠠⠘⠽⠴","⠠⠘⠬","⠠⠘⠬⠁","⠠⠘⠬⠁⠁","⠠⠘⠬⠁⠄","⠠⠘⠬⠒","⠠⠘⠬⠒⠅","⠠⠘⠬⠒⠴","⠠⠘⠬⠔","⠠⠘⠬⠂","⠠⠘⠬⠂⠁","⠠⠘⠬⠂⠢","⠠⠘⠬⠂⠃","⠠⠘⠬⠂⠄","⠠⠘⠬⠂⠦","⠠⠘⠬⠂⠲","⠠⠘⠬⠂⠴","⠠⠘⠬⠢","⠠⠘⠬⠃","⠠⠘⠬⠃⠄","⠠⠘⠬⠄","⠠⠘⠬⠌","⠠⠘⠬⠶","⠠⠘⠬⠅","⠠⠘⠬⠆","⠠⠘⠬⠖","⠠⠘⠬⠦","⠠⠘⠬⠲","⠠⠘⠬⠴","⠠⠘⠍","⠠⠘⠍⠁","⠠⠘⠍⠁⠁","⠠⠘⠍⠁⠄","⠠⠘⠛","⠠⠘⠛⠅","⠠⠘⠛⠴","⠠⠘⠍⠔","⠠⠘⠯","⠠⠘⠯⠁","⠠⠘⠯⠢","⠠⠘⠯⠃","⠠⠘⠯⠄","⠠⠘⠯⠦","⠠⠘⠯⠲","⠠⠘⠯⠴","⠠⠘⠍⠢","⠠⠘⠍⠃","⠠⠘⠍⠃⠄","⠠⠘⠍⠄","⠠⠘⠍⠌","⠠⠘⠍⠶","⠠⠘⠍⠅","⠠⠘⠍⠆","⠠⠘⠍⠖","⠠⠘⠍⠦","⠠⠘⠍⠲","⠠⠘⠍⠴","⠠⠘⠏","⠠⠘⠏⠁","⠠⠘⠏⠁⠁","⠠⠘⠏⠁⠄","⠠⠘⠏⠒","⠠⠘⠏⠒⠅","⠠⠘⠏⠒⠴","⠠⠘⠏⠔","⠠⠘⠏⠂","⠠⠘⠏⠂⠁","⠠⠘⠏⠂⠢","⠠⠘⠏⠂⠃","⠠⠘⠏⠂⠄","⠠⠘⠏⠂⠦","⠠⠘⠏⠂⠲","⠠⠘⠏⠂⠴","⠠⠘⠏⠢","⠠⠘⠏⠃","⠠⠘⠏⠃⠄","⠠⠘⠏⠄","⠠⠘⠏⠌","⠠⠘⠏⠶","⠠⠘⠏⠅","⠠⠘⠏⠆","⠠⠘⠏⠖","⠠⠘⠏⠦","⠠⠘⠏⠲","⠠⠘⠏⠴","⠠⠘⠏⠗","⠠⠘⠏⠗⠁","⠠⠘⠏⠗⠁⠁","⠠⠘⠏⠗⠁⠄","⠠⠘⠏⠗⠒","⠠⠘⠏⠗⠒⠅","⠠⠘⠏⠗⠒⠴","⠠⠘⠏⠗⠔","⠠⠘⠏⠗⠂","⠠⠘⠏⠗⠂⠁","⠠⠘⠏⠗⠂⠢","⠠⠘⠏⠗⠂⠃","⠠⠘⠏⠗⠂⠄","⠠⠘⠏⠗⠂⠦","⠠⠘⠏⠗⠂⠲","⠠⠘⠏⠗⠂⠴","⠠⠘⠏⠗⠢","⠠⠘⠏⠗⠃","⠠⠘⠏⠗⠃⠄","⠠⠘⠏⠗⠄","⠠⠘⠏⠗⠌","⠠⠘⠏⠗⠶","⠠⠘⠏⠗⠅","⠠⠘⠏⠗⠆","⠠⠘⠏⠗⠖","⠠⠘⠏⠗⠦","⠠⠘⠏⠗⠲","⠠⠘⠏⠗⠴","⠠⠘⠍⠗","⠠⠘⠍⠗⠁","⠠⠘⠍⠗⠁⠁","⠠⠘⠍⠗⠁⠄","⠠⠘⠍⠗⠒","⠠⠘⠍⠗⠒⠅","⠠⠘⠍⠗⠒⠴","⠠⠘⠍⠗⠔","⠠⠘⠍⠗⠂","⠠⠘⠍⠗⠂⠁","⠠⠘⠍⠗⠂⠢","⠠⠘⠍⠗⠂⠃","⠠⠘⠍⠗⠂⠄","⠠⠘⠍⠗⠂⠦","⠠⠘⠍⠗⠂⠲","⠠⠘⠍⠗⠂⠴","⠠⠘⠍⠗⠢","⠠⠘⠍⠗⠃","⠠⠘⠍⠗⠃⠄","⠠⠘⠍⠗⠄","⠠⠘⠍⠗⠌","⠠⠘⠍⠗⠶","⠠⠘⠍⠗⠅","⠠⠘⠍⠗⠆","⠠⠘⠍⠗⠖","⠠⠘⠍⠗⠦","⠠⠘⠍⠗⠲","⠠⠘⠍⠗⠴","⠠⠘⠩","⠠⠘⠩⠁","⠠⠘⠩⠁⠁","⠠⠘⠩⠁⠄","⠠⠘⠩⠒","⠠⠘⠩⠒⠅","⠠⠘⠩⠒⠴","⠠⠘⠩⠔","⠠⠘⠩⠂","⠠⠘⠩⠂⠁","⠠⠘⠩⠂⠢","⠠⠘⠩⠂⠃","⠠⠘⠩⠂⠄","⠠⠘⠩⠂⠦","⠠⠘⠩⠂⠲","⠠⠘⠩⠂⠴","⠠⠘⠩⠢","⠠⠘⠩⠃","⠠⠘⠩⠃⠄","⠠⠘⠩⠄","⠠⠘⠩⠌","⠠⠘⠩⠶","⠠⠘⠩⠅","⠠⠘⠩⠆","⠠⠘⠩⠖","⠠⠘⠩⠦","⠠⠘⠩⠲","⠠⠘⠩⠴","⠠⠘⠪","⠠⠘⠪⠁","⠠⠘⠪⠁⠁","⠠⠘⠪⠁⠄","⠠⠘⠵","⠠⠘⠵⠅","⠠⠘⠵⠴","⠠⠘⠪⠔","⠠⠘⠮","⠠⠘⠮⠁","⠠⠘⠮⠢","⠠⠘⠮⠃","⠠⠘⠮⠄","⠠⠘⠮⠦","⠠⠘⠮⠲","⠠⠘⠮⠴","⠠⠘⠪⠢","⠠⠘⠪⠃","⠠⠘⠪⠃⠄","⠠⠘⠪⠄","⠠⠘⠪⠌","⠠⠘⠪⠶","⠠⠘⠪⠅","⠠⠘⠪⠆","⠠⠘⠪⠖","⠠⠘⠪⠦","⠠⠘⠪⠲","⠠⠘⠪⠴","⠠⠘⠺","⠠⠘⠺⠁","⠠⠘⠺⠁⠁","⠠⠘⠺⠁⠄","⠠⠘⠺⠒","⠠⠘⠺⠒⠅","⠠⠘⠺⠒⠴","⠠⠘⠺⠔","⠠⠘⠺⠂","⠠⠘⠺⠂⠁","⠠⠘⠺⠂⠢","⠠⠘⠺⠂⠃","⠠⠘⠺⠂⠄","⠠⠘⠺⠂⠦","⠠⠘⠺⠂⠲","⠠⠘⠺⠂⠴","⠠⠘⠺⠢","⠠⠘⠺⠃","⠠⠘⠺⠃⠄","⠠⠘⠺⠄","⠠⠘⠺⠌","⠠⠘⠺⠶","⠠⠘⠺⠅","⠠⠘⠺⠆","⠠⠘⠺⠖","⠠⠘⠺⠦","⠠⠘⠺⠲","⠠⠘⠺⠴","⠠⠘⠕","⠠⠘⠕⠁","⠠⠘⠕⠁⠁","⠠⠘⠕⠁⠄","⠠⠘⠟","⠠⠘⠟⠅","⠠⠘⠟⠴","⠠⠘⠕⠔","⠠⠘⠕⠂","⠠⠘⠕⠂⠁","⠠⠘⠕⠂⠢","⠠⠘⠕⠂⠃","⠠⠘⠕⠂⠄","⠠⠘⠕⠂⠦","⠠⠘⠕⠂⠲","⠠⠘⠕⠂⠴","⠠⠘⠕⠢","⠠⠘⠕⠃","⠠⠘⠕⠃⠄","⠠⠘⠕⠄","⠠⠘⠕⠌","⠠⠘⠕⠶","⠠⠘⠕⠅","⠠⠘⠕⠆","⠠⠘⠕⠖","⠠⠘⠕⠦","⠠⠘⠕⠲","⠠⠘⠕⠴","⠇","⠇⠁","⠇⠁⠁","⠇⠁⠄","⠇⠒","⠇⠒⠅","⠇⠒⠴","⠇⠔","⠇⠂","⠇⠂⠁","⠇⠂⠢","⠇⠂⠃","⠇⠂⠄","⠇⠂⠦","⠇⠂⠲","⠇⠂⠴","⠇⠢","⠇⠃","⠇⠃⠄","⠇⠄","⠇⠌","⠇⠶","⠇⠅","⠇⠆","⠇⠖","⠇⠦","⠇⠲","⠇⠴","⠠⠗","⠠⠗⠁","⠠⠗⠁⠁","⠠⠗⠁⠄","⠠⠗⠒","⠠⠗⠒⠅","⠠⠗⠒⠴","⠠⠗⠔","⠠⠗⠂","⠠⠗⠂⠁","⠠⠗⠂⠢","⠠⠗⠂⠃","⠠⠗⠂⠄","⠠⠗⠂⠦","⠠⠗⠂⠲","⠠⠗⠂⠴","⠠⠗⠢","⠠⠗⠃","⠠⠗⠃⠄","⠠⠗⠄","⠠⠗⠌","⠠⠗⠶","⠠⠗⠅","⠠⠗⠆","⠠⠗⠖","⠠⠗⠦","⠠⠗⠲","⠠⠗⠴","⠠⠜","⠠⠜⠁","⠠⠜⠁⠁","⠠⠜⠁⠄","⠠⠜⠒","⠠⠜⠒⠅","⠠⠜⠒⠴","⠠⠜⠔","⠠⠜⠂","⠠⠜⠂⠁","⠠⠜⠂⠢","⠠⠜⠂⠃","⠠⠜⠂⠄","⠠⠜⠂⠦","⠠⠜⠂⠲","⠠⠜⠂⠴","⠠⠜⠢","⠠⠜⠃","⠠⠜⠃⠄","⠠⠜⠄","⠠⠜⠌","⠠⠜⠶","⠠⠜⠅","⠠⠜⠆","⠠⠜⠖","⠠⠜⠦","⠠⠜⠲","⠠⠜⠴","⠠⠜⠗","⠠⠜⠗⠁","⠠⠜⠗⠁⠁","⠠⠜⠗⠁⠄","⠠⠜⠗⠒","⠠⠜⠗⠒⠅","⠠⠜⠗⠒⠴","⠠⠜⠗⠔","⠠⠜⠗⠂","⠠⠜⠗⠂⠁","⠠⠜⠗⠂⠢","⠠⠜⠗⠂⠃","⠠⠜⠗⠂⠄","⠠⠜⠗⠂⠦","⠠⠜⠗⠂⠲","⠠⠜⠗⠂⠴","⠠⠜⠗⠢","⠠⠜⠗⠃","⠠⠜⠗⠃⠄","⠠⠜⠗⠄","⠠⠜⠗⠌","⠠⠜⠗⠶","⠠⠜⠗⠅","⠠⠜⠗⠆","⠠⠜⠗⠖","⠠⠜⠗⠦","⠠⠜⠗⠲","⠠⠜⠗⠴","⠠⠎","⠠⠹","⠠⠹⠁","⠠⠹⠄","⠠⠾","⠠⠾⠅","⠠⠾⠴","⠠⠎⠔","⠠⠞","⠠⠞⠁","⠠⠞⠢","⠠⠞⠃","⠠⠞⠄","⠠⠞⠦","⠠⠞⠲","⠠⠞⠴","⠠⠎⠢","⠠⠎⠃","⠠⠎⠃⠄","⠠⠎⠄","⠠⠎⠌","⠠⠻","⠠⠎⠅","⠠⠎⠆","⠠⠎⠖","⠠⠎⠦","⠠⠎⠲","⠠⠎⠴","⠠⠝","⠠⠝⠁","⠠⠝⠁⠁","⠠⠝⠁⠄","⠠⠝⠒","⠠⠝⠒⠅","⠠⠝⠒⠴","⠠⠝⠔","⠠⠝⠂","⠠⠝⠂⠁","⠠⠝⠂⠢","⠠⠝⠂⠃","⠠⠝⠂⠄","⠠⠝⠂⠦","⠠⠝⠂⠲","⠠⠝⠂⠴","⠠⠝⠢","⠠⠝⠃","⠠⠝⠃⠄","⠠⠝⠄","⠠⠝⠌","⠠⠝⠶","⠠⠝⠅","⠠⠝⠆","⠠⠝⠖","⠠⠝⠦","⠠⠝⠲","⠠⠝⠴","⠠⠱","⠠⠱⠁","⠠⠱⠁⠁","⠠⠱⠁⠄","⠠⠡","⠠⠡⠅","⠠⠡⠴","⠠⠱⠔","⠠⠳","⠠⠳⠁","⠠⠳⠢","⠠⠳⠃","⠠⠳⠄","⠠⠳⠦","⠠⠳⠲","⠠⠳⠴","⠠⠱⠢","⠠⠱⠃","⠠⠱⠃⠄","⠠⠱⠄","⠠⠱⠌","⠠⠱⠶","⠠⠱⠅","⠠⠱⠆","⠠⠱⠖","⠠⠱⠦","⠠⠱⠲","⠠⠱⠴","⠠⠌","⠠⠌⠁","⠠⠌⠁⠁","⠠⠌⠁⠄","⠠⠌⠒","⠠⠌⠒⠅","⠠⠌⠒⠴","⠠⠌⠔","⠠⠌⠂","⠠⠌⠂⠁","⠠⠌⠂⠢","⠠⠌⠂⠃","⠠⠌⠂⠄","⠠⠌⠂⠦","⠠⠌⠂⠲","⠠⠌⠂⠴","⠠⠌⠢","⠠⠌⠃","⠠⠌⠃⠄","⠠⠌⠄","⠠⠌⠌","⠠⠌⠶","⠠⠌⠅","⠠⠌⠆","⠠⠌⠖","⠠⠌⠦","⠠⠌⠲","⠠⠌⠴","⠠⠥","⠠⠭","⠠⠭⠁","⠠⠭⠄","⠠⠷","⠠⠷⠅","⠠⠷⠴","⠠⠥⠔","⠠⠥⠂","⠠⠥⠂⠁","⠠⠥⠂⠢","⠠⠥⠂⠃","⠠⠥⠂⠄","⠠⠥⠂⠦","⠠⠥⠂⠲","⠠⠥⠂⠴","⠠⠥⠢","⠠⠥⠃","⠠⠥⠃⠄","⠠⠥⠄","⠠⠥⠌","⠠⠿","⠠⠥⠅","⠠⠥⠆","⠠⠥⠖","⠠⠥⠦","⠠⠥⠲","⠠⠥⠴","⠠⠧","⠠⠧⠁","⠠⠧⠁⠁","⠠⠧⠁⠄","⠠⠧⠒","⠠⠧⠒⠅","⠠⠧⠒⠴","⠠⠧⠔","⠠⠧⠂","⠠⠧⠂⠁","⠠⠧⠂⠢","⠠⠧⠂⠃","⠠⠧⠂⠄","⠠⠧⠂⠦","⠠⠧⠂⠲","⠠⠧⠂⠴","⠠⠧⠢","⠠⠧⠃","⠠⠧⠃⠄","⠠⠧⠄","⠠⠧⠌","⠠⠧⠶","⠠⠧⠅","⠠⠧⠆","⠠⠧⠖","⠠⠧⠦","⠠⠧⠲","⠠⠧⠴","⠠⠧⠗","⠠⠧⠗⠁","⠠⠧⠗⠁⠁","⠠⠧⠗⠁⠄","⠠⠧⠗⠒","⠠⠧⠗⠒⠅","⠠⠧⠗⠒⠴","⠠⠧⠗⠔","⠠⠧⠗⠂","⠠⠧⠗⠂⠁","⠠⠧⠗⠂⠢","⠠⠧⠗⠂⠃","⠠⠧⠗⠂⠄","⠠⠧⠗⠂⠦","⠠⠧⠗⠂⠲","⠠⠧⠗⠂⠴","⠠⠧⠗⠢","⠠⠧⠗⠃","⠠⠧⠗⠃⠄","⠠⠧⠗⠄","⠠⠧⠗⠌","⠠⠧⠗⠶","⠠⠧⠗⠅","⠠⠧⠗⠆","⠠⠧⠗⠖","⠠⠧⠗⠦","⠠⠧⠗⠲","⠠⠧⠗⠴","⠠⠽","⠠⠽⠁","⠠⠽⠁⠁","⠠⠽⠁⠄","⠠⠽⠒","⠠⠽⠒⠅","⠠⠽⠒⠴","⠠⠽⠔","⠠⠽⠂","⠠⠽⠂⠁","⠠⠽⠂⠢","⠠⠽⠂⠃","⠠⠽⠂⠄","⠠⠽⠂⠦","⠠⠽⠂⠲","⠠⠽⠂⠴","⠠⠽⠢","⠠⠽⠃","⠠⠽⠃⠄","⠠⠽⠄","⠠⠽⠌","⠠⠽⠶","⠠⠽⠅","⠠⠽⠆","⠠⠽⠖","⠠⠽⠦","⠠⠽⠲","⠠⠽⠴","⠠⠬","⠠⠬⠁","⠠⠬⠁⠁","⠠⠬⠁⠄","⠠⠬⠒","⠠⠬⠒⠅","⠠⠬⠒⠴","⠠⠬⠔","⠠⠬⠂","⠠⠬⠂⠁","⠠⠬⠂⠢","⠠⠬⠂⠃","⠠⠬⠂⠄","⠠⠬⠂⠦","⠠⠬⠂⠲","⠠⠬⠂⠴","⠠⠬⠢","⠠⠬⠃","⠠⠬⠃⠄","⠠⠬⠄","⠠⠬⠌","⠠⠬⠶","⠠⠬⠅","⠠⠬⠆","⠠⠬⠖","⠠⠬⠦","⠠⠬⠲","⠠⠬⠴","⠠⠍","⠠⠍⠁","⠠⠍⠁⠁","⠠⠍⠁⠄","⠠⠛","⠠⠛⠅","⠠⠛⠴","⠠⠍⠔","⠠⠯","⠠⠯⠁","⠠⠯⠢","⠠⠯⠃","⠠⠯⠄","⠠⠯⠦","⠠⠯⠲","⠠⠯⠴","⠠⠍⠢","⠠⠍⠃","⠠⠍⠃⠄","⠠⠍⠄","⠠⠍⠌","⠠⠍⠶","⠠⠍⠅","⠠⠍⠆","⠠⠍⠖","⠠⠍⠦","⠠⠍⠲","⠠⠍⠴","⠠⠏","⠠⠏⠁","⠠⠏⠁⠁","⠠⠏⠁⠄","⠠⠏⠒","⠠⠏⠒⠅","⠠⠏⠒⠴","⠠⠏⠔","⠠⠏⠂","⠠⠏⠂⠁","⠠⠏⠂⠢","⠠⠏⠂⠃","⠠⠏⠂⠄","⠠⠏⠂⠦","⠠⠏⠂⠲","⠠⠏⠂⠴","⠠⠏⠢","⠠⠏⠃","⠠⠏⠃⠄","⠠⠏⠄","⠠⠏⠌","⠠⠏⠶","⠠⠏⠅","⠠⠏⠆","⠠⠏⠖","⠠⠏⠦","⠠⠏⠲","⠠⠏⠴","⠠⠏⠗","⠠⠏⠗⠁","⠠⠏⠗⠁⠁","⠠⠏⠗⠁⠄","⠠⠏⠗⠒","⠠⠏⠗⠒⠅","⠠⠏⠗⠒⠴","⠠⠏⠗⠔","⠠⠏⠗⠂","⠠⠏⠗⠂⠁","⠠⠏⠗⠂⠢","⠠⠏⠗⠂⠃","⠠⠏⠗⠂⠄","⠠⠏⠗⠂⠦","⠠⠏⠗⠂⠲","⠠⠏⠗⠂⠴","⠠⠏⠗⠢","⠠⠏⠗⠃","⠠⠏⠗⠃⠄","⠠⠏⠗⠄","⠠⠏⠗⠌","⠠⠏⠗⠶","⠠⠏⠗⠅","⠠⠏⠗⠆","⠠⠏⠗⠖","⠠⠏⠗⠦","⠠⠏⠗⠲","⠠⠏⠗⠴","⠠⠍⠗","⠠⠍⠗⠁","⠠⠍⠗⠁⠁","⠠⠍⠗⠁⠄","⠠⠍⠗⠒","⠠⠍⠗⠒⠅","⠠⠍⠗⠒⠴","⠠⠍⠗⠔","⠠⠍⠗⠂","⠠⠍⠗⠂⠁","⠠⠍⠗⠂⠢","⠠⠍⠗⠂⠃","⠠⠍⠗⠂⠄","⠠⠍⠗⠂⠦","⠠⠍⠗⠂⠲","⠠⠍⠗⠂⠴","⠠⠍⠗⠢","⠠⠍⠗⠃","⠠⠍⠗⠃⠄","⠠⠍⠗⠄","⠠⠍⠗⠌","⠠⠍⠗⠶","⠠⠍⠗⠅","⠠⠍⠗⠆","⠠⠍⠗⠖","⠠⠍⠗⠦","⠠⠍⠗⠲","⠠⠍⠗⠴","⠠⠩","⠠⠩⠁","⠠⠩⠁⠁","⠠⠩⠁⠄","⠠⠩⠒","⠠⠩⠒⠅","⠠⠩⠒⠴","⠠⠩⠔","⠠⠩⠂","⠠⠩⠂⠁","⠠⠩⠂⠢","⠠⠩⠂⠃","⠠⠩⠂⠄","⠠⠩⠂⠦","⠠⠩⠂⠲","⠠⠩⠂⠴","⠠⠩⠢","⠠⠩⠃","⠠⠩⠃⠄","⠠⠩⠄","⠠⠩⠌","⠠⠩⠶","⠠⠩⠅","⠠⠩⠆","⠠⠩⠖","⠠⠩⠦","⠠⠩⠲","⠠⠩⠴","⠠⠪","⠠⠪⠁","⠠⠪⠁⠁","⠠⠪⠁⠄","⠠⠵","⠠⠵⠅","⠠⠵⠴","⠠⠪⠔","⠠⠮","⠠⠮⠁","⠠⠮⠢","⠠⠮⠃","⠠⠮⠄","⠠⠮⠦","⠠⠮⠲","⠠⠮⠴","⠠⠪⠢","⠠⠪⠃","⠠⠪⠃⠄","⠠⠪⠄","⠠⠪⠌","⠠⠪⠶","⠠⠪⠅","⠠⠪⠆","⠠⠪⠖","⠠⠪⠦","⠠⠪⠲","⠠⠪⠴","⠠⠺","⠠⠺⠁","⠠⠺⠁⠁","⠠⠺⠁⠄","⠠⠺⠒","⠠⠺⠒⠅","⠠⠺⠒⠴","⠠⠺⠔","⠠⠺⠂","⠠⠺⠂⠁","⠠⠺⠂⠢","⠠⠺⠂⠃","⠠⠺⠂⠄","⠠⠺⠂⠦","⠠⠺⠂⠲","⠠⠺⠂⠴","⠠⠺⠢","⠠⠺⠃","⠠⠺⠃⠄","⠠⠺⠄","⠠⠺⠌","⠠⠺⠶","⠠⠺⠅","⠠⠺⠆","⠠⠺⠖","⠠⠺⠦","⠠⠺⠲","⠠⠺⠴","⠠⠕","⠠⠕⠁","⠠⠕⠁⠁","⠠⠕⠁⠄","⠠⠟","⠠⠟⠅","⠠⠟⠴","⠠⠕⠔","⠠⠕⠂","⠠⠕⠂⠁","⠠⠕⠂⠢","⠠⠕⠂⠃","⠠⠕⠂⠄","⠠⠕⠂⠦","⠠⠕⠂⠲","⠠⠕⠂⠴","⠠⠕⠢","⠠⠕⠃","⠠⠕⠃⠄","⠠⠕⠄","⠠⠕⠌","⠠⠕⠶","⠠⠕⠅","⠠⠕⠆","⠠⠕⠖","⠠⠕⠦","⠠⠕⠲","⠠⠕⠴","⠠⠇","⠠⠇⠁","⠠⠇⠁⠁","⠠⠇⠁⠄","⠠⠇⠒","⠠⠇⠒⠅","⠠⠇⠒⠴","⠠⠇⠔","⠠⠇⠂","⠠⠇⠂⠁","⠠⠇⠂⠢","⠠⠇⠂⠃","⠠⠇⠂⠄","⠠⠇⠂⠦","⠠⠇⠂⠲","⠠⠇⠂⠴","⠠⠇⠢","⠠⠇⠃","⠠⠇⠃⠄","⠠⠇⠄","⠠⠇⠌","⠠⠇⠶","⠠⠇⠅","⠠⠇⠆","⠠⠇⠖","⠠⠇⠦","⠠⠇⠲","⠠⠇⠴","⠠⠠⠗","⠠⠠⠗⠁","⠠⠠⠗⠁⠁","⠠⠠⠗⠁⠄","⠠⠠⠗⠒","⠠⠠⠗⠒⠅","⠠⠠⠗⠒⠴","⠠⠠⠗⠔","⠠⠠⠗⠂","⠠⠠⠗⠂⠁","⠠⠠⠗⠂⠢","⠠⠠⠗⠂⠃","⠠⠠⠗⠂⠄","⠠⠠⠗⠂⠦","⠠⠠⠗⠂⠲","⠠⠠⠗⠂⠴","⠠⠠⠗⠢","⠠⠠⠗⠃","⠠⠠⠗⠃⠄","⠠⠠⠗⠄","⠠⠠⠗⠌","⠠⠠⠗⠶","⠠⠠⠗⠅","⠠⠠⠗⠆","⠠⠠⠗⠖","⠠⠠⠗⠦","⠠⠠⠗⠲","⠠⠠⠗⠴","⠠⠠⠜","⠠⠠⠜⠁","⠠⠠⠜⠁⠁","⠠⠠⠜⠁⠄","⠠⠠⠜⠒","⠠⠠⠜⠒⠅","⠠⠠⠜⠒⠴","⠠⠠⠜⠔","⠠⠠⠜⠂","⠠⠠⠜⠂⠁","⠠⠠⠜⠂⠢","⠠⠠⠜⠂⠃","⠠⠠⠜⠂⠄","⠠⠠⠜⠂⠦","⠠⠠⠜⠂⠲","⠠⠠⠜⠂⠴","⠠⠠⠜⠢","⠠⠠⠜⠃","⠠⠠⠜⠃⠄","⠠⠠⠜⠄","⠠⠠⠜⠌","⠠⠠⠜⠶","⠠⠠⠜⠅","⠠⠠⠜⠆","⠠⠠⠜⠖","⠠⠠⠜⠦","⠠⠠⠜⠲","⠠⠠⠜⠴","⠠⠠⠜⠗","⠠⠠⠜⠗⠁","⠠⠠⠜⠗⠁⠁","⠠⠠⠜⠗⠁⠄","⠠⠠⠜⠗⠒","⠠⠠⠜⠗⠒⠅","⠠⠠⠜⠗⠒⠴","⠠⠠⠜⠗⠔","⠠⠠⠜⠗⠂","⠠⠠⠜⠗⠂⠁","⠠⠠⠜⠗⠂⠢","⠠⠠⠜⠗⠂⠃","⠠⠠⠜⠗⠂⠄","⠠⠠⠜⠗⠂⠦","⠠⠠⠜⠗⠂⠲","⠠⠠⠜⠗⠂⠴","⠠⠠⠜⠗⠢","⠠⠠⠜⠗⠃","⠠⠠⠜⠗⠃⠄","⠠⠠⠜⠗⠄","⠠⠠⠜⠗⠌","⠠⠠⠜⠗⠶","⠠⠠⠜⠗⠅","⠠⠠⠜⠗⠆","⠠⠠⠜⠗⠖","⠠⠠⠜⠗⠦","⠠⠠⠜⠗⠲","⠠⠠⠜⠗⠴","⠠⠠⠎","⠠⠠⠹","⠠⠠⠹⠁","⠠⠠⠹⠄","⠠⠠⠾","⠠⠠⠾⠅","⠠⠠⠾⠴","⠠⠠⠎⠔","⠠⠠⠞","⠠⠠⠞⠁","⠠⠠⠞⠢","⠠⠠⠞⠃","⠠⠠⠞⠄","⠠⠠⠞⠦","⠠⠠⠞⠲","⠠⠠⠞⠴","⠠⠠⠎⠢","⠠⠠⠎⠃","⠠⠠⠎⠃⠄","⠠⠠⠎⠄","⠠⠠⠎⠌","⠠⠠⠻","⠠⠠⠎⠅","⠠⠠⠎⠆","⠠⠠⠎⠖","⠠⠠⠎⠦","⠠⠠⠎⠲","⠠⠠⠎⠴","⠠⠠⠝","⠠⠠⠝⠁","⠠⠠⠝⠁⠁","⠠⠠⠝⠁⠄","⠠⠠⠝⠒","⠠⠠⠝⠒⠅","⠠⠠⠝⠒⠴","⠠⠠⠝⠔","⠠⠠⠝⠂","⠠⠠⠝⠂⠁","⠠⠠⠝⠂⠢","⠠⠠⠝⠂⠃","⠠⠠⠝⠂⠄","⠠⠠⠝⠂⠦","⠠⠠⠝⠂⠲","⠠⠠⠝⠂⠴","⠠⠠⠝⠢","⠠⠠⠝⠃","⠠⠠⠝⠃⠄","⠠⠠⠝⠄","⠠⠠⠝⠌","⠠⠠⠝⠶","⠠⠠⠝⠅","⠠⠠⠝⠆","⠠⠠⠝⠖","⠠⠠⠝⠦","⠠⠠⠝⠲","⠠⠠⠝⠴","⠠⠠⠱","⠠⠠⠱⠁","⠠⠠⠱⠁⠁","⠠⠠⠱⠁⠄","⠠⠠⠡","⠠⠠⠡⠅","⠠⠠⠡⠴","⠠⠠⠱⠔","⠠⠠⠳","⠠⠠⠳⠁","⠠⠠⠳⠢","⠠⠠⠳⠃","⠠⠠⠳⠄","⠠⠠⠳⠦","⠠⠠⠳⠲","⠠⠠⠳⠴","⠠⠠⠱⠢","⠠⠠⠱⠃","⠠⠠⠱⠃⠄","⠠⠠⠱⠄","⠠⠠⠱⠌","⠠⠠⠱⠶","⠠⠠⠱⠅","⠠⠠⠱⠆","⠠⠠⠱⠖","⠠⠠⠱⠦","⠠⠠⠱⠲","⠠⠠⠱⠴","⠠⠠⠌","⠠⠠⠌⠁","⠠⠠⠌⠁⠁","⠠⠠⠌⠁⠄","⠠⠠⠌⠒","⠠⠠⠌⠒⠅","⠠⠠⠌⠒⠴","⠠⠠⠌⠔","⠠⠠⠌⠂","⠠⠠⠌⠂⠁","⠠⠠⠌⠂⠢","⠠⠠⠌⠂⠃","⠠⠠⠌⠂⠄","⠠⠠⠌⠂⠦","⠠⠠⠌⠂⠲","⠠⠠⠌⠂⠴","⠠⠠⠌⠢","⠠⠠⠌⠃","⠠⠠⠌⠃⠄","⠠⠠⠌⠄","⠠⠠⠌⠌","⠠⠠⠌⠶","⠠⠠⠌⠅","⠠⠠⠌⠆","⠠⠠⠌⠖","⠠⠠⠌⠦","⠠⠠⠌⠲","⠠⠠⠌⠴","⠠⠠⠥","⠠⠠⠭","⠠⠠⠭⠁","⠠⠠⠭⠄","⠠⠠⠷","⠠⠠⠷⠅","⠠⠠⠷⠴","⠠⠠⠥⠔","⠠⠠⠥⠂","⠠⠠⠥⠂⠁","⠠⠠⠥⠂⠢","⠠⠠⠥⠂⠃","⠠⠠⠥⠂⠄","⠠⠠⠥⠂⠦","⠠⠠⠥⠂⠲","⠠⠠⠥⠂⠴","⠠⠠⠥⠢","⠠⠠⠥⠃","⠠⠠⠥⠃⠄","⠠⠠⠥⠄","⠠⠠⠥⠌","⠠⠠⠿","⠠⠠⠥⠅","⠠⠠⠥⠆","⠠⠠⠥⠖","⠠⠠⠥⠦","⠠⠠⠥⠲","⠠⠠⠥⠴","⠠⠠⠧","⠠⠠⠧⠁","⠠⠠⠧⠁⠁","⠠⠠⠧⠁⠄","⠠⠠⠧⠒","⠠⠠⠧⠒⠅","⠠⠠⠧⠒⠴","⠠⠠⠧⠔","⠠⠠⠧⠂","⠠⠠⠧⠂⠁","⠠⠠⠧⠂⠢","⠠⠠⠧⠂⠃","⠠⠠⠧⠂⠄","⠠⠠⠧⠂⠦","⠠⠠⠧⠂⠲","⠠⠠⠧⠂⠴","⠠⠠⠧⠢","⠠⠠⠧⠃","⠠⠠⠧⠃⠄","⠠⠠⠧⠄","⠠⠠⠧⠌","⠠⠠⠧⠶","⠠⠠⠧⠅","⠠⠠⠧⠆","⠠⠠⠧⠖","⠠⠠⠧⠦","⠠⠠⠧⠲","⠠⠠⠧⠴","⠠⠠⠧⠗","⠠⠠⠧⠗⠁","⠠⠠⠧⠗⠁⠁","⠠⠠⠧⠗⠁⠄","⠠⠠⠧⠗⠒","⠠⠠⠧⠗⠒⠅","⠠⠠⠧⠗⠒⠴","⠠⠠⠧⠗⠔","⠠⠠⠧⠗⠂","⠠⠠⠧⠗⠂⠁","⠠⠠⠧⠗⠂⠢","⠠⠠⠧⠗⠂⠃","⠠⠠⠧⠗⠂⠄","⠠⠠⠧⠗⠂⠦","⠠⠠⠧⠗⠂⠲","⠠⠠⠧⠗⠂⠴","⠠⠠⠧⠗⠢","⠠⠠⠧⠗⠃","⠠⠠⠧⠗⠃⠄","⠠⠠⠧⠗⠄","⠠⠠⠧⠗⠌","⠠⠠⠧⠗⠶","⠠⠠⠧⠗⠅","⠠⠠⠧⠗⠆","⠠⠠⠧⠗⠖","⠠⠠⠧⠗⠦","⠠⠠⠧⠗⠲","⠠⠠⠧⠗⠴","⠠⠠⠽","⠠⠠⠽⠁","⠠⠠⠽⠁⠁","⠠⠠⠽⠁⠄","⠠⠠⠽⠒","⠠⠠⠽⠒⠅","⠠⠠⠽⠒⠴","⠠⠠⠽⠔","⠠⠠⠽⠂","⠠⠠⠽⠂⠁","⠠⠠⠽⠂⠢","⠠⠠⠽⠂⠃","⠠⠠⠽⠂⠄","⠠⠠⠽⠂⠦","⠠⠠⠽⠂⠲","⠠⠠⠽⠂⠴","⠠⠠⠽⠢","⠠⠠⠽⠃","⠠⠠⠽⠃⠄","⠠⠠⠽⠄","⠠⠠⠽⠌","⠠⠠⠽⠶","⠠⠠⠽⠅","⠠⠠⠽⠆","⠠⠠⠽⠖","⠠⠠⠽⠦","⠠⠠⠽⠲","⠠⠠⠽⠴","⠠⠠⠬","⠠⠠⠬⠁","⠠⠠⠬⠁⠁","⠠⠠⠬⠁⠄","⠠⠠⠬⠒","⠠⠠⠬⠒⠅","⠠⠠⠬⠒⠴","⠠⠠⠬⠔","⠠⠠⠬⠂","⠠⠠⠬⠂⠁","⠠⠠⠬⠂⠢","⠠⠠⠬⠂⠃","⠠⠠⠬⠂⠄","⠠⠠⠬⠂⠦","⠠⠠⠬⠂⠲","⠠⠠⠬⠂⠴","⠠⠠⠬⠢","⠠⠠⠬⠃","⠠⠠⠬⠃⠄","⠠⠠⠬⠄","⠠⠠⠬⠌","⠠⠠⠬⠶","⠠⠠⠬⠅","⠠⠠⠬⠆","⠠⠠⠬⠖","⠠⠠⠬⠦","⠠⠠⠬⠲","⠠⠠⠬⠴","⠠⠠⠍","⠠⠠⠍⠁","⠠⠠⠍⠁⠁","⠠⠠⠍⠁⠄","⠠⠠⠛","⠠⠠⠛⠅","⠠⠠⠛⠴","⠠⠠⠍⠔","⠠⠠⠯","⠠⠠⠯⠁","⠠⠠⠯⠢","⠠⠠⠯⠃","⠠⠠⠯⠄","⠠⠠⠯⠦","⠠⠠⠯⠲","⠠⠠⠯⠴","⠠⠠⠍⠢","⠠⠠⠍⠃","⠠⠠⠍⠃⠄","⠠⠠⠍⠄","⠠⠠⠍⠌","⠠⠠⠍⠶","⠠⠠⠍⠅","⠠⠠⠍⠆","⠠⠠⠍⠖","⠠⠠⠍⠦","⠠⠠⠍⠲","⠠⠠⠍⠴","⠠⠠⠏","⠠⠠⠏⠁","⠠⠠⠏⠁⠁","⠠⠠⠏⠁⠄","⠠⠠⠏⠒","⠠⠠⠏⠒⠅","⠠⠠⠏⠒⠴","⠠⠠⠏⠔","⠠⠠⠏⠂","⠠⠠⠏⠂⠁","⠠⠠⠏⠂⠢","⠠⠠⠏⠂⠃","⠠⠠⠏⠂⠄","⠠⠠⠏⠂⠦","⠠⠠⠏⠂⠲","⠠⠠⠏⠂⠴","⠠⠠⠏⠢","⠠⠠⠏⠃","⠠⠠⠏⠃⠄","⠠⠠⠏⠄","⠠⠠⠏⠌","⠠⠠⠏⠶","⠠⠠⠏⠅","⠠⠠⠏⠆","⠠⠠⠏⠖","⠠⠠⠏⠦","⠠⠠⠏⠲","⠠⠠⠏⠴","⠠⠠⠏⠗","⠠⠠⠏⠗⠁","⠠⠠⠏⠗⠁⠁","⠠⠠⠏⠗⠁⠄","⠠⠠⠏⠗⠒","⠠⠠⠏⠗⠒⠅","⠠⠠⠏⠗⠒⠴","⠠⠠⠏⠗⠔","⠠⠠⠏⠗⠂","⠠⠠⠏⠗⠂⠁","⠠⠠⠏⠗⠂⠢","⠠⠠⠏⠗⠂⠃","⠠⠠⠏⠗⠂⠄","⠠⠠⠏⠗⠂⠦","⠠⠠⠏⠗⠂⠲","⠠⠠⠏⠗⠂⠴","⠠⠠⠏⠗⠢","⠠⠠⠏⠗⠃","⠠⠠⠏⠗⠃⠄","⠠⠠⠏⠗⠄","⠠⠠⠏⠗⠌","⠠⠠⠏⠗⠶","⠠⠠⠏⠗⠅","⠠⠠⠏⠗⠆","⠠⠠⠏⠗⠖","⠠⠠⠏⠗⠦","⠠⠠⠏⠗⠲","⠠⠠⠏⠗⠴","⠠⠠⠍⠗","⠠⠠⠍⠗⠁","⠠⠠⠍⠗⠁⠁","⠠⠠⠍⠗⠁⠄","⠠⠠⠍⠗⠒","⠠⠠⠍⠗⠒⠅","⠠⠠⠍⠗⠒⠴","⠠⠠⠍⠗⠔","⠠⠠⠍⠗⠂","⠠⠠⠍⠗⠂⠁","⠠⠠⠍⠗⠂⠢","⠠⠠⠍⠗⠂⠃","⠠⠠⠍⠗⠂⠄","⠠⠠⠍⠗⠂⠦","⠠⠠⠍⠗⠂⠲","⠠⠠⠍⠗⠂⠴","⠠⠠⠍⠗⠢","⠠⠠⠍⠗⠃","⠠⠠⠍⠗⠃⠄","⠠⠠⠍⠗⠄","⠠⠠⠍⠗⠌","⠠⠠⠍⠗⠶","⠠⠠⠍⠗⠅","⠠⠠⠍⠗⠆","⠠⠠⠍⠗⠖","⠠⠠⠍⠗⠦","⠠⠠⠍⠗⠲","⠠⠠⠍⠗⠴","⠠⠠⠩","⠠⠠⠩⠁","⠠⠠⠩⠁⠁","⠠⠠⠩⠁⠄","⠠⠠⠩⠒","⠠⠠⠩⠒⠅","⠠⠠⠩⠒⠴","⠠⠠⠩⠔","⠠⠠⠩⠂","⠠⠠⠩⠂⠁","⠠⠠⠩⠂⠢","⠠⠠⠩⠂⠃","⠠⠠⠩⠂⠄","⠠⠠⠩⠂⠦","⠠⠠⠩⠂⠲","⠠⠠⠩⠂⠴","⠠⠠⠩⠢","⠠⠠⠩⠃","⠠⠠⠩⠃⠄","⠠⠠⠩⠄","⠠⠠⠩⠌","⠠⠠⠩⠶","⠠⠠⠩⠅","⠠⠠⠩⠆","⠠⠠⠩⠖","⠠⠠⠩⠦","⠠⠠⠩⠲","⠠⠠⠩⠴","⠠⠠⠪","⠠⠠⠪⠁","⠠⠠⠪⠁⠁","⠠⠠⠪⠁⠄","⠠⠠⠵","⠠⠠⠵⠅","⠠⠠⠵⠴","⠠⠠⠪⠔","⠠⠠⠮","⠠⠠⠮⠁","⠠⠠⠮⠢","⠠⠠⠮⠃","⠠⠠⠮⠄","⠠⠠⠮⠦","⠠⠠⠮⠲","⠠⠠⠮⠴","⠠⠠⠪⠢","⠠⠠⠪⠃","⠠⠠⠪⠃⠄","⠠⠠⠪⠄","⠠⠠⠪⠌","⠠⠠⠪⠶","⠠⠠⠪⠅","⠠⠠⠪⠆","⠠⠠⠪⠖","⠠⠠⠪⠦","⠠⠠⠪⠲","⠠⠠⠪⠴","⠠⠠⠺","⠠⠠⠺⠁","⠠⠠⠺⠁⠁","⠠⠠⠺⠁⠄","⠠⠠⠺⠒","⠠⠠⠺⠒⠅","⠠⠠⠺⠒⠴","⠠⠠⠺⠔","⠠⠠⠺⠂","⠠⠠⠺⠂⠁","⠠⠠⠺⠂⠢","⠠⠠⠺⠂⠃","⠠⠠⠺⠂⠄","⠠⠠⠺⠂⠦","⠠⠠⠺⠂⠲","⠠⠠⠺⠂⠴","⠠⠠⠺⠢","⠠⠠⠺⠃","⠠⠠⠺⠃⠄","⠠⠠⠺⠄","⠠⠠⠺⠌","⠠⠠⠺⠶","⠠⠠⠺⠅","⠠⠠⠺⠆","⠠⠠⠺⠖","⠠⠠⠺⠦","⠠⠠⠺⠲","⠠⠠⠺⠴","⠠⠠⠕","⠠⠠⠕⠁","⠠⠠⠕⠁⠁","⠠⠠⠕⠁⠄","⠠⠠⠟","⠠⠠⠟⠅","⠠⠠⠟⠴","⠠⠠⠕⠔","⠠⠠⠕⠂","⠠⠠⠕⠂⠁","⠠⠠⠕⠂⠢","⠠⠠⠕⠂⠃","⠠⠠⠕⠂⠄","⠠⠠⠕⠂⠦","⠠⠠⠕⠂⠲","⠠⠠⠕⠂⠴","⠠⠠⠕⠢","⠠⠠⠕⠃","⠠⠠⠕⠃⠄","⠠⠠⠕⠄","⠠⠠⠕⠌","⠠⠠⠕⠶","⠠⠠⠕⠅","⠠⠠⠕⠆","⠠⠠⠕⠖","⠠⠠⠕⠦","⠠⠠⠕⠲","⠠⠠⠕⠴","⠣","⠣⠁","⠣⠁⠁","⠣⠁⠄","⠣⠒","⠣⠒⠅","⠣⠒⠴","⠣⠔","⠣⠂","⠣⠂⠁","⠣⠂⠢","⠣⠂⠃","⠣⠂⠄","⠣⠂⠦","⠣⠂⠲","⠣⠂⠴","⠣⠢","⠣⠃","⠣⠃⠄","⠣⠄","⠣⠌","⠣⠶","⠣⠅","⠣⠆","⠣⠖","⠣⠦","⠣⠲","⠣⠴","⠗","⠗⠁","⠗⠁⠁","⠗⠁⠄","⠗⠒","⠗⠒⠅","⠗⠒⠴","⠗⠔","⠗⠂","⠗⠂⠁","⠗⠂⠢","⠗⠂⠃","⠗⠂⠄","⠗⠂⠦","⠗⠂⠲","⠗⠂⠴","⠗⠢","⠗⠃","⠗⠃⠄","⠗⠄","⠗⠌","⠗⠶","⠗⠅","⠗⠆","⠗⠖","⠗⠦","⠗⠲","⠗⠴","⠜","⠜⠁","⠜⠁⠁","⠜⠁⠄","⠜⠒","⠜⠒⠅","⠜⠒⠴","⠜⠔","⠜⠂","⠜⠂⠁","⠜⠂⠢","⠜⠂⠃","⠜⠂⠄","⠜⠂⠦","⠜⠂⠲","⠜⠂⠴","⠜⠢","⠜⠃","⠜⠃⠄","⠜⠄","⠜⠌","⠜⠶","⠜⠅","⠜⠆","⠜⠖","⠜⠦","⠜⠲","⠜⠴","⠜⠗","⠜⠗⠁","⠜⠗⠁⠁","⠜⠗⠁⠄","⠜⠗⠒","⠜⠗⠒⠅","⠜⠗⠒⠴","⠜⠗⠔","⠜⠗⠂","⠜⠗⠂⠁","⠜⠗⠂⠢","⠜⠗⠂⠃","⠜⠗⠂⠄","⠜⠗⠂⠦","⠜⠗⠂⠲","⠜⠗⠂⠴","⠜⠗⠢","⠜⠗⠃","⠜⠗⠃⠄","⠜⠗⠄","⠜⠗⠌","⠜⠗⠶","⠜⠗⠅","⠜⠗⠆","⠜⠗⠖","⠜⠗⠦","⠜⠗⠲","⠜⠗⠴","⠎","⠹","⠹⠁","⠹⠄","⠾","⠾⠅","⠾⠴","⠎⠔","⠞","⠞⠁","⠞⠢","⠞⠃","⠞⠄","⠞⠦","⠞⠲","⠞⠴","⠎⠢","⠎⠃","⠎⠃⠄","⠎⠄","⠎⠌","⠎⠶","⠎⠅","⠎⠆","⠎⠖","⠎⠦","⠎⠲","⠎⠴","⠝","⠝⠁","⠝⠁⠁","⠝⠁⠄","⠝⠒","⠝⠒⠅","⠝⠒⠴","⠝⠔","⠝⠂","⠝⠂⠁","⠝⠂⠢","⠝⠂⠃","⠝⠂⠄","⠝⠂⠦","⠝⠂⠲","⠝⠂⠴","⠝⠢","⠝⠃","⠝⠃⠄","⠝⠄","⠝⠌","⠝⠶","⠝⠅","⠝⠆","⠝⠖","⠝⠦","⠝⠲","⠝⠴","⠱","⠱⠁","⠱⠁⠁","⠱⠁⠄","⠡","⠡⠅","⠡⠴","⠱⠔","⠳","⠳⠁","⠳⠢","⠳⠃","⠳⠄","⠳⠦","⠳⠲","⠳⠴","⠱⠢","⠱⠃","⠱⠃⠄","⠱⠄","⠱⠌","⠻","⠱⠅","⠱⠆","⠱⠖","⠱⠦","⠱⠲","⠱⠴","⠌","⠌⠁","⠌⠁⠁","⠌⠁⠄","⠌⠒","⠌⠒⠅","⠌⠒⠴","⠌⠔","⠌⠂","⠌⠂⠁","⠌⠂⠢","⠌⠂⠃","⠌⠂⠄","⠌⠂⠦","⠌⠂⠲","⠌⠂⠴","⠌⠢","⠌⠃","⠌⠃⠄","⠌⠄","⠌⠌","⠌⠶","⠌⠅","⠌⠆","⠌⠖","⠌⠦","⠌⠲","⠌⠴","⠥","⠭","⠭⠁","⠭⠄","⠷","⠷⠅","⠷⠴","⠥⠔","⠥⠂","⠥⠂⠁","⠥⠂⠢","⠥⠂⠃","⠥⠂⠄","⠥⠂⠦","⠥⠂⠲","⠥⠂⠴","⠥⠢","⠥⠃","⠥⠃⠄","⠥⠄","⠥⠌","⠿","⠥⠅","⠥⠆","⠥⠖","⠥⠦","⠥⠲","⠥⠴","⠧","⠧⠁","⠧⠁⠁","⠧⠁⠄","⠧⠒","⠧⠒⠅","⠧⠒⠴","⠧⠔","⠧⠂","⠧⠂⠁","⠧⠂⠢","⠧⠂⠃","⠧⠂⠄","⠧⠂⠦","⠧⠂⠲","⠧⠂⠴","⠧⠢","⠧⠃","⠧⠃⠄","⠧⠄","⠧⠌","⠧⠶","⠧⠅","⠧⠆","⠧⠖","⠧⠦","⠧⠲","⠧⠴","⠧⠗","⠧⠗⠁","⠧⠗⠁⠁","⠧⠗⠁⠄","⠧⠗⠒","⠧⠗⠒⠅","⠧⠗⠒⠴","⠧⠗⠔","⠧⠗⠂","⠧⠗⠂⠁","⠧⠗⠂⠢","⠧⠗⠂⠃","⠧⠗⠂⠄","⠧⠗⠂⠦","⠧⠗⠂⠲","⠧⠗⠂⠴","⠧⠗⠢","⠧⠗⠃","⠧⠗⠃⠄","⠧⠗⠄","⠧⠗⠌","⠧⠗⠶","⠧⠗⠅","⠧⠗⠆","⠧⠗⠖","⠧⠗⠦","⠧⠗⠲","⠧⠗⠴","⠽","⠽⠁","⠽⠁⠁","⠽⠁⠄","⠽⠒","⠽⠒⠅","⠽⠒⠴","⠽⠔","⠽⠂","⠽⠂⠁","⠽⠂⠢","⠽⠂⠃","⠽⠂⠄","⠽⠂⠦","⠽⠂⠲","⠽⠂⠴","⠽⠢","⠽⠃","⠽⠃⠄","⠽⠄","⠽⠌","⠽⠶","⠽⠅","⠽⠆","⠽⠖","⠽⠦","⠽⠲","⠽⠴","⠬","⠬⠁","⠬⠁⠁","⠬⠁⠄","⠬⠒","⠬⠒⠅","⠬⠒⠴","⠬⠔","⠬⠂","⠬⠂⠁","⠬⠂⠢","⠬⠂⠃","⠬⠂⠄","⠬⠂⠦","⠬⠂⠲","⠬⠂⠴","⠬⠢","⠬⠃","⠬⠃⠄","⠬⠄","⠬⠌","⠬⠶","⠬⠅","⠬⠆","⠬⠖","⠬⠦","⠬⠲","⠬⠴","⠍","⠍⠁","⠍⠁⠁","⠍⠁⠄","⠛","⠛⠅","⠛⠴","⠍⠔","⠯","⠯⠁","⠯⠢","⠯⠃","⠯⠄","⠯⠦","⠯⠲","⠯⠴","⠍⠢","⠍⠃","⠍⠃⠄","⠍⠄","⠍⠌","⠍⠶","⠍⠅","⠍⠆","⠍⠖","⠍⠦","⠍⠲","⠍⠴","⠏","⠏⠁","⠏⠁⠁","⠏⠁⠄","⠏⠒","⠏⠒⠅","⠏⠒⠴","⠏⠔","⠏⠂","⠏⠂⠁","⠏⠂⠢","⠏⠂⠃","⠏⠂⠄","⠏⠂⠦","⠏⠂⠲","⠏⠂⠴","⠏⠢","⠏⠃","⠏⠃⠄","⠏⠄","⠏⠌","⠏⠶","⠏⠅","⠏⠆","⠏⠖","⠏⠦","⠏⠲","⠏⠴","⠏⠗","⠏⠗⠁","⠏⠗⠁⠁","⠏⠗⠁⠄","⠏⠗⠒","⠏⠗⠒⠅","⠏⠗⠒⠴","⠏⠗⠔","⠏⠗⠂","⠏⠗⠂⠁","⠏⠗⠂⠢","⠏⠗⠂⠃","⠏⠗⠂⠄","⠏⠗⠂⠦","⠏⠗⠂⠲","⠏⠗⠂⠴","⠏⠗⠢","⠏⠗⠃","⠏⠗⠃⠄","⠏⠗⠄","⠏⠗⠌","⠏⠗⠶","⠏⠗⠅","⠏⠗⠆","⠏⠗⠖","⠏⠗⠦","⠏⠗⠲","⠏⠗⠴","⠍⠗","⠍⠗⠁","⠍⠗⠁⠁","⠍⠗⠁⠄","⠍⠗⠒","⠍⠗⠒⠅","⠍⠗⠒⠴","⠍⠗⠔","⠍⠗⠂","⠍⠗⠂⠁","⠍⠗⠂⠢","⠍⠗⠂⠃","⠍⠗⠂⠄","⠍⠗⠂⠦","⠍⠗⠂⠲","⠍⠗⠂⠴","⠍⠗⠢","⠍⠗⠃","⠍⠗⠃⠄","⠍⠗⠄","⠍⠗⠌","⠍⠗⠶","⠍⠗⠅","⠍⠗⠆","⠍⠗⠖","⠍⠗⠦","⠍⠗⠲","⠍⠗⠴","⠩","⠩⠁","⠩⠁⠁","⠩⠁⠄","⠩⠒","⠩⠒⠅","⠩⠒⠴","⠩⠔","⠩⠂","⠩⠂⠁","⠩⠂⠢","⠩⠂⠃","⠩⠂⠄","⠩⠂⠦","⠩⠂⠲","⠩⠂⠴","⠩⠢","⠩⠃","⠩⠃⠄","⠩⠄","⠩⠌","⠩⠶","⠩⠅","⠩⠆","⠩⠖","⠩⠦","⠩⠲","⠩⠴","⠪","⠪⠁","⠪⠁⠁","⠪⠁⠄","⠵","⠵⠅","⠵⠴","⠪⠔","⠮","⠮⠁","⠮⠢","⠮⠃","⠮⠄","⠮⠦","⠮⠲","⠮⠴","⠪⠢","⠪⠃","⠪⠃⠄","⠪⠄","⠪⠌","⠪⠶","⠪⠅","⠪⠆","⠪⠖","⠪⠦","⠪⠲","⠪⠴","⠺","⠺⠁","⠺⠁⠁","⠺⠁⠄","⠺⠒","⠺⠒⠅","⠺⠒⠴","⠺⠔","⠺⠂","⠺⠂⠁","⠺⠂⠢","⠺⠂⠃","⠺⠂⠄","⠺⠂⠦","⠺⠂⠲","⠺⠂⠴","⠺⠢","⠺⠃","⠺⠃⠄","⠺⠄","⠺⠌","⠺⠶","⠺⠅","⠺⠆","⠺⠖","⠺⠦","⠺⠲","⠺⠴","⠕","⠕⠁","⠕⠁⠁","⠕⠁⠄","⠟","⠟⠅","⠟⠴","⠕⠔","⠕⠂","⠕⠂⠁","⠕⠂⠢","⠕⠂⠃","⠕⠂⠄","⠕⠂⠦","⠕⠂⠲","⠕⠂⠴","⠕⠢","⠕⠃","⠕⠃⠄","⠕⠄","⠕⠌","⠕⠶","⠕⠅","⠕⠆","⠕⠖","⠕⠦","⠕⠲","⠕⠴","⠨","⠨⠁","⠨⠁⠁","⠨⠁⠄","⠨⠒","⠨⠒⠅","⠨⠒⠴","⠨⠔","⠨⠂","⠨⠂⠁","⠨⠂⠢","⠨⠂⠃","⠨⠂⠄","⠨⠂⠦","⠨⠂⠲","⠨⠂⠴","⠨⠢","⠨⠃","⠨⠃⠄","⠨⠄","⠨⠌","⠨⠶","⠨⠅","⠨⠆","⠨⠖","⠨⠦","⠨⠲","⠨⠴","⠨⠗","⠨⠗⠁","⠨⠗⠁⠁","⠨⠗⠁⠄","⠨⠗⠒","⠨⠗⠒⠅","⠨⠗⠒⠴","⠨⠗⠔","⠨⠗⠂","⠨⠗⠂⠁","⠨⠗⠂⠢","⠨⠗⠂⠃","⠨⠗⠂⠄","⠨⠗⠂⠦","⠨⠗⠂⠲","⠨⠗⠂⠴","⠨⠗⠢","⠨⠗⠃","⠨⠗⠃⠄","⠨⠗⠄","⠨⠗⠌","⠨⠗⠶","⠨⠗⠅","⠨⠗⠆","⠨⠗⠖","⠨⠗⠦","⠨⠗⠲","⠨⠗⠴","⠨⠜","⠨⠜⠁","⠨⠜⠁⠁","⠨⠜⠁⠄","⠨⠜⠒","⠨⠜⠒⠅","⠨⠜⠒⠴","⠨⠜⠔","⠨⠜⠂","⠨⠜⠂⠁","⠨⠜⠂⠢","⠨⠜⠂⠃","⠨⠜⠂⠄","⠨⠜⠂⠦","⠨⠜⠂⠲","⠨⠜⠂⠴","⠨⠜⠢","⠨⠜⠃","⠨⠜⠃⠄","⠨⠜⠄","⠨⠜⠌","⠨⠜⠶","⠨⠜⠅","⠨⠜⠆","⠨⠜⠖","⠨⠜⠦","⠨⠜⠲","⠨⠜⠴","⠨⠜⠗","⠨⠜⠗⠁","⠨⠜⠗⠁⠁","⠨⠜⠗⠁⠄","⠨⠜⠗⠒","⠨⠜⠗⠒⠅","⠨⠜⠗⠒⠴","⠨⠜⠗⠔","⠨⠜⠗⠂","⠨⠜⠗⠂⠁","⠨⠜⠗⠂⠢","⠨⠜⠗⠂⠃","⠨⠜⠗⠂⠄","⠨⠜⠗⠂⠦","⠨⠜⠗⠂⠲","⠨⠜⠗⠂⠴","⠨⠜⠗⠢","⠨⠜⠗⠃","⠨⠜⠗⠃⠄","⠨⠜⠗⠄","⠨⠜⠗⠌","⠨⠜⠗⠶","⠨⠜⠗⠅","⠨⠜⠗⠆","⠨⠜⠗⠖","⠨⠜⠗⠦","⠨⠜⠗⠲","⠨⠜⠗⠴","⠨⠎","⠨⠹","⠨⠹⠁","⠨⠹⠄","⠨⠾","⠨⠾⠅","⠨⠾⠴","⠨⠎⠔","⠨⠞","⠨⠞⠁","⠨⠞⠢","⠨⠞⠃","⠨⠞⠄","⠨⠞⠦","⠨⠞⠲","⠨⠞⠴","⠨⠎⠢","⠨⠎⠃","⠨⠎⠃⠄","⠨⠎⠄","⠨⠎⠌","⠨⠻","⠨⠎⠅","⠨⠎⠆","⠨⠎⠖","⠨⠎⠦","⠨⠎⠲","⠨⠎⠴","⠨⠝","⠨⠝⠁","⠨⠝⠁⠁","⠨⠝⠁⠄","⠨⠝⠒","⠨⠝⠒⠅","⠨⠝⠒⠴","⠨⠝⠔","⠨⠝⠂","⠨⠝⠂⠁","⠨⠝⠂⠢","⠨⠝⠂⠃","⠨⠝⠂⠄","⠨⠝⠂⠦","⠨⠝⠂⠲","⠨⠝⠂⠴","⠨⠝⠢","⠨⠝⠃","⠨⠝⠃⠄","⠨⠝⠄","⠨⠝⠌","⠨⠝⠶","⠨⠝⠅","⠨⠝⠆","⠨⠝⠖","⠨⠝⠦","⠨⠝⠲","⠨⠝⠴","⠨⠱","⠨⠱⠁","⠨⠱⠁⠁","⠨⠱⠁⠄","⠨⠡","⠨⠡⠅","⠨⠡⠴","⠨⠱⠔","⠨⠳","⠨⠳⠁","⠨⠳⠢","⠨⠳⠃","⠨⠳⠄","⠨⠳⠦","⠨⠳⠲","⠨⠳⠴","⠨⠱⠢","⠨⠱⠃","⠨⠱⠃⠄","⠨⠱⠄","⠨⠱⠌","⠨⠱⠶","⠨⠱⠅","⠨⠱⠆","⠨⠱⠖","⠨⠱⠦","⠨⠱⠲","⠨⠱⠴","⠨⠌","⠨⠌⠁","⠨⠌⠁⠁","⠨⠌⠁⠄","⠨⠌⠒","⠨⠌⠒⠅","⠨⠌⠒⠴","⠨⠌⠔","⠨⠌⠂","⠨⠌⠂⠁","⠨⠌⠂⠢","⠨⠌⠂⠃","⠨⠌⠂⠄","⠨⠌⠂⠦","⠨⠌⠂⠲","⠨⠌⠂⠴","⠨⠌⠢","⠨⠌⠃","⠨⠌⠃⠄","⠨⠌⠄","⠨⠌⠌","⠨⠌⠶","⠨⠌⠅","⠨⠌⠆","⠨⠌⠖","⠨⠌⠦","⠨⠌⠲","⠨⠌⠴","⠨⠥","⠨⠭","⠨⠭⠁","⠨⠭⠄","⠨⠷","⠨⠷⠅","⠨⠷⠴","⠨⠥⠔","⠨⠥⠂","⠨⠥⠂⠁","⠨⠥⠂⠢","⠨⠥⠂⠃","⠨⠥⠂⠄","⠨⠥⠂⠦","⠨⠥⠂⠲","⠨⠥⠂⠴","⠨⠥⠢","⠨⠥⠃","⠨⠥⠃⠄","⠨⠥⠄","⠨⠥⠌","⠨⠿","⠨⠥⠅","⠨⠥⠆","⠨⠥⠖","⠨⠥⠦","⠨⠥⠲","⠨⠥⠴","⠨⠧","⠨⠧⠁","⠨⠧⠁⠁","⠨⠧⠁⠄","⠨⠧⠒","⠨⠧⠒⠅","⠨⠧⠒⠴","⠨⠧⠔","⠨⠧⠂","⠨⠧⠂⠁","⠨⠧⠂⠢","⠨⠧⠂⠃","⠨⠧⠂⠄","⠨⠧⠂⠦","⠨⠧⠂⠲","⠨⠧⠂⠴","⠨⠧⠢","⠨⠧⠃","⠨⠧⠃⠄","⠨⠧⠄","⠨⠧⠌","⠨⠧⠶","⠨⠧⠅","⠨⠧⠆","⠨⠧⠖","⠨⠧⠦","⠨⠧⠲","⠨⠧⠴","⠨⠧⠗","⠨⠧⠗⠁","⠨⠧⠗⠁⠁","⠨⠧⠗⠁⠄","⠨⠧⠗⠒","⠨⠧⠗⠒⠅","⠨⠧⠗⠒⠴","⠨⠧⠗⠔","⠨⠧⠗⠂","⠨⠧⠗⠂⠁","⠨⠧⠗⠂⠢","⠨⠧⠗⠂⠃","⠨⠧⠗⠂⠄","⠨⠧⠗⠂⠦","⠨⠧⠗⠂⠲","⠨⠧⠗⠂⠴","⠨⠧⠗⠢","⠨⠧⠗⠃","⠨⠧⠗⠃⠄","⠨⠧⠗⠄","⠨⠧⠗⠌","⠨⠧⠗⠶","⠨⠧⠗⠅","⠨⠧⠗⠆","⠨⠧⠗⠖","⠨⠧⠗⠦","⠨⠧⠗⠲","⠨⠧⠗⠴","⠨⠽","⠨⠽⠁","⠨⠽⠁⠁","⠨⠽⠁⠄","⠨⠽⠒","⠨⠽⠒⠅","⠨⠽⠒⠴","⠨⠽⠔","⠨⠽⠂","⠨⠽⠂⠁","⠨⠽⠂⠢","⠨⠽⠂⠃","⠨⠽⠂⠄","⠨⠽⠂⠦","⠨⠽⠂⠲","⠨⠽⠂⠴","⠨⠽⠢","⠨⠽⠃","⠨⠽⠃⠄","⠨⠽⠄","⠨⠽⠌","⠨⠽⠶","⠨⠽⠅","⠨⠽⠆","⠨⠽⠖","⠨⠽⠦","⠨⠽⠲","⠨⠽⠴","⠨⠬","⠨⠬⠁","⠨⠬⠁⠁","⠨⠬⠁⠄","⠨⠬⠒","⠨⠬⠒⠅","⠨⠬⠒⠴","⠨⠬⠔","⠨⠬⠂","⠨⠬⠂⠁","⠨⠬⠂⠢","⠨⠬⠂⠃","⠨⠬⠂⠄","⠨⠬⠂⠦","⠨⠬⠂⠲","⠨⠬⠂⠴","⠨⠬⠢","⠨⠬⠃","⠨⠬⠃⠄","⠨⠬⠄","⠨⠬⠌","⠨⠬⠶","⠨⠬⠅","⠨⠬⠆","⠨⠬⠖","⠨⠬⠦","⠨⠬⠲","⠨⠬⠴","⠨⠍","⠨⠍⠁","⠨⠍⠁⠁","⠨⠍⠁⠄","⠨⠛","⠨⠛⠅","⠨⠛⠴","⠨⠍⠔","⠨⠯","⠨⠯⠁","⠨⠯⠢","⠨⠯⠃","⠨⠯⠄","⠨⠯⠦","⠨⠯⠲","⠨⠯⠴","⠨⠍⠢","⠨⠍⠃","⠨⠍⠃⠄","⠨⠍⠄","⠨⠍⠌","⠨⠍⠶","⠨⠍⠅","⠨⠍⠆","⠨⠍⠖","⠨⠍⠦","⠨⠍⠲","⠨⠍⠴","⠨⠏","⠨⠏⠁","⠨⠏⠁⠁","⠨⠏⠁⠄","⠨⠏⠒","⠨⠏⠒⠅","⠨⠏⠒⠴","⠨⠏⠔","⠨⠏⠂","⠨⠏⠂⠁","⠨⠏⠂⠢","⠨⠏⠂⠃","⠨⠏⠂⠄","⠨⠏⠂⠦","⠨⠏⠂⠲","⠨⠏⠂⠴","⠨⠏⠢","⠨⠏⠃","⠨⠏⠃⠄","⠨⠏⠄","⠨⠏⠌","⠨⠏⠶","⠨⠏⠅","⠨⠏⠆","⠨⠏⠖","⠨⠏⠦","⠨⠏⠲","⠨⠏⠴","⠨⠏⠗","⠨⠏⠗⠁","⠨⠏⠗⠁⠁","⠨⠏⠗⠁⠄","⠨⠏⠗⠒","⠨⠏⠗⠒⠅","⠨⠏⠗⠒⠴","⠨⠏⠗⠔","⠨⠏⠗⠂","⠨⠏⠗⠂⠁","⠨⠏⠗⠂⠢","⠨⠏⠗⠂⠃","⠨⠏⠗⠂⠄","⠨⠏⠗⠂⠦","⠨⠏⠗⠂⠲","⠨⠏⠗⠂⠴","⠨⠏⠗⠢","⠨⠏⠗⠃","⠨⠏⠗⠃⠄","⠨⠏⠗⠄","⠨⠏⠗⠌","⠨⠏⠗⠶","⠨⠏⠗⠅","⠨⠏⠗⠆","⠨⠏⠗⠖","⠨⠏⠗⠦","⠨⠏⠗⠲","⠨⠏⠗⠴","⠨⠍⠗","⠨⠍⠗⠁","⠨⠍⠗⠁⠁","⠨⠍⠗⠁⠄","⠨⠍⠗⠒","⠨⠍⠗⠒⠅","⠨⠍⠗⠒⠴","⠨⠍⠗⠔","⠨⠍⠗⠂","⠨⠍⠗⠂⠁","⠨⠍⠗⠂⠢","⠨⠍⠗⠂⠃","⠨⠍⠗⠂⠄","⠨⠍⠗⠂⠦","⠨⠍⠗⠂⠲","⠨⠍⠗⠂⠴","⠨⠍⠗⠢","⠨⠍⠗⠃","⠨⠍⠗⠃⠄","⠨⠍⠗⠄","⠨⠍⠗⠌","⠨⠍⠗⠶","⠨⠍⠗⠅","⠨⠍⠗⠆","⠨⠍⠗⠖","⠨⠍⠗⠦","⠨⠍⠗⠲","⠨⠍⠗⠴","⠨⠩","⠨⠩⠁","⠨⠩⠁⠁","⠨⠩⠁⠄","⠨⠩⠒","⠨⠩⠒⠅","⠨⠩⠒⠴","⠨⠩⠔","⠨⠩⠂","⠨⠩⠂⠁","⠨⠩⠂⠢","⠨⠩⠂⠃","⠨⠩⠂⠄","⠨⠩⠂⠦","⠨⠩⠂⠲","⠨⠩⠂⠴","⠨⠩⠢","⠨⠩⠃","⠨⠩⠃⠄","⠨⠩⠄","⠨⠩⠌","⠨⠩⠶","⠨⠩⠅","⠨⠩⠆","⠨⠩⠖","⠨⠩⠦","⠨⠩⠲","⠨⠩⠴","⠨⠪","⠨⠪⠁","⠨⠪⠁⠁","⠨⠪⠁⠄","⠨⠵","⠨⠵⠅","⠨⠵⠴","⠨⠪⠔","⠨⠮","⠨⠮⠁","⠨⠮⠢","⠨⠮⠃","⠨⠮⠄","⠨⠮⠦","⠨⠮⠲","⠨⠮⠴","⠨⠪⠢","⠨⠪⠃","⠨⠪⠃⠄","⠨⠪⠄","⠨⠪⠌","⠨⠪⠶","⠨⠪⠅","⠨⠪⠆","⠨⠪⠖","⠨⠪⠦","⠨⠪⠲","⠨⠪⠴","⠨⠺","⠨⠺⠁","⠨⠺⠁⠁","⠨⠺⠁⠄","⠨⠺⠒","⠨⠺⠒⠅","⠨⠺⠒⠴","⠨⠺⠔","⠨⠺⠂","⠨⠺⠂⠁","⠨⠺⠂⠢","⠨⠺⠂⠃","⠨⠺⠂⠄","⠨⠺⠂⠦","⠨⠺⠂⠲","⠨⠺⠂⠴","⠨⠺⠢","⠨⠺⠃","⠨⠺⠃⠄","⠨⠺⠄","⠨⠺⠌","⠨⠺⠶","⠨⠺⠅","⠨⠺⠆","⠨⠺⠖","⠨⠺⠦","⠨⠺⠲","⠨⠺⠴","⠨⠕","⠨⠕⠁","⠨⠕⠁⠁","⠨⠕⠁⠄","⠨⠟","⠨⠟⠅","⠨⠟⠴","⠨⠕⠔","⠨⠕⠂","⠨⠕⠂⠁","⠨⠕⠂⠢","⠨⠕⠂⠃","⠨⠕⠂⠄","⠨⠕⠂⠦","⠨⠕⠂⠲","⠨⠕⠂⠴","⠨⠕⠢","⠨⠕⠃","⠨⠕⠃⠄","⠨⠕⠄","⠨⠕⠌","⠨⠕⠶","⠨⠕⠅","⠨⠕⠆","⠨⠕⠖","⠨⠕⠦","⠨⠕⠲","⠨⠕⠴","⠠⠨","⠠⠨⠁","⠠⠨⠁⠁","⠠⠨⠁⠄","⠠⠨⠒","⠠⠨⠒⠅","⠠⠨⠒⠴","⠠⠨⠔","⠠⠨⠂","⠠⠨⠂⠁","⠠⠨⠂⠢","⠠⠨⠂⠃","⠠⠨⠂⠄","⠠⠨⠂⠦","⠠⠨⠂⠲","⠠⠨⠂⠴","⠠⠨⠢","⠠⠨⠃","⠠⠨⠃⠄","⠠⠨⠄","⠠⠨⠌","⠠⠨⠶","⠠⠨⠅","⠠⠨⠆","⠠⠨⠖","⠠⠨⠦","⠠⠨⠲","⠠⠨⠴","⠠⠨⠗","⠠⠨⠗⠁","⠠⠨⠗⠁⠁","⠠⠨⠗⠁⠄","⠠⠨⠗⠒","⠠⠨⠗⠒⠅","⠠⠨⠗⠒⠴","⠠⠨⠗⠔","⠠⠨⠗⠂","⠠⠨⠗⠂⠁","⠠⠨⠗⠂⠢","⠠⠨⠗⠂⠃","⠠⠨⠗⠂⠄","⠠⠨⠗⠂⠦","⠠⠨⠗⠂⠲","⠠⠨⠗⠂⠴","⠠⠨⠗⠢","⠠⠨⠗⠃","⠠⠨⠗⠃⠄","⠠⠨⠗⠄","⠠⠨⠗⠌","⠠⠨⠗⠶","⠠⠨⠗⠅","⠠⠨⠗⠆","⠠⠨⠗⠖","⠠⠨⠗⠦","⠠⠨⠗⠲","⠠⠨⠗⠴","⠠⠨⠜","⠠⠨⠜⠁","⠠⠨⠜⠁⠁","⠠⠨⠜⠁⠄","⠠⠨⠜⠒","⠠⠨⠜⠒⠅","⠠⠨⠜⠒⠴","⠠⠨⠜⠔","⠠⠨⠜⠂","⠠⠨⠜⠂⠁","⠠⠨⠜⠂⠢","⠠⠨⠜⠂⠃","⠠⠨⠜⠂⠄","⠠⠨⠜⠂⠦","⠠⠨⠜⠂⠲","⠠⠨⠜⠂⠴","⠠⠨⠜⠢","⠠⠨⠜⠃","⠠⠨⠜⠃⠄","⠠⠨⠜⠄","⠠⠨⠜⠌","⠠⠨⠜⠶","⠠⠨⠜⠅","⠠⠨⠜⠆","⠠⠨⠜⠖","⠠⠨⠜⠦","⠠⠨⠜⠲","⠠⠨⠜⠴","⠠⠨⠜⠗","⠠⠨⠜⠗⠁","⠠⠨⠜⠗⠁⠁","⠠⠨⠜⠗⠁⠄","⠠⠨⠜⠗⠒","⠠⠨⠜⠗⠒⠅","⠠⠨⠜⠗⠒⠴","⠠⠨⠜⠗⠔","⠠⠨⠜⠗⠂","⠠⠨⠜⠗⠂⠁","⠠⠨⠜⠗⠂⠢","⠠⠨⠜⠗⠂⠃","⠠⠨⠜⠗⠂⠄","⠠⠨⠜⠗⠂⠦","⠠⠨⠜⠗⠂⠲","⠠⠨⠜⠗⠂⠴","⠠⠨⠜⠗⠢","⠠⠨⠜⠗⠃","⠠⠨⠜⠗⠃⠄","⠠⠨⠜⠗⠄","⠠⠨⠜⠗⠌","⠠⠨⠜⠗⠶","⠠⠨⠜⠗⠅","⠠⠨⠜⠗⠆","⠠⠨⠜⠗⠖","⠠⠨⠜⠗⠦","⠠⠨⠜⠗⠲","⠠⠨⠜⠗⠴","⠠⠨⠎","⠠⠨⠹","⠠⠨⠹⠁","⠠⠨⠹⠄","⠠⠨⠾","⠠⠨⠾⠅","⠠⠨⠾⠴","⠠⠨⠎⠔","⠠⠨⠞","⠠⠨⠞⠁","⠠⠨⠞⠢","⠠⠨⠞⠃","⠠⠨⠞⠄","⠠⠨⠞⠦","⠠⠨⠞⠲","⠠⠨⠞⠴","⠠⠨⠎⠢","⠠⠨⠎⠃","⠠⠨⠎⠃⠄","⠠⠨⠎⠄","⠠⠨⠎⠌","⠠⠨⠻","⠠⠨⠎⠅","⠠⠨⠎⠆","⠠⠨⠎⠖","⠠⠨⠎⠦","⠠⠨⠎⠲","⠠⠨⠎⠴","⠠⠨⠝","⠠⠨⠝⠁","⠠⠨⠝⠁⠁","⠠⠨⠝⠁⠄","⠠⠨⠝⠒","⠠⠨⠝⠒⠅","⠠⠨⠝⠒⠴","⠠⠨⠝⠔","⠠⠨⠝⠂","⠠⠨⠝⠂⠁","⠠⠨⠝⠂⠢","⠠⠨⠝⠂⠃","⠠⠨⠝⠂⠄","⠠⠨⠝⠂⠦","⠠⠨⠝⠂⠲","⠠⠨⠝⠂⠴","⠠⠨⠝⠢","⠠⠨⠝⠃","⠠⠨⠝⠃⠄","⠠⠨⠝⠄","⠠⠨⠝⠌","⠠⠨⠝⠶","⠠⠨⠝⠅","⠠⠨⠝⠆","⠠⠨⠝⠖","⠠⠨⠝⠦","⠠⠨⠝⠲","⠠⠨⠝⠴","⠠⠨⠱","⠠⠨⠱⠁","⠠⠨⠱⠁⠁","⠠⠨⠱⠁⠄","⠠⠨⠡","⠠⠨⠡⠅","⠠⠨⠡⠴","⠠⠨⠱⠔","⠠⠨⠳","⠠⠨⠳⠁","⠠⠨⠳⠢","⠠⠨⠳⠃","⠠⠨⠳⠄","⠠⠨⠳⠦","⠠⠨⠳⠲","⠠⠨⠳⠴","⠠⠨⠱⠢","⠠⠨⠱⠃","⠠⠨⠱⠃⠄","⠠⠨⠱⠄","⠠⠨⠱⠌","⠠⠨⠱⠶","⠠⠨⠱⠅","⠠⠨⠱⠆","⠠⠨⠱⠖","⠠⠨⠱⠦","⠠⠨⠱⠲","⠠⠨⠱⠴","⠠⠨⠌","⠠⠨⠌⠁","⠠⠨⠌⠁⠁","⠠⠨⠌⠁⠄","⠠⠨⠌⠒","⠠⠨⠌⠒⠅","⠠⠨⠌⠒⠴","⠠⠨⠌⠔","⠠⠨⠌⠂","⠠⠨⠌⠂⠁","⠠⠨⠌⠂⠢","⠠⠨⠌⠂⠃","⠠⠨⠌⠂⠄","⠠⠨⠌⠂⠦","⠠⠨⠌⠂⠲","⠠⠨⠌⠂⠴","⠠⠨⠌⠢","⠠⠨⠌⠃","⠠⠨⠌⠃⠄","⠠⠨⠌⠄","⠠⠨⠌⠌","⠠⠨⠌⠶","⠠⠨⠌⠅","⠠⠨⠌⠆","⠠⠨⠌⠖","⠠⠨⠌⠦","⠠⠨⠌⠲","⠠⠨⠌⠴","⠠⠨⠥","⠠⠨⠭","⠠⠨⠭⠁","⠠⠨⠭⠄","⠠⠨⠷","⠠⠨⠷⠅","⠠⠨⠷⠴","⠠⠨⠥⠔","⠠⠨⠥⠂","⠠⠨⠥⠂⠁","⠠⠨⠥⠂⠢","⠠⠨⠥⠂⠃","⠠⠨⠥⠂⠄","⠠⠨⠥⠂⠦","⠠⠨⠥⠂⠲","⠠⠨⠥⠂⠴","⠠⠨⠥⠢","⠠⠨⠥⠃","⠠⠨⠥⠃⠄","⠠⠨⠥⠄","⠠⠨⠥⠌","⠠⠨⠿","⠠⠨⠥⠅","⠠⠨⠥⠆","⠠⠨⠥⠖","⠠⠨⠥⠦","⠠⠨⠥⠲","⠠⠨⠥⠴","⠠⠨⠧","⠠⠨⠧⠁","⠠⠨⠧⠁⠁","⠠⠨⠧⠁⠄","⠠⠨⠧⠒","⠠⠨⠧⠒⠅","⠠⠨⠧⠒⠴","⠠⠨⠧⠔","⠠⠨⠧⠂","⠠⠨⠧⠂⠁","⠠⠨⠧⠂⠢","⠠⠨⠧⠂⠃","⠠⠨⠧⠂⠄","⠠⠨⠧⠂⠦","⠠⠨⠧⠂⠲","⠠⠨⠧⠂⠴","⠠⠨⠧⠢","⠠⠨⠧⠃","⠠⠨⠧⠃⠄","⠠⠨⠧⠄","⠠⠨⠧⠌","⠠⠨⠧⠶","⠠⠨⠧⠅","⠠⠨⠧⠆","⠠⠨⠧⠖","⠠⠨⠧⠦","⠠⠨⠧⠲","⠠⠨⠧⠴","⠠⠨⠧⠗","⠠⠨⠧⠗⠁","⠠⠨⠧⠗⠁⠁","⠠⠨⠧⠗⠁⠄","⠠⠨⠧⠗⠒","⠠⠨⠧⠗⠒⠅","⠠⠨⠧⠗⠒⠴","⠠⠨⠧⠗⠔","⠠⠨⠧⠗⠂","⠠⠨⠧⠗⠂⠁","⠠⠨⠧⠗⠂⠢","⠠⠨⠧⠗⠂⠃","⠠⠨⠧⠗⠂⠄","⠠⠨⠧⠗⠂⠦","⠠⠨⠧⠗⠂⠲","⠠⠨⠧⠗⠂⠴","⠠⠨⠧⠗⠢","⠠⠨⠧⠗⠃","⠠⠨⠧⠗⠃⠄","⠠⠨⠧⠗⠄","⠠⠨⠧⠗⠌","⠠⠨⠧⠗⠶","⠠⠨⠧⠗⠅","⠠⠨⠧⠗⠆","⠠⠨⠧⠗⠖","⠠⠨⠧⠗⠦","⠠⠨⠧⠗⠲","⠠⠨⠧⠗⠴","⠠⠨⠽","⠠⠨⠽⠁","⠠⠨⠽⠁⠁","⠠⠨⠽⠁⠄","⠠⠨⠽⠒","⠠⠨⠽⠒⠅","⠠⠨⠽⠒⠴","⠠⠨⠽⠔","⠠⠨⠽⠂","⠠⠨⠽⠂⠁","⠠⠨⠽⠂⠢","⠠⠨⠽⠂⠃","⠠⠨⠽⠂⠄","⠠⠨⠽⠂⠦","⠠⠨⠽⠂⠲","⠠⠨⠽⠂⠴","⠠⠨⠽⠢","⠠⠨⠽⠃","⠠⠨⠽⠃⠄","⠠⠨⠽⠄","⠠⠨⠽⠌","⠠⠨⠽⠶","⠠⠨⠽⠅","⠠⠨⠽⠆","⠠⠨⠽⠖","⠠⠨⠽⠦","⠠⠨⠽⠲","⠠⠨⠽⠴","⠠⠨⠬","⠠⠨⠬⠁","⠠⠨⠬⠁⠁","⠠⠨⠬⠁⠄","⠠⠨⠬⠒","⠠⠨⠬⠒⠅","⠠⠨⠬⠒⠴","⠠⠨⠬⠔","⠠⠨⠬⠂","⠠⠨⠬⠂⠁","⠠⠨⠬⠂⠢","⠠⠨⠬⠂⠃","⠠⠨⠬⠂⠄","⠠⠨⠬⠂⠦","⠠⠨⠬⠂⠲","⠠⠨⠬⠂⠴","⠠⠨⠬⠢","⠠⠨⠬⠃","⠠⠨⠬⠃⠄","⠠⠨⠬⠄","⠠⠨⠬⠌","⠠⠨⠬⠶","⠠⠨⠬⠅","⠠⠨⠬⠆","⠠⠨⠬⠖","⠠⠨⠬⠦","⠠⠨⠬⠲","⠠⠨⠬⠴","⠠⠨⠍","⠠⠨⠍⠁","⠠⠨⠍⠁⠁","⠠⠨⠍⠁⠄","⠠⠨⠛","⠠⠨⠛⠅","⠠⠨⠛⠴","⠠⠨⠍⠔","⠠⠨⠯","⠠⠨⠯⠁","⠠⠨⠯⠢","⠠⠨⠯⠃","⠠⠨⠯⠄","⠠⠨⠯⠦","⠠⠨⠯⠲","⠠⠨⠯⠴","⠠⠨⠍⠢","⠠⠨⠍⠃","⠠⠨⠍⠃⠄","⠠⠨⠍⠄","⠠⠨⠍⠌","⠠⠨⠍⠶","⠠⠨⠍⠅","⠠⠨⠍⠆","⠠⠨⠍⠖","⠠⠨⠍⠦","⠠⠨⠍⠲","⠠⠨⠍⠴","⠠⠨⠏","⠠⠨⠏⠁","⠠⠨⠏⠁⠁","⠠⠨⠏⠁⠄","⠠⠨⠏⠒","⠠⠨⠏⠒⠅","⠠⠨⠏⠒⠴","⠠⠨⠏⠔","⠠⠨⠏⠂","⠠⠨⠏⠂⠁","⠠⠨⠏⠂⠢","⠠⠨⠏⠂⠃","⠠⠨⠏⠂⠄","⠠⠨⠏⠂⠦","⠠⠨⠏⠂⠲","⠠⠨⠏⠂⠴","⠠⠨⠏⠢","⠠⠨⠏⠃","⠠⠨⠏⠃⠄","⠠⠨⠏⠄","⠠⠨⠏⠌","⠠⠨⠏⠶","⠠⠨⠏⠅","⠠⠨⠏⠆","⠠⠨⠏⠖","⠠⠨⠏⠦","⠠⠨⠏⠲","⠠⠨⠏⠴","⠠⠨⠏⠗","⠠⠨⠏⠗⠁","⠠⠨⠏⠗⠁⠁","⠠⠨⠏⠗⠁⠄","⠠⠨⠏⠗⠒","⠠⠨⠏⠗⠒⠅","⠠⠨⠏⠗⠒⠴","⠠⠨⠏⠗⠔","⠠⠨⠏⠗⠂","⠠⠨⠏⠗⠂⠁","⠠⠨⠏⠗⠂⠢","⠠⠨⠏⠗⠂⠃","⠠⠨⠏⠗⠂⠄","⠠⠨⠏⠗⠂⠦","⠠⠨⠏⠗⠂⠲","⠠⠨⠏⠗⠂⠴","⠠⠨⠏⠗⠢","⠠⠨⠏⠗⠃","⠠⠨⠏⠗⠃⠄","⠠⠨⠏⠗⠄","⠠⠨⠏⠗⠌","⠠⠨⠏⠗⠶","⠠⠨⠏⠗⠅","⠠⠨⠏⠗⠆","⠠⠨⠏⠗⠖","⠠⠨⠏⠗⠦","⠠⠨⠏⠗⠲","⠠⠨⠏⠗⠴","⠠⠨⠍⠗","⠠⠨⠍⠗⠁","⠠⠨⠍⠗⠁⠁","⠠⠨⠍⠗⠁⠄","⠠⠨⠍⠗⠒","⠠⠨⠍⠗⠒⠅","⠠⠨⠍⠗⠒⠴","⠠⠨⠍⠗⠔","⠠⠨⠍⠗⠂","⠠⠨⠍⠗⠂⠁","⠠⠨⠍⠗⠂⠢","⠠⠨⠍⠗⠂⠃","⠠⠨⠍⠗⠂⠄","⠠⠨⠍⠗⠂⠦","⠠⠨⠍⠗⠂⠲","⠠⠨⠍⠗⠂⠴","⠠⠨⠍⠗⠢","⠠⠨⠍⠗⠃","⠠⠨⠍⠗⠃⠄","⠠⠨⠍⠗⠄","⠠⠨⠍⠗⠌","⠠⠨⠍⠗⠶","⠠⠨⠍⠗⠅","⠠⠨⠍⠗⠆","⠠⠨⠍⠗⠖","⠠⠨⠍⠗⠦","⠠⠨⠍⠗⠲","⠠⠨⠍⠗⠴","⠠⠨⠩","⠠⠨⠩⠁","⠠⠨⠩⠁⠁","⠠⠨⠩⠁⠄","⠠⠨⠩⠒","⠠⠨⠩⠒⠅","⠠⠨⠩⠒⠴","⠠⠨⠩⠔","⠠⠨⠩⠂","⠠⠨⠩⠂⠁","⠠⠨⠩⠂⠢","⠠⠨⠩⠂⠃","⠠⠨⠩⠂⠄","⠠⠨⠩⠂⠦","⠠⠨⠩⠂⠲","⠠⠨⠩⠂⠴","⠠⠨⠩⠢","⠠⠨⠩⠃","⠠⠨⠩⠃⠄","⠠⠨⠩⠄","⠠⠨⠩⠌","⠠⠨⠩⠶","⠠⠨⠩⠅","⠠⠨⠩⠆","⠠⠨⠩⠖","⠠⠨⠩⠦","⠠⠨⠩⠲","⠠⠨⠩⠴","⠠⠨⠪","⠠⠨⠪⠁","⠠⠨⠪⠁⠁","⠠⠨⠪⠁⠄","⠠⠨⠵","⠠⠨⠵⠅","⠠⠨⠵⠴","⠠⠨⠪⠔","⠠⠨⠮","⠠⠨⠮⠁","⠠⠨⠮⠢","⠠⠨⠮⠃","⠠⠨⠮⠄","⠠⠨⠮⠦","⠠⠨⠮⠲","⠠⠨⠮⠴","⠠⠨⠪⠢","⠠⠨⠪⠃","⠠⠨⠪⠃⠄","⠠⠨⠪⠄","⠠⠨⠪⠌","⠠⠨⠪⠶","⠠⠨⠪⠅","⠠⠨⠪⠆","⠠⠨⠪⠖","⠠⠨⠪⠦","⠠⠨⠪⠲","⠠⠨⠪⠴","⠠⠨⠺","⠠⠨⠺⠁","⠠⠨⠺⠁⠁","⠠⠨⠺⠁⠄","⠠⠨⠺⠒","⠠⠨⠺⠒⠅","⠠⠨⠺⠒⠴","⠠⠨⠺⠔","⠠⠨⠺⠂","⠠⠨⠺⠂⠁","⠠⠨⠺⠂⠢","⠠⠨⠺⠂⠃","⠠⠨⠺⠂⠄","⠠⠨⠺⠂⠦","⠠⠨⠺⠂⠲","⠠⠨⠺⠂⠴","⠠⠨⠺⠢","⠠⠨⠺⠃","⠠⠨⠺⠃⠄","⠠⠨⠺⠄","⠠⠨⠺⠌","⠠⠨⠺⠶","⠠⠨⠺⠅","⠠⠨⠺⠆","⠠⠨⠺⠖","⠠⠨⠺⠦","⠠⠨⠺⠲","⠠⠨⠺⠴","⠠⠨⠕","⠠⠨⠕⠁","⠠⠨⠕⠁⠁","⠠⠨⠕⠁⠄","⠠⠨⠟","⠠⠨⠟⠅","⠠⠨⠟⠴","⠠⠨⠕⠔","⠠⠨⠕⠂","⠠⠨⠕⠂⠁","⠠⠨⠕⠂⠢","⠠⠨⠕⠂⠃","⠠⠨⠕⠂⠄","⠠⠨⠕⠂⠦","⠠⠨⠕⠂⠲","⠠⠨⠕⠂⠴","⠠⠨⠕⠢","⠠⠨⠕⠃","⠠⠨⠕⠃⠄","⠠⠨⠕⠄","⠠⠨⠕⠌","⠠⠨⠕⠶","⠠⠨⠕⠅","⠠⠨⠕⠆","⠠⠨⠕⠖","⠠⠨⠕⠦","⠠⠨⠕⠲","⠠⠨⠕⠴","⠰⠣","⠰⠣⠁","⠰⠣⠁⠁","⠰⠣⠁⠄","⠰⠣⠒","⠰⠣⠒⠅","⠰⠣⠒⠴","⠰⠣⠔","⠰⠣⠂","⠰⠣⠂⠁","⠰⠣⠂⠢","⠰⠣⠂⠃","⠰⠣⠂⠄","⠰⠣⠂⠦","⠰⠣⠂⠲","⠰⠣⠂⠴","⠰⠣⠢","⠰⠣⠃","⠰⠣⠃⠄","⠰⠣⠄","⠰⠣⠌","⠰⠣⠶","⠰⠣⠅","⠰⠣⠆","⠰⠣⠖","⠰⠣⠦","⠰⠣⠲","⠰⠣⠴","⠰⠗","⠰⠗⠁","⠰⠗⠁⠁","⠰⠗⠁⠄","⠰⠗⠒","⠰⠗⠒⠅","⠰⠗⠒⠴","⠰⠗⠔","⠰⠗⠂","⠰⠗⠂⠁","⠰⠗⠂⠢","⠰⠗⠂⠃","⠰⠗⠂⠄","⠰⠗⠂⠦","⠰⠗⠂⠲","⠰⠗⠂⠴","⠰⠗⠢","⠰⠗⠃","⠰⠗⠃⠄","⠰⠗⠄","⠰⠗⠌","⠰⠗⠶","⠰⠗⠅","⠰⠗⠆","⠰⠗⠖","⠰⠗⠦","⠰⠗⠲","⠰⠗⠴","⠰⠜","⠰⠜⠁","⠰⠜⠁⠁","⠰⠜⠁⠄","⠰⠜⠒","⠰⠜⠒⠅","⠰⠜⠒⠴","⠰⠜⠔","⠰⠜⠂","⠰⠜⠂⠁","⠰⠜⠂⠢","⠰⠜⠂⠃","⠰⠜⠂⠄","⠰⠜⠂⠦","⠰⠜⠂⠲","⠰⠜⠂⠴","⠰⠜⠢","⠰⠜⠃","⠰⠜⠃⠄","⠰⠜⠄","⠰⠜⠌","⠰⠜⠶","⠰⠜⠅","⠰⠜⠆","⠰⠜⠖","⠰⠜⠦","⠰⠜⠲","⠰⠜⠴","⠰⠜⠗","⠰⠜⠗⠁","⠰⠜⠗⠁⠁","⠰⠜⠗⠁⠄","⠰⠜⠗⠒","⠰⠜⠗⠒⠅","⠰⠜⠗⠒⠴","⠰⠜⠗⠔","⠰⠜⠗⠂","⠰⠜⠗⠂⠁","⠰⠜⠗⠂⠢","⠰⠜⠗⠂⠃","⠰⠜⠗⠂⠄","⠰⠜⠗⠂⠦","⠰⠜⠗⠂⠲","⠰⠜⠗⠂⠴","⠰⠜⠗⠢","⠰⠜⠗⠃","⠰⠜⠗⠃⠄","⠰⠜⠗⠄","⠰⠜⠗⠌","⠰⠜⠗⠶","⠰⠜⠗⠅","⠰⠜⠗⠆","⠰⠜⠗⠖","⠰⠜⠗⠦","⠰⠜⠗⠲","⠰⠜⠗⠴","⠰⠎","⠰⠹","⠰⠹⠁","⠰⠹⠄","⠰⠾","⠰⠾⠅","⠰⠾⠴","⠰⠎⠔","⠰⠞","⠰⠞⠁","⠰⠞⠢","⠰⠞⠃","⠰⠞⠄","⠰⠞⠦","⠰⠞⠲","⠰⠞⠴","⠰⠎⠢","⠰⠎⠃","⠰⠎⠃⠄","⠰⠎⠄","⠰⠎⠌","⠰⠻","⠰⠎⠅","⠰⠎⠆","⠰⠎⠖","⠰⠎⠦","⠰⠎⠲","⠰⠎⠴","⠰⠝","⠰⠝⠁","⠰⠝⠁⠁","⠰⠝⠁⠄","⠰⠝⠒","⠰⠝⠒⠅","⠰⠝⠒⠴","⠰⠝⠔","⠰⠝⠂","⠰⠝⠂⠁","⠰⠝⠂⠢","⠰⠝⠂⠃","⠰⠝⠂⠄","⠰⠝⠂⠦","⠰⠝⠂⠲","⠰⠝⠂⠴","⠰⠝⠢","⠰⠝⠃","⠰⠝⠃⠄","⠰⠝⠄","⠰⠝⠌","⠰⠝⠶","⠰⠝⠅","⠰⠝⠆","⠰⠝⠖","⠰⠝⠦","⠰⠝⠲","⠰⠝⠴","⠰⠱","⠰⠱⠁","⠰⠱⠁⠁","⠰⠱⠁⠄","⠰⠡","⠰⠡⠅","⠰⠡⠴","⠰⠱⠔","⠰⠳","⠰⠳⠁","⠰⠳⠢","⠰⠳⠃","⠰⠳⠄","⠰⠳⠦","⠰⠳⠲","⠰⠳⠴","⠰⠱⠢","⠰⠱⠃","⠰⠱⠃⠄","⠰⠱⠄","⠰⠱⠌","⠰⠱⠶","⠰⠱⠅","⠰⠱⠆","⠰⠱⠖","⠰⠱⠦","⠰⠱⠲","⠰⠱⠴","⠰⠌","⠰⠌⠁","⠰⠌⠁⠁","⠰⠌⠁⠄","⠰⠌⠒","⠰⠌⠒⠅","⠰⠌⠒⠴","⠰⠌⠔","⠰⠌⠂","⠰⠌⠂⠁","⠰⠌⠂⠢","⠰⠌⠂⠃","⠰⠌⠂⠄","⠰⠌⠂⠦","⠰⠌⠂⠲","⠰⠌⠂⠴","⠰⠌⠢","⠰⠌⠃","⠰⠌⠃⠄","⠰⠌⠄","⠰⠌⠌","⠰⠌⠶","⠰⠌⠅","⠰⠌⠆","⠰⠌⠖","⠰⠌⠦","⠰⠌⠲","⠰⠌⠴","⠰⠥","⠰⠭","⠰⠭⠁","⠰⠭⠄","⠰⠷","⠰⠷⠅","⠰⠷⠴","⠰⠥⠔","⠰⠥⠂","⠰⠥⠂⠁","⠰⠥⠂⠢","⠰⠥⠂⠃","⠰⠥⠂⠄","⠰⠥⠂⠦","⠰⠥⠂⠲","⠰⠥⠂⠴","⠰⠥⠢","⠰⠥⠃","⠰⠥⠃⠄","⠰⠥⠄","⠰⠥⠌","⠰⠿","⠰⠥⠅","⠰⠥⠆","⠰⠥⠖","⠰⠥⠦","⠰⠥⠲","⠰⠥⠴","⠰⠧","⠰⠧⠁","⠰⠧⠁⠁","⠰⠧⠁⠄","⠰⠧⠒","⠰⠧⠒⠅","⠰⠧⠒⠴","⠰⠧⠔","⠰⠧⠂","⠰⠧⠂⠁","⠰⠧⠂⠢","⠰⠧⠂⠃","⠰⠧⠂⠄","⠰⠧⠂⠦","⠰⠧⠂⠲","⠰⠧⠂⠴","⠰⠧⠢","⠰⠧⠃","⠰⠧⠃⠄","⠰⠧⠄","⠰⠧⠌","⠰⠧⠶","⠰⠧⠅","⠰⠧⠆","⠰⠧⠖","⠰⠧⠦","⠰⠧⠲","⠰⠧⠴","⠰⠧⠗","⠰⠧⠗⠁","⠰⠧⠗⠁⠁","⠰⠧⠗⠁⠄","⠰⠧⠗⠒","⠰⠧⠗⠒⠅","⠰⠧⠗⠒⠴","⠰⠧⠗⠔","⠰⠧⠗⠂","⠰⠧⠗⠂⠁","⠰⠧⠗⠂⠢","⠰⠧⠗⠂⠃","⠰⠧⠗⠂⠄","⠰⠧⠗⠂⠦","⠰⠧⠗⠂⠲","⠰⠧⠗⠂⠴","⠰⠧⠗⠢","⠰⠧⠗⠃","⠰⠧⠗⠃⠄","⠰⠧⠗⠄","⠰⠧⠗⠌","⠰⠧⠗⠶","⠰⠧⠗⠅","⠰⠧⠗⠆","⠰⠧⠗⠖","⠰⠧⠗⠦","⠰⠧⠗⠲","⠰⠧⠗⠴","⠰⠽","⠰⠽⠁","⠰⠽⠁⠁","⠰⠽⠁⠄","⠰⠽⠒","⠰⠽⠒⠅","⠰⠽⠒⠴","⠰⠽⠔","⠰⠽⠂","⠰⠽⠂⠁","⠰⠽⠂⠢","⠰⠽⠂⠃","⠰⠽⠂⠄","⠰⠽⠂⠦","⠰⠽⠂⠲","⠰⠽⠂⠴","⠰⠽⠢","⠰⠽⠃","⠰⠽⠃⠄","⠰⠽⠄","⠰⠽⠌","⠰⠽⠶","⠰⠽⠅","⠰⠽⠆","⠰⠽⠖","⠰⠽⠦","⠰⠽⠲","⠰⠽⠴","⠰⠬","⠰⠬⠁","⠰⠬⠁⠁","⠰⠬⠁⠄","⠰⠬⠒","⠰⠬⠒⠅","⠰⠬⠒⠴","⠰⠬⠔","⠰⠬⠂","⠰⠬⠂⠁","⠰⠬⠂⠢","⠰⠬⠂⠃","⠰⠬⠂⠄","⠰⠬⠂⠦","⠰⠬⠂⠲","⠰⠬⠂⠴","⠰⠬⠢","⠰⠬⠃","⠰⠬⠃⠄","⠰⠬⠄","⠰⠬⠌","⠰⠬⠶","⠰⠬⠅","⠰⠬⠆","⠰⠬⠖","⠰⠬⠦","⠰⠬⠲","⠰⠬⠴","⠰⠍","⠰⠍⠁","⠰⠍⠁⠁","⠰⠍⠁⠄","⠰⠛","⠰⠛⠅","⠰⠛⠴","⠰⠍⠔","⠰⠯","⠰⠯⠁","⠰⠯⠢","⠰⠯⠃","⠰⠯⠄","⠰⠯⠦","⠰⠯⠲","⠰⠯⠴","⠰⠍⠢","⠰⠍⠃","⠰⠍⠃⠄","⠰⠍⠄","⠰⠍⠌","⠰⠍⠶","⠰⠍⠅","⠰⠍⠆","⠰⠍⠖","⠰⠍⠦","⠰⠍⠲","⠰⠍⠴","⠰⠏","⠰⠏⠁","⠰⠏⠁⠁","⠰⠏⠁⠄","⠰⠏⠒","⠰⠏⠒⠅","⠰⠏⠒⠴","⠰⠏⠔","⠰⠏⠂","⠰⠏⠂⠁","⠰⠏⠂⠢","⠰⠏⠂⠃","⠰⠏⠂⠄","⠰⠏⠂⠦","⠰⠏⠂⠲","⠰⠏⠂⠴","⠰⠏⠢","⠰⠏⠃","⠰⠏⠃⠄","⠰⠏⠄","⠰⠏⠌","⠰⠏⠶","⠰⠏⠅","⠰⠏⠆","⠰⠏⠖","⠰⠏⠦","⠰⠏⠲","⠰⠏⠴","⠰⠏⠗","⠰⠏⠗⠁","⠰⠏⠗⠁⠁","⠰⠏⠗⠁⠄","⠰⠏⠗⠒","⠰⠏⠗⠒⠅","⠰⠏⠗⠒⠴","⠰⠏⠗⠔","⠰⠏⠗⠂","⠰⠏⠗⠂⠁","⠰⠏⠗⠂⠢","⠰⠏⠗⠂⠃","⠰⠏⠗⠂⠄","⠰⠏⠗⠂⠦","⠰⠏⠗⠂⠲","⠰⠏⠗⠂⠴","⠰⠏⠗⠢","⠰⠏⠗⠃","⠰⠏⠗⠃⠄","⠰⠏⠗⠄","⠰⠏⠗⠌","⠰⠏⠗⠶","⠰⠏⠗⠅","⠰⠏⠗⠆","⠰⠏⠗⠖","⠰⠏⠗⠦","⠰⠏⠗⠲","⠰⠏⠗⠴","⠰⠍⠗","⠰⠍⠗⠁","⠰⠍⠗⠁⠁","⠰⠍⠗⠁⠄","⠰⠍⠗⠒","⠰⠍⠗⠒⠅","⠰⠍⠗⠒⠴","⠰⠍⠗⠔","⠰⠍⠗⠂","⠰⠍⠗⠂⠁","⠰⠍⠗⠂⠢","⠰⠍⠗⠂⠃","⠰⠍⠗⠂⠄","⠰⠍⠗⠂⠦","⠰⠍⠗⠂⠲","⠰⠍⠗⠂⠴","⠰⠍⠗⠢","⠰⠍⠗⠃","⠰⠍⠗⠃⠄","⠰⠍⠗⠄","⠰⠍⠗⠌","⠰⠍⠗⠶","⠰⠍⠗⠅","⠰⠍⠗⠆","⠰⠍⠗⠖","⠰⠍⠗⠦","⠰⠍⠗⠲","⠰⠍⠗⠴","⠰⠩","⠰⠩⠁","⠰⠩⠁⠁","⠰⠩⠁⠄","⠰⠩⠒","⠰⠩⠒⠅","⠰⠩⠒⠴","⠰⠩⠔","⠰⠩⠂","⠰⠩⠂⠁","⠰⠩⠂⠢","⠰⠩⠂⠃","⠰⠩⠂⠄","⠰⠩⠂⠦","⠰⠩⠂⠲","⠰⠩⠂⠴","⠰⠩⠢","⠰⠩⠃","⠰⠩⠃⠄","⠰⠩⠄","⠰⠩⠌","⠰⠩⠶","⠰⠩⠅","⠰⠩⠆","⠰⠩⠖","⠰⠩⠦","⠰⠩⠲","⠰⠩⠴","⠰⠪","⠰⠪⠁","⠰⠪⠁⠁","⠰⠪⠁⠄","⠰⠵","⠰⠵⠅","⠰⠵⠴","⠰⠪⠔","⠰⠮","⠰⠮⠁","⠰⠮⠢","⠰⠮⠃","⠰⠮⠄","⠰⠮⠦","⠰⠮⠲","⠰⠮⠴","⠰⠪⠢","⠰⠪⠃","⠰⠪⠃⠄","⠰⠪⠄","⠰⠪⠌","⠰⠪⠶","⠰⠪⠅","⠰⠪⠆","⠰⠪⠖","⠰⠪⠦","⠰⠪⠲","⠰⠪⠴","⠰⠺","⠰⠺⠁","⠰⠺⠁⠁","⠰⠺⠁⠄","⠰⠺⠒","⠰⠺⠒⠅","⠰⠺⠒⠴","⠰⠺⠔","⠰⠺⠂","⠰⠺⠂⠁","⠰⠺⠂⠢","⠰⠺⠂⠃","⠰⠺⠂⠄","⠰⠺⠂⠦","⠰⠺⠂⠲","⠰⠺⠂⠴","⠰⠺⠢","⠰⠺⠃","⠰⠺⠃⠄","⠰⠺⠄","⠰⠺⠌","⠰⠺⠶","⠰⠺⠅","⠰⠺⠆","⠰⠺⠖","⠰⠺⠦","⠰⠺⠲","⠰⠺⠴","⠰⠕","⠰⠕⠁","⠰⠕⠁⠁","⠰⠕⠁⠄","⠰⠟","⠰⠟⠅","⠰⠟⠴","⠰⠕⠔","⠰⠕⠂","⠰⠕⠂⠁","⠰⠕⠂⠢","⠰⠕⠂⠃","⠰⠕⠂⠄","⠰⠕⠂⠦","⠰⠕⠂⠲","⠰⠕⠂⠴","⠰⠕⠢","⠰⠕⠃","⠰⠕⠃⠄","⠰⠕⠄","⠰⠕⠌","⠰⠕⠶","⠰⠕⠅","⠰⠕⠆","⠰⠕⠖","⠰⠕⠦","⠰⠕⠲","⠰⠕⠴","⠋","⠋⠁","⠋⠁⠁","⠋⠁⠄","⠋⠒","⠋⠒⠅","⠋⠒⠴","⠋⠔","⠋⠂","⠋⠂⠁","⠋⠂⠢","⠋⠂⠃","⠋⠂⠄","⠋⠂⠦","⠋⠂⠲","⠋⠂⠴","⠋⠢","⠋⠃","⠋⠃⠄","⠋⠄","⠋⠌","⠋⠶","⠋⠅","⠋⠆","⠋⠖","⠋⠦","⠋⠲","⠋⠴","⠋⠗","⠋⠗⠁","⠋⠗⠁⠁","⠋⠗⠁⠄","⠋⠗⠒","⠋⠗⠒⠅","⠋⠗⠒⠴","⠋⠗⠔","⠋⠗⠂","⠋⠗⠂⠁","⠋⠗⠂⠢","⠋⠗⠂⠃","⠋⠗⠂⠄","⠋⠗⠂⠦","⠋⠗⠂⠲","⠋⠗⠂⠴","⠋⠗⠢","⠋⠗⠃","⠋⠗⠃⠄","⠋⠗⠄","⠋⠗⠌","⠋⠗⠶","⠋⠗⠅","⠋⠗⠆","⠋⠗⠖","⠋⠗⠦","⠋⠗⠲","⠋⠗⠴","⠋⠜","⠋⠜⠁","⠋⠜⠁⠁","⠋⠜⠁⠄","⠋⠜⠒","⠋⠜⠒⠅","⠋⠜⠒⠴","⠋⠜⠔","⠋⠜⠂","⠋⠜⠂⠁","⠋⠜⠂⠢","⠋⠜⠂⠃","⠋⠜⠂⠄","⠋⠜⠂⠦","⠋⠜⠂⠲","⠋⠜⠂⠴","⠋⠜⠢","⠋⠜⠃","⠋⠜⠃⠄","⠋⠜⠄","⠋⠜⠌","⠋⠜⠶","⠋⠜⠅","⠋⠜⠆","⠋⠜⠖","⠋⠜⠦","⠋⠜⠲","⠋⠜⠴","⠋⠜⠗","⠋⠜⠗⠁","⠋⠜⠗⠁⠁","⠋⠜⠗⠁⠄","⠋⠜⠗⠒","⠋⠜⠗⠒⠅","⠋⠜⠗⠒⠴","⠋⠜⠗⠔","⠋⠜⠗⠂","⠋⠜⠗⠂⠁","⠋⠜⠗⠂⠢","⠋⠜⠗⠂⠃","⠋⠜⠗⠂⠄","⠋⠜⠗⠂⠦","⠋⠜⠗⠂⠲","⠋⠜⠗⠂⠴","⠋⠜⠗⠢","⠋⠜⠗⠃","⠋⠜⠗⠃⠄","⠋⠜⠗⠄","⠋⠜⠗⠌","⠋⠜⠗⠶","⠋⠜⠗⠅","⠋⠜⠗⠆","⠋⠜⠗⠖","⠋⠜⠗⠦","⠋⠜⠗⠲","⠋⠜⠗⠴","⠋⠎","⠋⠹","⠋⠹⠁","⠋⠹⠄","⠋⠾","⠋⠾⠅","⠋⠾⠴","⠋⠎⠔","⠋⠞","⠋⠞⠁","⠋⠞⠢","⠋⠞⠃","⠋⠞⠄","⠋⠞⠦","⠋⠞⠲","⠋⠞⠴","⠋⠎⠢","⠋⠎⠃","⠋⠎⠃⠄","⠋⠎⠄","⠋⠎⠌","⠋⠎⠶","⠋⠎⠅","⠋⠎⠆","⠋⠎⠖","⠋⠎⠦","⠋⠎⠲","⠋⠎⠴","⠋⠝","⠋⠝⠁","⠋⠝⠁⠁","⠋⠝⠁⠄","⠋⠝⠒","⠋⠝⠒⠅","⠋⠝⠒⠴","⠋⠝⠔","⠋⠝⠂","⠋⠝⠂⠁","⠋⠝⠂⠢","⠋⠝⠂⠃","⠋⠝⠂⠄","⠋⠝⠂⠦","⠋⠝⠂⠲","⠋⠝⠂⠴","⠋⠝⠢","⠋⠝⠃","⠋⠝⠃⠄","⠋⠝⠄","⠋⠝⠌","⠋⠝⠶","⠋⠝⠅","⠋⠝⠆","⠋⠝⠖","⠋⠝⠦","⠋⠝⠲","⠋⠝⠴","⠋⠱","⠋⠱⠁","⠋⠱⠁⠁","⠋⠱⠁⠄","⠋⠡","⠋⠡⠅","⠋⠡⠴","⠋⠱⠔","⠋⠳","⠋⠳⠁","⠋⠳⠢","⠋⠳⠃","⠋⠳⠄","⠋⠳⠦","⠋⠳⠲","⠋⠳⠴","⠋⠱⠢","⠋⠱⠃","⠋⠱⠃⠄","⠋⠱⠄","⠋⠱⠌","⠋⠻","⠋⠱⠅","⠋⠱⠆","⠋⠱⠖","⠋⠱⠦","⠋⠱⠲","⠋⠱⠴","⠋⠌","⠋⠌⠁","⠋⠌⠁⠁","⠋⠌⠁⠄","⠋⠌⠒","⠋⠌⠒⠅","⠋⠌⠒⠴","⠋⠌⠔","⠋⠌⠂","⠋⠌⠂⠁","⠋⠌⠂⠢","⠋⠌⠂⠃","⠋⠌⠂⠄","⠋⠌⠂⠦","⠋⠌⠂⠲","⠋⠌⠂⠴","⠋⠌⠢","⠋⠌⠃","⠋⠌⠃⠄","⠋⠌⠄","⠋⠌⠌","⠋⠌⠶","⠋⠌⠅","⠋⠌⠆","⠋⠌⠖","⠋⠌⠦","⠋⠌⠲","⠋⠌⠴","⠋⠥","⠋⠭","⠋⠭⠁","⠋⠭⠄","⠋⠷","⠋⠷⠅","⠋⠷⠴","⠋⠥⠔","⠋⠥⠂","⠋⠥⠂⠁","⠋⠥⠂⠢","⠋⠥⠂⠃","⠋⠥⠂⠄","⠋⠥⠂⠦","⠋⠥⠂⠲","⠋⠥⠂⠴","⠋⠥⠢","⠋⠥⠃","⠋⠥⠃⠄","⠋⠥⠄","⠋⠥⠌","⠋⠿","⠋⠥⠅","⠋⠥⠆","⠋⠥⠖","⠋⠥⠦","⠋⠥⠲","⠋⠥⠴","⠋⠧","⠋⠧⠁","⠋⠧⠁⠁","⠋⠧⠁⠄","⠋⠧⠒","⠋⠧⠒⠅","⠋⠧⠒⠴","⠋⠧⠔","⠋⠧⠂","⠋⠧⠂⠁","⠋⠧⠂⠢","⠋⠧⠂⠃","⠋⠧⠂⠄","⠋⠧⠂⠦","⠋⠧⠂⠲","⠋⠧⠂⠴","⠋⠧⠢","⠋⠧⠃","⠋⠧⠃⠄","⠋⠧⠄","⠋⠧⠌","⠋⠧⠶","⠋⠧⠅","⠋⠧⠆","⠋⠧⠖","⠋⠧⠦","⠋⠧⠲","⠋⠧⠴","⠋⠧⠗","⠋⠧⠗⠁","⠋⠧⠗⠁⠁","⠋⠧⠗⠁⠄","⠋⠧⠗⠒","⠋⠧⠗⠒⠅","⠋⠧⠗⠒⠴","⠋⠧⠗⠔","⠋⠧⠗⠂","⠋⠧⠗⠂⠁","⠋⠧⠗⠂⠢","⠋⠧⠗⠂⠃","⠋⠧⠗⠂⠄","⠋⠧⠗⠂⠦","⠋⠧⠗⠂⠲","⠋⠧⠗⠂⠴","⠋⠧⠗⠢","⠋⠧⠗⠃","⠋⠧⠗⠃⠄","⠋⠧⠗⠄","⠋⠧⠗⠌","⠋⠧⠗⠶","⠋⠧⠗⠅","⠋⠧⠗⠆","⠋⠧⠗⠖","⠋⠧⠗⠦","⠋⠧⠗⠲","⠋⠧⠗⠴","⠋⠽","⠋⠽⠁","⠋⠽⠁⠁","⠋⠽⠁⠄","⠋⠽⠒","⠋⠽⠒⠅","⠋⠽⠒⠴","⠋⠽⠔","⠋⠽⠂","⠋⠽⠂⠁","⠋⠽⠂⠢","⠋⠽⠂⠃","⠋⠽⠂⠄","⠋⠽⠂⠦","⠋⠽⠂⠲","⠋⠽⠂⠴","⠋⠽⠢","⠋⠽⠃","⠋⠽⠃⠄","⠋⠽⠄","⠋⠽⠌","⠋⠽⠶","⠋⠽⠅","⠋⠽⠆","⠋⠽⠖","⠋⠽⠦","⠋⠽⠲","⠋⠽⠴","⠋⠬","⠋⠬⠁","⠋⠬⠁⠁","⠋⠬⠁⠄","⠋⠬⠒","⠋⠬⠒⠅","⠋⠬⠒⠴","⠋⠬⠔","⠋⠬⠂","⠋⠬⠂⠁","⠋⠬⠂⠢","⠋⠬⠂⠃","⠋⠬⠂⠄","⠋⠬⠂⠦","⠋⠬⠂⠲","⠋⠬⠂⠴","⠋⠬⠢","⠋⠬⠃","⠋⠬⠃⠄","⠋⠬⠄","⠋⠬⠌","⠋⠬⠶","⠋⠬⠅","⠋⠬⠆","⠋⠬⠖","⠋⠬⠦","⠋⠬⠲","⠋⠬⠴","⠋⠍","⠋⠍⠁","⠋⠍⠁⠁","⠋⠍⠁⠄","⠋⠛","⠋⠛⠅","⠋⠛⠴","⠋⠍⠔","⠋⠯","⠋⠯⠁","⠋⠯⠢","⠋⠯⠃","⠋⠯⠄","⠋⠯⠦","⠋⠯⠲","⠋⠯⠴","⠋⠍⠢","⠋⠍⠃","⠋⠍⠃⠄","⠋⠍⠄","⠋⠍⠌","⠋⠍⠶","⠋⠍⠅","⠋⠍⠆","⠋⠍⠖","⠋⠍⠦","⠋⠍⠲","⠋⠍⠴","⠋⠏","⠋⠏⠁","⠋⠏⠁⠁","⠋⠏⠁⠄","⠋⠏⠒","⠋⠏⠒⠅","⠋⠏⠒⠴","⠋⠏⠔","⠋⠏⠂","⠋⠏⠂⠁","⠋⠏⠂⠢","⠋⠏⠂⠃","⠋⠏⠂⠄","⠋⠏⠂⠦","⠋⠏⠂⠲","⠋⠏⠂⠴","⠋⠏⠢","⠋⠏⠃","⠋⠏⠃⠄","⠋⠏⠄","⠋⠏⠌","⠋⠏⠶","⠋⠏⠅","⠋⠏⠆","⠋⠏⠖","⠋⠏⠦","⠋⠏⠲","⠋⠏⠴","⠋⠏⠗","⠋⠏⠗⠁","⠋⠏⠗⠁⠁","⠋⠏⠗⠁⠄","⠋⠏⠗⠒","⠋⠏⠗⠒⠅","⠋⠏⠗⠒⠴","⠋⠏⠗⠔","⠋⠏⠗⠂","⠋⠏⠗⠂⠁","⠋⠏⠗⠂⠢","⠋⠏⠗⠂⠃","⠋⠏⠗⠂⠄","⠋⠏⠗⠂⠦","⠋⠏⠗⠂⠲","⠋⠏⠗⠂⠴","⠋⠏⠗⠢","⠋⠏⠗⠃","⠋⠏⠗⠃⠄","⠋⠏⠗⠄","⠋⠏⠗⠌","⠋⠏⠗⠶","⠋⠏⠗⠅","⠋⠏⠗⠆","⠋⠏⠗⠖","⠋⠏⠗⠦","⠋⠏⠗⠲","⠋⠏⠗⠴","⠋⠍⠗","⠋⠍⠗⠁","⠋⠍⠗⠁⠁","⠋⠍⠗⠁⠄","⠋⠍⠗⠒","⠋⠍⠗⠒⠅","⠋⠍⠗⠒⠴","⠋⠍⠗⠔","⠋⠍⠗⠂","⠋⠍⠗⠂⠁","⠋⠍⠗⠂⠢","⠋⠍⠗⠂⠃","⠋⠍⠗⠂⠄","⠋⠍⠗⠂⠦","⠋⠍⠗⠂⠲","⠋⠍⠗⠂⠴","⠋⠍⠗⠢","⠋⠍⠗⠃","⠋⠍⠗⠃⠄","⠋⠍⠗⠄","⠋⠍⠗⠌","⠋⠍⠗⠶","⠋⠍⠗⠅","⠋⠍⠗⠆","⠋⠍⠗⠖","⠋⠍⠗⠦","⠋⠍⠗⠲","⠋⠍⠗⠴","⠋⠩","⠋⠩⠁","⠋⠩⠁⠁","⠋⠩⠁⠄","⠋⠩⠒","⠋⠩⠒⠅","⠋⠩⠒⠴","⠋⠩⠔","⠋⠩⠂","⠋⠩⠂⠁","⠋⠩⠂⠢","⠋⠩⠂⠃","⠋⠩⠂⠄","⠋⠩⠂⠦","⠋⠩⠂⠲","⠋⠩⠂⠴","⠋⠩⠢","⠋⠩⠃","⠋⠩⠃⠄","⠋⠩⠄","⠋⠩⠌","⠋⠩⠶","⠋⠩⠅","⠋⠩⠆","⠋⠩⠖","⠋⠩⠦","⠋⠩⠲","⠋⠩⠴","⠋⠪","⠋⠪⠁","⠋⠪⠁⠁","⠋⠪⠁⠄","⠋⠵","⠋⠵⠅","⠋⠵⠴","⠋⠪⠔","⠋⠮","⠋⠮⠁","⠋⠮⠢","⠋⠮⠃","⠋⠮⠄","⠋⠮⠦","⠋⠮⠲","⠋⠮⠴","⠋⠪⠢","⠋⠪⠃","⠋⠪⠃⠄","⠋⠪⠄","⠋⠪⠌","⠋⠪⠶","⠋⠪⠅","⠋⠪⠆","⠋⠪⠖","⠋⠪⠦","⠋⠪⠲","⠋⠪⠴","⠋⠺","⠋⠺⠁","⠋⠺⠁⠁","⠋⠺⠁⠄","⠋⠺⠒","⠋⠺⠒⠅","⠋⠺⠒⠴","⠋⠺⠔","⠋⠺⠂","⠋⠺⠂⠁","⠋⠺⠂⠢","⠋⠺⠂⠃","⠋⠺⠂⠄","⠋⠺⠂⠦","⠋⠺⠂⠲","⠋⠺⠂⠴","⠋⠺⠢","⠋⠺⠃","⠋⠺⠃⠄","⠋⠺⠄","⠋⠺⠌","⠋⠺⠶","⠋⠺⠅","⠋⠺⠆","⠋⠺⠖","⠋⠺⠦","⠋⠺⠲","⠋⠺⠴","⠋⠕","⠋⠕⠁","⠋⠕⠁⠁","⠋⠕⠁⠄","⠋⠟","⠋⠟⠅","⠋⠟⠴","⠋⠕⠔","⠋⠕⠂","⠋⠕⠂⠁","⠋⠕⠂⠢","⠋⠕⠂⠃","⠋⠕⠂⠄","⠋⠕⠂⠦","⠋⠕⠂⠲","⠋⠕⠂⠴","⠋⠕⠢","⠋⠕⠃","⠋⠕⠃⠄","⠋⠕⠄","⠋⠕⠌","⠋⠕⠶","⠋⠕⠅","⠋⠕⠆","⠋⠕⠖","⠋⠕⠦","⠋⠕⠲","⠋⠕⠴","⠓","⠓⠁","⠓⠁⠁","⠓⠁⠄","⠓⠒","⠓⠒⠅","⠓⠒⠴","⠓⠔","⠓⠂","⠓⠂⠁","⠓⠂⠢","⠓⠂⠃","⠓⠂⠄","⠓⠂⠦","⠓⠂⠲","⠓⠂⠴","⠓⠢","⠓⠃","⠓⠃⠄","⠓⠄","⠓⠌","⠓⠶","⠓⠅","⠓⠆","⠓⠖","⠓⠦","⠓⠲","⠓⠴","⠓⠗","⠓⠗⠁","⠓⠗⠁⠁","⠓⠗⠁⠄","⠓⠗⠒","⠓⠗⠒⠅","⠓⠗⠒⠴","⠓⠗⠔","⠓⠗⠂","⠓⠗⠂⠁","⠓⠗⠂⠢","⠓⠗⠂⠃","⠓⠗⠂⠄","⠓⠗⠂⠦","⠓⠗⠂⠲","⠓⠗⠂⠴","⠓⠗⠢","⠓⠗⠃","⠓⠗⠃⠄","⠓⠗⠄","⠓⠗⠌","⠓⠗⠶","⠓⠗⠅","⠓⠗⠆","⠓⠗⠖","⠓⠗⠦","⠓⠗⠲","⠓⠗⠴","⠓⠜","⠓⠜⠁","⠓⠜⠁⠁","⠓⠜⠁⠄","⠓⠜⠒","⠓⠜⠒⠅","⠓⠜⠒⠴","⠓⠜⠔","⠓⠜⠂","⠓⠜⠂⠁","⠓⠜⠂⠢","⠓⠜⠂⠃","⠓⠜⠂⠄","⠓⠜⠂⠦","⠓⠜⠂⠲","⠓⠜⠂⠴","⠓⠜⠢","⠓⠜⠃","⠓⠜⠃⠄","⠓⠜⠄","⠓⠜⠌","⠓⠜⠶","⠓⠜⠅","⠓⠜⠆","⠓⠜⠖","⠓⠜⠦","⠓⠜⠲","⠓⠜⠴","⠓⠜⠗","⠓⠜⠗⠁","⠓⠜⠗⠁⠁","⠓⠜⠗⠁⠄","⠓⠜⠗⠒","⠓⠜⠗⠒⠅","⠓⠜⠗⠒⠴","⠓⠜⠗⠔","⠓⠜⠗⠂","⠓⠜⠗⠂⠁","⠓⠜⠗⠂⠢","⠓⠜⠗⠂⠃","⠓⠜⠗⠂⠄","⠓⠜⠗⠂⠦","⠓⠜⠗⠂⠲","⠓⠜⠗⠂⠴","⠓⠜⠗⠢","⠓⠜⠗⠃","⠓⠜⠗⠃⠄","⠓⠜⠗⠄","⠓⠜⠗⠌","⠓⠜⠗⠶","⠓⠜⠗⠅","⠓⠜⠗⠆","⠓⠜⠗⠖","⠓⠜⠗⠦","⠓⠜⠗⠲","⠓⠜⠗⠴","⠓⠎","⠓⠹","⠓⠹⠁","⠓⠹⠄","⠓⠾","⠓⠾⠅","⠓⠾⠴","⠓⠎⠔","⠓⠞","⠓⠞⠁","⠓⠞⠢","⠓⠞⠃","⠓⠞⠄","⠓⠞⠦","⠓⠞⠲","⠓⠞⠴","⠓⠎⠢","⠓⠎⠃","⠓⠎⠃⠄","⠓⠎⠄","⠓⠎⠌","⠓⠎⠶","⠓⠎⠅","⠓⠎⠆","⠓⠎⠖","⠓⠎⠦","⠓⠎⠲","⠓⠎⠴","⠓⠝","⠓⠝⠁","⠓⠝⠁⠁","⠓⠝⠁⠄","⠓⠝⠒","⠓⠝⠒⠅","⠓⠝⠒⠴","⠓⠝⠔","⠓⠝⠂","⠓⠝⠂⠁","⠓⠝⠂⠢","⠓⠝⠂⠃","⠓⠝⠂⠄","⠓⠝⠂⠦","⠓⠝⠂⠲","⠓⠝⠂⠴","⠓⠝⠢","⠓⠝⠃","⠓⠝⠃⠄","⠓⠝⠄","⠓⠝⠌","⠓⠝⠶","⠓⠝⠅","⠓⠝⠆","⠓⠝⠖","⠓⠝⠦","⠓⠝⠲","⠓⠝⠴","⠓⠱","⠓⠱⠁","⠓⠱⠁⠁","⠓⠱⠁⠄","⠓⠡","⠓⠡⠅","⠓⠡⠴","⠓⠱⠔","⠓⠳","⠓⠳⠁","⠓⠳⠢","⠓⠳⠃","⠓⠳⠄","⠓⠳⠦","⠓⠳⠲","⠓⠳⠴","⠓⠱⠢","⠓⠱⠃","⠓⠱⠃⠄","⠓⠱⠄","⠓⠱⠌","⠓⠻","⠓⠱⠅","⠓⠱⠆","⠓⠱⠖","⠓⠱⠦","⠓⠱⠲","⠓⠱⠴","⠓⠌","⠓⠌⠁","⠓⠌⠁⠁","⠓⠌⠁⠄","⠓⠌⠒","⠓⠌⠒⠅","⠓⠌⠒⠴","⠓⠌⠔","⠓⠌⠂","⠓⠌⠂⠁","⠓⠌⠂⠢","⠓⠌⠂⠃","⠓⠌⠂⠄","⠓⠌⠂⠦","⠓⠌⠂⠲","⠓⠌⠂⠴","⠓⠌⠢","⠓⠌⠃","⠓⠌⠃⠄","⠓⠌⠄","⠓⠌⠌","⠓⠌⠶","⠓⠌⠅","⠓⠌⠆","⠓⠌⠖","⠓⠌⠦","⠓⠌⠲","⠓⠌⠴","⠓⠥","⠓⠭","⠓⠭⠁","⠓⠭⠄","⠓⠷","⠓⠷⠅","⠓⠷⠴","⠓⠥⠔","⠓⠥⠂","⠓⠥⠂⠁","⠓⠥⠂⠢","⠓⠥⠂⠃","⠓⠥⠂⠄","⠓⠥⠂⠦","⠓⠥⠂⠲","⠓⠥⠂⠴","⠓⠥⠢","⠓⠥⠃","⠓⠥⠃⠄","⠓⠥⠄","⠓⠥⠌","⠓⠿","⠓⠥⠅","⠓⠥⠆","⠓⠥⠖","⠓⠥⠦","⠓⠥⠲","⠓⠥⠴","⠓⠧","⠓⠧⠁","⠓⠧⠁⠁","⠓⠧⠁⠄","⠓⠧⠒","⠓⠧⠒⠅","⠓⠧⠒⠴","⠓⠧⠔","⠓⠧⠂","⠓⠧⠂⠁","⠓⠧⠂⠢","⠓⠧⠂⠃","⠓⠧⠂⠄","⠓⠧⠂⠦","⠓⠧⠂⠲","⠓⠧⠂⠴","⠓⠧⠢","⠓⠧⠃","⠓⠧⠃⠄","⠓⠧⠄","⠓⠧⠌","⠓⠧⠶","⠓⠧⠅","⠓⠧⠆","⠓⠧⠖","⠓⠧⠦","⠓⠧⠲","⠓⠧⠴","⠓⠧⠗","⠓⠧⠗⠁","⠓⠧⠗⠁⠁","⠓⠧⠗⠁⠄","⠓⠧⠗⠒","⠓⠧⠗⠒⠅","⠓⠧⠗⠒⠴","⠓⠧⠗⠔","⠓⠧⠗⠂","⠓⠧⠗⠂⠁","⠓⠧⠗⠂⠢","⠓⠧⠗⠂⠃","⠓⠧⠗⠂⠄","⠓⠧⠗⠂⠦","⠓⠧⠗⠂⠲","⠓⠧⠗⠂⠴","⠓⠧⠗⠢","⠓⠧⠗⠃","⠓⠧⠗⠃⠄","⠓⠧⠗⠄","⠓⠧⠗⠌","⠓⠧⠗⠶","⠓⠧⠗⠅","⠓⠧⠗⠆","⠓⠧⠗⠖","⠓⠧⠗⠦","⠓⠧⠗⠲","⠓⠧⠗⠴","⠓⠽","⠓⠽⠁","⠓⠽⠁⠁","⠓⠽⠁⠄","⠓⠽⠒","⠓⠽⠒⠅","⠓⠽⠒⠴","⠓⠽⠔","⠓⠽⠂","⠓⠽⠂⠁","⠓⠽⠂⠢","⠓⠽⠂⠃","⠓⠽⠂⠄","⠓⠽⠂⠦","⠓⠽⠂⠲","⠓⠽⠂⠴","⠓⠽⠢","⠓⠽⠃","⠓⠽⠃⠄","⠓⠽⠄","⠓⠽⠌","⠓⠽⠶","⠓⠽⠅","⠓⠽⠆","⠓⠽⠖","⠓⠽⠦","⠓⠽⠲","⠓⠽⠴","⠓⠬","⠓⠬⠁","⠓⠬⠁⠁","⠓⠬⠁⠄","⠓⠬⠒","⠓⠬⠒⠅","⠓⠬⠒⠴","⠓⠬⠔","⠓⠬⠂","⠓⠬⠂⠁","⠓⠬⠂⠢","⠓⠬⠂⠃","⠓⠬⠂⠄","⠓⠬⠂⠦","⠓⠬⠂⠲","⠓⠬⠂⠴","⠓⠬⠢","⠓⠬⠃","⠓⠬⠃⠄","⠓⠬⠄","⠓⠬⠌","⠓⠬⠶","⠓⠬⠅","⠓⠬⠆","⠓⠬⠖","⠓⠬⠦","⠓⠬⠲","⠓⠬⠴","⠓⠍","⠓⠍⠁","⠓⠍⠁⠁","⠓⠍⠁⠄","⠓⠛","⠓⠛⠅","⠓⠛⠴","⠓⠍⠔","⠓⠯","⠓⠯⠁","⠓⠯⠢","⠓⠯⠃","⠓⠯⠄","⠓⠯⠦","⠓⠯⠲","⠓⠯⠴","⠓⠍⠢","⠓⠍⠃","⠓⠍⠃⠄","⠓⠍⠄","⠓⠍⠌","⠓⠍⠶","⠓⠍⠅","⠓⠍⠆","⠓⠍⠖","⠓⠍⠦","⠓⠍⠲","⠓⠍⠴","⠓⠏","⠓⠏⠁","⠓⠏⠁⠁","⠓⠏⠁⠄","⠓⠏⠒","⠓⠏⠒⠅","⠓⠏⠒⠴","⠓⠏⠔","⠓⠏⠂","⠓⠏⠂⠁","⠓⠏⠂⠢","⠓⠏⠂⠃","⠓⠏⠂⠄","⠓⠏⠂⠦","⠓⠏⠂⠲","⠓⠏⠂⠴","⠓⠏⠢","⠓⠏⠃","⠓⠏⠃⠄","⠓⠏⠄","⠓⠏⠌","⠓⠏⠶","⠓⠏⠅","⠓⠏⠆","⠓⠏⠖","⠓⠏⠦","⠓⠏⠲","⠓⠏⠴","⠓⠏⠗","⠓⠏⠗⠁","⠓⠏⠗⠁⠁","⠓⠏⠗⠁⠄","⠓⠏⠗⠒","⠓⠏⠗⠒⠅","⠓⠏⠗⠒⠴","⠓⠏⠗⠔","⠓⠏⠗⠂","⠓⠏⠗⠂⠁","⠓⠏⠗⠂⠢","⠓⠏⠗⠂⠃","⠓⠏⠗⠂⠄","⠓⠏⠗⠂⠦","⠓⠏⠗⠂⠲","⠓⠏⠗⠂⠴","⠓⠏⠗⠢","⠓⠏⠗⠃","⠓⠏⠗⠃⠄","⠓⠏⠗⠄","⠓⠏⠗⠌","⠓⠏⠗⠶","⠓⠏⠗⠅","⠓⠏⠗⠆","⠓⠏⠗⠖","⠓⠏⠗⠦","⠓⠏⠗⠲","⠓⠏⠗⠴","⠓⠍⠗","⠓⠍⠗⠁","⠓⠍⠗⠁⠁","⠓⠍⠗⠁⠄","⠓⠍⠗⠒","⠓⠍⠗⠒⠅","⠓⠍⠗⠒⠴","⠓⠍⠗⠔","⠓⠍⠗⠂","⠓⠍⠗⠂⠁","⠓⠍⠗⠂⠢","⠓⠍⠗⠂⠃","⠓⠍⠗⠂⠄","⠓⠍⠗⠂⠦","⠓⠍⠗⠂⠲","⠓⠍⠗⠂⠴","⠓⠍⠗⠢","⠓⠍⠗⠃","⠓⠍⠗⠃⠄","⠓⠍⠗⠄","⠓⠍⠗⠌","⠓⠍⠗⠶","⠓⠍⠗⠅","⠓⠍⠗⠆","⠓⠍⠗⠖","⠓⠍⠗⠦","⠓⠍⠗⠲","⠓⠍⠗⠴","⠓⠩","⠓⠩⠁","⠓⠩⠁⠁","⠓⠩⠁⠄","⠓⠩⠒","⠓⠩⠒⠅","⠓⠩⠒⠴","⠓⠩⠔","⠓⠩⠂","⠓⠩⠂⠁","⠓⠩⠂⠢","⠓⠩⠂⠃","⠓⠩⠂⠄","⠓⠩⠂⠦","⠓⠩⠂⠲","⠓⠩⠂⠴","⠓⠩⠢","⠓⠩⠃","⠓⠩⠃⠄","⠓⠩⠄","⠓⠩⠌","⠓⠩⠶","⠓⠩⠅","⠓⠩⠆","⠓⠩⠖","⠓⠩⠦","⠓⠩⠲","⠓⠩⠴","⠓⠪","⠓⠪⠁","⠓⠪⠁⠁","⠓⠪⠁⠄","⠓⠵","⠓⠵⠅","⠓⠵⠴","⠓⠪⠔","⠓⠮","⠓⠮⠁","⠓⠮⠢","⠓⠮⠃","⠓⠮⠄","⠓⠮⠦","⠓⠮⠲","⠓⠮⠴","⠓⠪⠢","⠓⠪⠃","⠓⠪⠃⠄","⠓⠪⠄","⠓⠪⠌","⠓⠪⠶","⠓⠪⠅","⠓⠪⠆","⠓⠪⠖","⠓⠪⠦","⠓⠪⠲","⠓⠪⠴","⠓⠺","⠓⠺⠁","⠓⠺⠁⠁","⠓⠺⠁⠄","⠓⠺⠒","⠓⠺⠒⠅","⠓⠺⠒⠴","⠓⠺⠔","⠓⠺⠂","⠓⠺⠂⠁","⠓⠺⠂⠢","⠓⠺⠂⠃","⠓⠺⠂⠄","⠓⠺⠂⠦","⠓⠺⠂⠲","⠓⠺⠂⠴","⠓⠺⠢","⠓⠺⠃","⠓⠺⠃⠄","⠓⠺⠄","⠓⠺⠌","⠓⠺⠶","⠓⠺⠅","⠓⠺⠆","⠓⠺⠖","⠓⠺⠦","⠓⠺⠲","⠓⠺⠴","⠓⠕","⠓⠕⠁","⠓⠕⠁⠁","⠓⠕⠁⠄","⠓⠟","⠓⠟⠅","⠓⠟⠴","⠓⠕⠔","⠓⠕⠂","⠓⠕⠂⠁","⠓⠕⠂⠢","⠓⠕⠂⠃","⠓⠕⠂⠄","⠓⠕⠂⠦","⠓⠕⠂⠲","⠓⠕⠂⠴","⠓⠕⠢","⠓⠕⠃","⠓⠕⠃⠄","⠓⠕⠄","⠓⠕⠌","⠓⠕⠶","⠓⠕⠅","⠓⠕⠆","⠓⠕⠖","⠓⠕⠦","⠓⠕⠲","⠓⠕⠴","⠙","⠙⠁","⠙⠁⠁","⠙⠁⠄","⠙⠒","⠙⠒⠅","⠙⠒⠴","⠙⠔","⠙⠂","⠙⠂⠁","⠙⠂⠢","⠙⠂⠃","⠙⠂⠄","⠙⠂⠦","⠙⠂⠲","⠙⠂⠴","⠙⠢","⠙⠃","⠙⠃⠄","⠙⠄","⠙⠣⠌","⠙⠶","⠙⠅","⠙⠆","⠙⠖","⠙⠦","⠙⠲","⠙⠴","⠙⠗","⠙⠗⠁","⠙⠗⠁⠁","⠙⠗⠁⠄","⠙⠗⠒","⠙⠗⠒⠅","⠙⠗⠒⠴","⠙⠗⠔","⠙⠗⠂","⠙⠗⠂⠁","⠙⠗⠂⠢","⠙⠗⠂⠃","⠙⠗⠂⠄","⠙⠗⠂⠦","⠙⠗⠂⠲","⠙⠗⠂⠴","⠙⠗⠢","⠙⠗⠃","⠙⠗⠃⠄","⠙⠗⠄","⠙⠗⠌","⠙⠗⠶","⠙⠗⠅","⠙⠗⠆","⠙⠗⠖","⠙⠗⠦","⠙⠗⠲","⠙⠗⠴","⠙⠜","⠙⠜⠁","⠙⠜⠁⠁","⠙⠜⠁⠄","⠙⠜⠒","⠙⠜⠒⠅","⠙⠜⠒⠴","⠙⠜⠔","⠙⠜⠂","⠙⠜⠂⠁","⠙⠜⠂⠢","⠙⠜⠂⠃","⠙⠜⠂⠄","⠙⠜⠂⠦","⠙⠜⠂⠲","⠙⠜⠂⠴","⠙⠜⠢","⠙⠜⠃","⠙⠜⠃⠄","⠙⠜⠄","⠙⠜⠌","⠙⠜⠶","⠙⠜⠅","⠙⠜⠆","⠙⠜⠖","⠙⠜⠦","⠙⠜⠲","⠙⠜⠴","⠙⠜⠗","⠙⠜⠗⠁","⠙⠜⠗⠁⠁","⠙⠜⠗⠁⠄","⠙⠜⠗⠒","⠙⠜⠗⠒⠅","⠙⠜⠗⠒⠴","⠙⠜⠗⠔","⠙⠜⠗⠂","⠙⠜⠗⠂⠁","⠙⠜⠗⠂⠢","⠙⠜⠗⠂⠃","⠙⠜⠗⠂⠄","⠙⠜⠗⠂⠦","⠙⠜⠗⠂⠲","⠙⠜⠗⠂⠴","⠙⠜⠗⠢","⠙⠜⠗⠃","⠙⠜⠗⠃⠄","⠙⠜⠗⠄","⠙⠜⠗⠌","⠙⠜⠗⠶","⠙⠜⠗⠅","⠙⠜⠗⠆","⠙⠜⠗⠖","⠙⠜⠗⠦","⠙⠜⠗⠲","⠙⠜⠗⠴","⠙⠎","⠙⠹","⠙⠹⠁","⠙⠹⠄","⠙⠾","⠙⠾⠅","⠙⠾⠴","⠙⠎⠔","⠙⠞","⠙⠞⠁","⠙⠞⠢","⠙⠞⠃","⠙⠞⠄","⠙⠞⠦","⠙⠞⠲","⠙⠞⠴","⠙⠎⠢","⠙⠎⠃","⠙⠎⠃⠄","⠙⠎⠄","⠙⠎⠌","⠙⠎⠶","⠙⠎⠅","⠙⠎⠆","⠙⠎⠖","⠙⠎⠦","⠙⠎⠲","⠙⠎⠴","⠙⠝","⠙⠝⠁","⠙⠝⠁⠁","⠙⠝⠁⠄","⠙⠝⠒","⠙⠝⠒⠅","⠙⠝⠒⠴","⠙⠝⠔","⠙⠝⠂","⠙⠝⠂⠁","⠙⠝⠂⠢","⠙⠝⠂⠃","⠙⠝⠂⠄","⠙⠝⠂⠦","⠙⠝⠂⠲","⠙⠝⠂⠴","⠙⠝⠢","⠙⠝⠃","⠙⠝⠃⠄","⠙⠝⠄","⠙⠝⠌","⠙⠝⠶","⠙⠝⠅","⠙⠝⠆","⠙⠝⠖","⠙⠝⠦","⠙⠝⠲","⠙⠝⠴","⠙⠱","⠙⠱⠁","⠙⠱⠁⠁","⠙⠱⠁⠄","⠙⠡","⠙⠡⠅","⠙⠡⠴","⠙⠱⠔","⠙⠳","⠙⠳⠁","⠙⠳⠢","⠙⠳⠃","⠙⠳⠄","⠙⠳⠦","⠙⠳⠲","⠙⠳⠴","⠙⠱⠢","⠙⠱⠃","⠙⠱⠃⠄","⠙⠱⠄","⠙⠱⠌","⠙⠻","⠙⠱⠅","⠙⠱⠆","⠙⠱⠖","⠙⠱⠦","⠙⠱⠲","⠙⠱⠴","⠙⠌","⠙⠌⠁","⠙⠌⠁⠁","⠙⠌⠁⠄","⠙⠌⠒","⠙⠌⠒⠅","⠙⠌⠒⠴","⠙⠌⠔","⠙⠌⠂","⠙⠌⠂⠁","⠙⠌⠂⠢","⠙⠌⠂⠃","⠙⠌⠂⠄","⠙⠌⠂⠦","⠙⠌⠂⠲","⠙⠌⠂⠴","⠙⠌⠢","⠙⠌⠃","⠙⠌⠃⠄","⠙⠌⠄","⠙⠌⠌","⠙⠌⠶","⠙⠌⠅","⠙⠌⠆","⠙⠌⠖","⠙⠌⠦","⠙⠌⠲","⠙⠌⠴","⠙⠥","⠙⠭","⠙⠭⠁","⠙⠭⠄","⠙⠷","⠙⠷⠅","⠙⠷⠴","⠙⠥⠔","⠙⠥⠂","⠙⠥⠂⠁","⠙⠥⠂⠢","⠙⠥⠂⠃","⠙⠥⠂⠄","⠙⠥⠂⠦","⠙⠥⠂⠲","⠙⠥⠂⠴","⠙⠥⠢","⠙⠥⠃","⠙⠥⠃⠄","⠙⠥⠄","⠙⠥⠌","⠙⠿","⠙⠥⠅","⠙⠥⠆","⠙⠥⠖","⠙⠥⠦","⠙⠥⠲","⠙⠥⠴","⠙⠧","⠙⠧⠁","⠙⠧⠁⠁","⠙⠧⠁⠄","⠙⠧⠒","⠙⠧⠒⠅","⠙⠧⠒⠴","⠙⠧⠔","⠙⠧⠂","⠙⠧⠂⠁","⠙⠧⠂⠢","⠙⠧⠂⠃","⠙⠧⠂⠄","⠙⠧⠂⠦","⠙⠧⠂⠲","⠙⠧⠂⠴","⠙⠧⠢","⠙⠧⠃","⠙⠧⠃⠄","⠙⠧⠄","⠙⠧⠌","⠙⠧⠶","⠙⠧⠅","⠙⠧⠆","⠙⠧⠖","⠙⠧⠦","⠙⠧⠲","⠙⠧⠴","⠙⠧⠗","⠙⠧⠗⠁","⠙⠧⠗⠁⠁","⠙⠧⠗⠁⠄","⠙⠧⠗⠒","⠙⠧⠗⠒⠅","⠙⠧⠗⠒⠴","⠙⠧⠗⠔","⠙⠧⠗⠂","⠙⠧⠗⠂⠁","⠙⠧⠗⠂⠢","⠙⠧⠗⠂⠃","⠙⠧⠗⠂⠄","⠙⠧⠗⠂⠦","⠙⠧⠗⠂⠲","⠙⠧⠗⠂⠴","⠙⠧⠗⠢","⠙⠧⠗⠃","⠙⠧⠗⠃⠄","⠙⠧⠗⠄","⠙⠧⠗⠌","⠙⠧⠗⠶","⠙⠧⠗⠅","⠙⠧⠗⠆","⠙⠧⠗⠖","⠙⠧⠗⠦","⠙⠧⠗⠲","⠙⠧⠗⠴","⠙⠽","⠙⠽⠁","⠙⠽⠁⠁","⠙⠽⠁⠄","⠙⠽⠒","⠙⠽⠒⠅","⠙⠽⠒⠴","⠙⠽⠔","⠙⠽⠂","⠙⠽⠂⠁","⠙⠽⠂⠢","⠙⠽⠂⠃","⠙⠽⠂⠄","⠙⠽⠂⠦","⠙⠽⠂⠲","⠙⠽⠂⠴","⠙⠽⠢","⠙⠽⠃","⠙⠽⠃⠄","⠙⠽⠄","⠙⠽⠌","⠙⠽⠶","⠙⠽⠅","⠙⠽⠆","⠙⠽⠖","⠙⠽⠦","⠙⠽⠲","⠙⠽⠴","⠙⠬","⠙⠬⠁","⠙⠬⠁⠁","⠙⠬⠁⠄","⠙⠬⠒","⠙⠬⠒⠅","⠙⠬⠒⠴","⠙⠬⠔","⠙⠬⠂","⠙⠬⠂⠁","⠙⠬⠂⠢","⠙⠬⠂⠃","⠙⠬⠂⠄","⠙⠬⠂⠦","⠙⠬⠂⠲","⠙⠬⠂⠴","⠙⠬⠢","⠙⠬⠃","⠙⠬⠃⠄","⠙⠬⠄","⠙⠬⠌","⠙⠬⠶","⠙⠬⠅","⠙⠬⠆","⠙⠬⠖","⠙⠬⠦","⠙⠬⠲","⠙⠬⠴","⠙⠍","⠙⠍⠁","⠙⠍⠁⠁","⠙⠍⠁⠄","⠙⠛","⠙⠛⠅","⠙⠛⠴","⠙⠍⠔","⠙⠯","⠙⠯⠁","⠙⠯⠢","⠙⠯⠃","⠙⠯⠄","⠙⠯⠦","⠙⠯⠲","⠙⠯⠴","⠙⠍⠢","⠙⠍⠃","⠙⠍⠃⠄","⠙⠍⠄","⠙⠍⠌","⠙⠍⠶","⠙⠍⠅","⠙⠍⠆","⠙⠍⠖","⠙⠍⠦","⠙⠍⠲","⠙⠍⠴","⠙⠏","⠙⠏⠁","⠙⠏⠁⠁","⠙⠏⠁⠄","⠙⠏⠒","⠙⠏⠒⠅","⠙⠏⠒⠴","⠙⠏⠔","⠙⠏⠂","⠙⠏⠂⠁","⠙⠏⠂⠢","⠙⠏⠂⠃","⠙⠏⠂⠄","⠙⠏⠂⠦","⠙⠏⠂⠲","⠙⠏⠂⠴","⠙⠏⠢","⠙⠏⠃","⠙⠏⠃⠄","⠙⠏⠄","⠙⠏⠌","⠙⠏⠶","⠙⠏⠅","⠙⠏⠆","⠙⠏⠖","⠙⠏⠦","⠙⠏⠲","⠙⠏⠴","⠙⠏⠗","⠙⠏⠗⠁","⠙⠏⠗⠁⠁","⠙⠏⠗⠁⠄","⠙⠏⠗⠒","⠙⠏⠗⠒⠅","⠙⠏⠗⠒⠴","⠙⠏⠗⠔","⠙⠏⠗⠂","⠙⠏⠗⠂⠁","⠙⠏⠗⠂⠢","⠙⠏⠗⠂⠃","⠙⠏⠗⠂⠄","⠙⠏⠗⠂⠦","⠙⠏⠗⠂⠲","⠙⠏⠗⠂⠴","⠙⠏⠗⠢","⠙⠏⠗⠃","⠙⠏⠗⠃⠄","⠙⠏⠗⠄","⠙⠏⠗⠌","⠙⠏⠗⠶","⠙⠏⠗⠅","⠙⠏⠗⠆","⠙⠏⠗⠖","⠙⠏⠗⠦","⠙⠏⠗⠲","⠙⠏⠗⠴","⠙⠍⠗","⠙⠍⠗⠁","⠙⠍⠗⠁⠁","⠙⠍⠗⠁⠄","⠙⠍⠗⠒","⠙⠍⠗⠒⠅","⠙⠍⠗⠒⠴","⠙⠍⠗⠔","⠙⠍⠗⠂","⠙⠍⠗⠂⠁","⠙⠍⠗⠂⠢","⠙⠍⠗⠂⠃","⠙⠍⠗⠂⠄","⠙⠍⠗⠂⠦","⠙⠍⠗⠂⠲","⠙⠍⠗⠂⠴","⠙⠍⠗⠢","⠙⠍⠗⠃","⠙⠍⠗⠃⠄","⠙⠍⠗⠄","⠙⠍⠗⠌","⠙⠍⠗⠶","⠙⠍⠗⠅","⠙⠍⠗⠆","⠙⠍⠗⠖","⠙⠍⠗⠦","⠙⠍⠗⠲","⠙⠍⠗⠴","⠙⠩","⠙⠩⠁","⠙⠩⠁⠁","⠙⠩⠁⠄","⠙⠩⠒","⠙⠩⠒⠅","⠙⠩⠒⠴","⠙⠩⠔","⠙⠩⠂","⠙⠩⠂⠁","⠙⠩⠂⠢","⠙⠩⠂⠃","⠙⠩⠂⠄","⠙⠩⠂⠦","⠙⠩⠂⠲","⠙⠩⠂⠴","⠙⠩⠢","⠙⠩⠃","⠙⠩⠃⠄","⠙⠩⠄","⠙⠩⠌","⠙⠩⠶","⠙⠩⠅","⠙⠩⠆","⠙⠩⠖","⠙⠩⠦","⠙⠩⠲","⠙⠩⠴","⠙⠪","⠙⠪⠁","⠙⠪⠁⠁","⠙⠪⠁⠄","⠙⠵","⠙⠵⠅","⠙⠵⠴","⠙⠪⠔","⠙⠮","⠙⠮⠁","⠙⠮⠢","⠙⠮⠃","⠙⠮⠄","⠙⠮⠦","⠙⠮⠲","⠙⠮⠴","⠙⠪⠢","⠙⠪⠃","⠙⠪⠃⠄","⠙⠪⠄","⠙⠪⠌","⠙⠪⠶","⠙⠪⠅","⠙⠪⠆","⠙⠪⠖","⠙⠪⠦","⠙⠪⠲","⠙⠪⠴","⠙⠺","⠙⠺⠁","⠙⠺⠁⠁","⠙⠺⠁⠄","⠙⠺⠒","⠙⠺⠒⠅","⠙⠺⠒⠴","⠙⠺⠔","⠙⠺⠂","⠙⠺⠂⠁","⠙⠺⠂⠢","⠙⠺⠂⠃","⠙⠺⠂⠄","⠙⠺⠂⠦","⠙⠺⠂⠲","⠙⠺⠂⠴","⠙⠺⠢","⠙⠺⠃","⠙⠺⠃⠄","⠙⠺⠄","⠙⠺⠌","⠙⠺⠶","⠙⠺⠅","⠙⠺⠆","⠙⠺⠖","⠙⠺⠦","⠙⠺⠲","⠙⠺⠴","⠙⠕","⠙⠕⠁","⠙⠕⠁⠁","⠙⠕⠁⠄","⠙⠟","⠙⠟⠅","⠙⠟⠴","⠙⠕⠔","⠙⠕⠂","⠙⠕⠂⠁","⠙⠕⠂⠢","⠙⠕⠂⠃","⠙⠕⠂⠄","⠙⠕⠂⠦","⠙⠕⠂⠲","⠙⠕⠂⠴","⠙⠕⠢","⠙⠕⠃","⠙⠕⠃⠄","⠙⠕⠄","⠙⠕⠌","⠙⠕⠶","⠙⠕⠅","⠙⠕⠆","⠙⠕⠖","⠙⠕⠦","⠙⠕⠲","⠙⠕⠴","⠚","⠚⠁","⠚⠁⠁","⠚⠁⠄","⠚⠒","⠚⠒⠅","⠚⠒⠴","⠚⠔","⠚⠂","⠚⠂⠁","⠚⠂⠢","⠚⠂⠃","⠚⠂⠄","⠚⠂⠦","⠚⠂⠲","⠚⠂⠴","⠚⠢","⠚⠃","⠚⠃⠄","⠚⠄","⠚⠌","⠚⠶","⠚⠅","⠚⠆","⠚⠖","⠚⠦","⠚⠲","⠚⠴","⠚⠗","⠚⠗⠁","⠚⠗⠁⠁","⠚⠗⠁⠄","⠚⠗⠒","⠚⠗⠒⠅","⠚⠗⠒⠴","⠚⠗⠔","⠚⠗⠂","⠚⠗⠂⠁","⠚⠗⠂⠢","⠚⠗⠂⠃","⠚⠗⠂⠄","⠚⠗⠂⠦","⠚⠗⠂⠲","⠚⠗⠂⠴","⠚⠗⠢","⠚⠗⠃","⠚⠗⠃⠄","⠚⠗⠄","⠚⠗⠌","⠚⠗⠶","⠚⠗⠅","⠚⠗⠆","⠚⠗⠖","⠚⠗⠦","⠚⠗⠲","⠚⠗⠴","⠚⠜","⠚⠜⠁","⠚⠜⠁⠁","⠚⠜⠁⠄","⠚⠜⠒","⠚⠜⠒⠅","⠚⠜⠒⠴","⠚⠜⠔","⠚⠜⠂","⠚⠜⠂⠁","⠚⠜⠂⠢","⠚⠜⠂⠃","⠚⠜⠂⠄","⠚⠜⠂⠦","⠚⠜⠂⠲","⠚⠜⠂⠴","⠚⠜⠢","⠚⠜⠃","⠚⠜⠃⠄","⠚⠜⠄","⠚⠜⠌","⠚⠜⠶","⠚⠜⠅","⠚⠜⠆","⠚⠜⠖","⠚⠜⠦","⠚⠜⠲","⠚⠜⠴","⠚⠜⠗","⠚⠜⠗⠁","⠚⠜⠗⠁⠁","⠚⠜⠗⠁⠄","⠚⠜⠗⠒","⠚⠜⠗⠒⠅","⠚⠜⠗⠒⠴","⠚⠜⠗⠔","⠚⠜⠗⠂","⠚⠜⠗⠂⠁","⠚⠜⠗⠂⠢","⠚⠜⠗⠂⠃","⠚⠜⠗⠂⠄","⠚⠜⠗⠂⠦","⠚⠜⠗⠂⠲","⠚⠜⠗⠂⠴","⠚⠜⠗⠢","⠚⠜⠗⠃","⠚⠜⠗⠃⠄","⠚⠜⠗⠄","⠚⠜⠗⠌","⠚⠜⠗⠶","⠚⠜⠗⠅","⠚⠜⠗⠆","⠚⠜⠗⠖","⠚⠜⠗⠦","⠚⠜⠗⠲","⠚⠜⠗⠴","⠚⠎","⠚⠹","⠚⠹⠁","⠚⠹⠄","⠚⠾","⠚⠾⠅","⠚⠾⠴","⠚⠎⠔","⠚⠞","⠚⠞⠁","⠚⠞⠢","⠚⠞⠃","⠚⠞⠄","⠚⠞⠦","⠚⠞⠲","⠚⠞⠴","⠚⠎⠢","⠚⠎⠃","⠚⠎⠃⠄","⠚⠎⠄","⠚⠎⠌","⠚⠎⠶","⠚⠎⠅","⠚⠎⠆","⠚⠎⠖","⠚⠎⠦","⠚⠎⠲","⠚⠎⠴","⠚⠝","⠚⠝⠁","⠚⠝⠁⠁","⠚⠝⠁⠄","⠚⠝⠒","⠚⠝⠒⠅","⠚⠝⠒⠴","⠚⠝⠔","⠚⠝⠂","⠚⠝⠂⠁","⠚⠝⠂⠢","⠚⠝⠂⠃","⠚⠝⠂⠄","⠚⠝⠂⠦","⠚⠝⠂⠲","⠚⠝⠂⠴","⠚⠝⠢","⠚⠝⠃","⠚⠝⠃⠄","⠚⠝⠄","⠚⠝⠌","⠚⠝⠶","⠚⠝⠅","⠚⠝⠆","⠚⠝⠖","⠚⠝⠦","⠚⠝⠲","⠚⠝⠴","⠚⠱","⠚⠱⠁","⠚⠱⠁⠁","⠚⠱⠁⠄","⠚⠡","⠚⠡⠅","⠚⠡⠴","⠚⠱⠔","⠚⠳","⠚⠳⠁","⠚⠳⠢","⠚⠳⠃","⠚⠳⠄","⠚⠳⠦","⠚⠳⠲","⠚⠳⠴","⠚⠱⠢","⠚⠱⠃","⠚⠱⠃⠄","⠚⠱⠄","⠚⠱⠌","⠚⠻","⠚⠱⠅","⠚⠱⠆","⠚⠱⠖","⠚⠱⠦","⠚⠱⠲","⠚⠱⠴","⠚⠌","⠚⠌⠁","⠚⠌⠁⠁","⠚⠌⠁⠄","⠚⠌⠒","⠚⠌⠒⠅","⠚⠌⠒⠴","⠚⠌⠔","⠚⠌⠂","⠚⠌⠂⠁","⠚⠌⠂⠢","⠚⠌⠂⠃","⠚⠌⠂⠄","⠚⠌⠂⠦","⠚⠌⠂⠲","⠚⠌⠂⠴","⠚⠌⠢","⠚⠌⠃","⠚⠌⠃⠄","⠚⠌⠄","⠚⠌⠌","⠚⠌⠶","⠚⠌⠅","⠚⠌⠆","⠚⠌⠖","⠚⠌⠦","⠚⠌⠲","⠚⠌⠴","⠚⠥","⠚⠭","⠚⠭⠁","⠚⠭⠄","⠚⠷","⠚⠷⠅","⠚⠷⠴","⠚⠥⠔","⠚⠥⠂","⠚⠥⠂⠁","⠚⠥⠂⠢","⠚⠥⠂⠃","⠚⠥⠂⠄","⠚⠥⠂⠦","⠚⠥⠂⠲","⠚⠥⠂⠴","⠚⠥⠢","⠚⠥⠃","⠚⠥⠃⠄","⠚⠥⠄","⠚⠥⠌","⠚⠿","⠚⠥⠅","⠚⠥⠆","⠚⠥⠖","⠚⠥⠦","⠚⠥⠲","⠚⠥⠴","⠚⠧","⠚⠧⠁","⠚⠧⠁⠁","⠚⠧⠁⠄","⠚⠧⠒","⠚⠧⠒⠅","⠚⠧⠒⠴","⠚⠧⠔","⠚⠧⠂","⠚⠧⠂⠁","⠚⠧⠂⠢","⠚⠧⠂⠃","⠚⠧⠂⠄","⠚⠧⠂⠦","⠚⠧⠂⠲","⠚⠧⠂⠴","⠚⠧⠢","⠚⠧⠃","⠚⠧⠃⠄","⠚⠧⠄","⠚⠧⠌","⠚⠧⠶","⠚⠧⠅","⠚⠧⠆","⠚⠧⠖","⠚⠧⠦","⠚⠧⠲","⠚⠧⠴","⠚⠧⠗","⠚⠧⠗⠁","⠚⠧⠗⠁⠁","⠚⠧⠗⠁⠄","⠚⠧⠗⠒","⠚⠧⠗⠒⠅","⠚⠧⠗⠒⠴","⠚⠧⠗⠔","⠚⠧⠗⠂","⠚⠧⠗⠂⠁","⠚⠧⠗⠂⠢","⠚⠧⠗⠂⠃","⠚⠧⠗⠂⠄","⠚⠧⠗⠂⠦","⠚⠧⠗⠂⠲","⠚⠧⠗⠂⠴","⠚⠧⠗⠢","⠚⠧⠗⠃","⠚⠧⠗⠃⠄","⠚⠧⠗⠄","⠚⠧⠗⠌","⠚⠧⠗⠶","⠚⠧⠗⠅","⠚⠧⠗⠆","⠚⠧⠗⠖","⠚⠧⠗⠦","⠚⠧⠗⠲","⠚⠧⠗⠴","⠚⠽","⠚⠽⠁","⠚⠽⠁⠁","⠚⠽⠁⠄","⠚⠽⠒","⠚⠽⠒⠅","⠚⠽⠒⠴","⠚⠽⠔","⠚⠽⠂","⠚⠽⠂⠁","⠚⠽⠂⠢","⠚⠽⠂⠃","⠚⠽⠂⠄","⠚⠽⠂⠦","⠚⠽⠂⠲","⠚⠽⠂⠴","⠚⠽⠢","⠚⠽⠃","⠚⠽⠃⠄","⠚⠽⠄","⠚⠽⠌","⠚⠽⠶","⠚⠽⠅","⠚⠽⠆","⠚⠽⠖","⠚⠽⠦","⠚⠽⠲","⠚⠽⠴","⠚⠬","⠚⠬⠁","⠚⠬⠁⠁","⠚⠬⠁⠄","⠚⠬⠒","⠚⠬⠒⠅","⠚⠬⠒⠴","⠚⠬⠔","⠚⠬⠂","⠚⠬⠂⠁","⠚⠬⠂⠢","⠚⠬⠂⠃","⠚⠬⠂⠄","⠚⠬⠂⠦","⠚⠬⠂⠲","⠚⠬⠂⠴","⠚⠬⠢","⠚⠬⠃","⠚⠬⠃⠄","⠚⠬⠄","⠚⠬⠌","⠚⠬⠶","⠚⠬⠅","⠚⠬⠆","⠚⠬⠖","⠚⠬⠦","⠚⠬⠲","⠚⠬⠴","⠚⠍","⠚⠍⠁","⠚⠍⠁⠁","⠚⠍⠁⠄","⠚⠛","⠚⠛⠅","⠚⠛⠴","⠚⠍⠔","⠚⠯","⠚⠯⠁","⠚⠯⠢","⠚⠯⠃","⠚⠯⠄","⠚⠯⠦","⠚⠯⠲","⠚⠯⠴","⠚⠍⠢","⠚⠍⠃","⠚⠍⠃⠄","⠚⠍⠄","⠚⠍⠌","⠚⠍⠶","⠚⠍⠅","⠚⠍⠆","⠚⠍⠖","⠚⠍⠦","⠚⠍⠲","⠚⠍⠴","⠚⠏","⠚⠏⠁","⠚⠏⠁⠁","⠚⠏⠁⠄","⠚⠏⠒","⠚⠏⠒⠅","⠚⠏⠒⠴","⠚⠏⠔","⠚⠏⠂","⠚⠏⠂⠁","⠚⠏⠂⠢","⠚⠏⠂⠃","⠚⠏⠂⠄","⠚⠏⠂⠦","⠚⠏⠂⠲","⠚⠏⠂⠴","⠚⠏⠢","⠚⠏⠃","⠚⠏⠃⠄","⠚⠏⠄","⠚⠏⠌","⠚⠏⠶","⠚⠏⠅","⠚⠏⠆","⠚⠏⠖","⠚⠏⠦","⠚⠏⠲","⠚⠏⠴","⠚⠏⠗","⠚⠏⠗⠁","⠚⠏⠗⠁⠁","⠚⠏⠗⠁⠄","⠚⠏⠗⠒","⠚⠏⠗⠒⠅","⠚⠏⠗⠒⠴","⠚⠏⠗⠔","⠚⠏⠗⠂","⠚⠏⠗⠂⠁","⠚⠏⠗⠂⠢","⠚⠏⠗⠂⠃","⠚⠏⠗⠂⠄","⠚⠏⠗⠂⠦","⠚⠏⠗⠂⠲","⠚⠏⠗⠂⠴","⠚⠏⠗⠢","⠚⠏⠗⠃","⠚⠏⠗⠃⠄","⠚⠏⠗⠄","⠚⠏⠗⠌","⠚⠏⠗⠶","⠚⠏⠗⠅","⠚⠏⠗⠆","⠚⠏⠗⠖","⠚⠏⠗⠦","⠚⠏⠗⠲","⠚⠏⠗⠴","⠚⠍⠗","⠚⠍⠗⠁","⠚⠍⠗⠁⠁","⠚⠍⠗⠁⠄","⠚⠍⠗⠒","⠚⠍⠗⠒⠅","⠚⠍⠗⠒⠴","⠚⠍⠗⠔","⠚⠍⠗⠂","⠚⠍⠗⠂⠁","⠚⠍⠗⠂⠢","⠚⠍⠗⠂⠃","⠚⠍⠗⠂⠄","⠚⠍⠗⠂⠦","⠚⠍⠗⠂⠲","⠚⠍⠗⠂⠴","⠚⠍⠗⠢","⠚⠍⠗⠃","⠚⠍⠗⠃⠄","⠚⠍⠗⠄","⠚⠍⠗⠌","⠚⠍⠗⠶","⠚⠍⠗⠅","⠚⠍⠗⠆","⠚⠍⠗⠖","⠚⠍⠗⠦","⠚⠍⠗⠲","⠚⠍⠗⠴","⠚⠩","⠚⠩⠁","⠚⠩⠁⠁","⠚⠩⠁⠄","⠚⠩⠒","⠚⠩⠒⠅","⠚⠩⠒⠴","⠚⠩⠔","⠚⠩⠂","⠚⠩⠂⠁","⠚⠩⠂⠢","⠚⠩⠂⠃","⠚⠩⠂⠄","⠚⠩⠂⠦","⠚⠩⠂⠲","⠚⠩⠂⠴","⠚⠩⠢","⠚⠩⠃","⠚⠩⠃⠄","⠚⠩⠄","⠚⠩⠌","⠚⠩⠶","⠚⠩⠅","⠚⠩⠆","⠚⠩⠖","⠚⠩⠦","⠚⠩⠲","⠚⠩⠴","⠚⠪","⠚⠪⠁","⠚⠪⠁⠁","⠚⠪⠁⠄","⠚⠵","⠚⠵⠅","⠚⠵⠴","⠚⠪⠔","⠚⠮","⠚⠮⠁","⠚⠮⠢","⠚⠮⠃","⠚⠮⠄","⠚⠮⠦","⠚⠮⠲","⠚⠮⠴","⠚⠪⠢","⠚⠪⠃","⠚⠪⠃⠄","⠚⠪⠄","⠚⠪⠌","⠚⠪⠶","⠚⠪⠅","⠚⠪⠆","⠚⠪⠖","⠚⠪⠦","⠚⠪⠲","⠚⠪⠴","⠚⠺","⠚⠺⠁","⠚⠺⠁⠁","⠚⠺⠁⠄","⠚⠺⠒","⠚⠺⠒⠅","⠚⠺⠒⠴","⠚⠺⠔","⠚⠺⠂","⠚⠺⠂⠁","⠚⠺⠂⠢","⠚⠺⠂⠃","⠚⠺⠂⠄","⠚⠺⠂⠦","⠚⠺⠂⠲","⠚⠺⠂⠴","⠚⠺⠢","⠚⠺⠃","⠚⠺⠃⠄","⠚⠺⠄","⠚⠺⠌","⠚⠺⠶","⠚⠺⠅","⠚⠺⠆","⠚⠺⠖","⠚⠺⠦","⠚⠺⠲","⠚⠺⠴","⠚⠕","⠚⠕⠁","⠚⠕⠁⠁","⠚⠕⠁⠄","⠚⠟","⠚⠟⠅","⠚⠟⠴","⠚⠕⠔","⠚⠕⠂","⠚⠕⠂⠁","⠚⠕⠂⠢","⠚⠕⠂⠃","⠚⠕⠂⠄","⠚⠕⠂⠦","⠚⠕⠂⠲","⠚⠕⠂⠴","⠚⠕⠢","⠚⠕⠃","⠚⠕⠃⠄","⠚⠕⠄","⠚⠕⠌","⠚⠕⠶","⠚⠕⠅","⠚⠕⠆","⠚⠕⠖","⠚⠕⠦","⠚⠕⠲","⠚⠕⠴"],"v":{"나":"⠉⠣","다":"⠊⠣","따":"⠠⠊⠣","마":"⠑⠣","바":"⠘⠣","빠":"⠠⠘⠣","자":"⠨⠣","짜":"⠠⠨⠣","카":"⠋⠣","타":"⠓⠣","파":"⠙⠣","하":"⠚⠣"},"words":{"그리하여":[1,49],"그러므로":[1,34],"그래서":[1,14],"그러나":[1,9],"그러면":[1,18],"그런데":[1,29],"그리고":[1,37]},"d":{"1":1,"2":3,"3":9,"4":25,"5":17,"6":11,"7":27,"8":19,"9":10,"0":26},"p":{".":[50],"?":[38],"!":[22],",":[16],"·":[16,6],"ㆍ":[16,6],":":[16,2],"/":[56,12],"-":[36],"―":[36,36],"—":[36,36],"~":[8,20],"∼":[8,20],"(":[38,4],")":[32,52],"“":[38],"”":[52],"‘":[32,38],"’":[52,4],"…":[32,32,32]},"q":{"\"":["“","”"],"'":["‘","’"]},"ell":[50,50,50]}
+function convert(text){
+ let cells=[],skipped=[],space=false,num=false,quotes={}
+ let sourcePos=0
+ function put(label,masks){
+  if(space)cells.push({label:' ',mask:0,n:1,k:1})
+  space=false
+  masks.forEach((mask,i)=>cells.push({label,mask,n:masks.length,k:i+1,sourcePos}))
+ }
+ const idx=c=>c?.charCodeAt(0)-44032,ko=c=>idx(c)>=0&&idx(c)<11172
+ const a=[...text.normalize('NFC')]
+ for(let i=0;i<a.length;i++){
+  sourcePos=i
+  let c=a[i],next=a[i+1],prev=a[i-1],was=num;num=false
+  if(/\s/.test(c)){space=cells.length>0;continue}
+  if(c in T.d){put(c,was?[T.d[c]]:[60,T.d[c]]);num=true;continue}
+  if(was&&[',','.'].includes(c)&&next in T.d){put(c,[c===','?2:50]);num=true;continue}
+  if(c==='…'||c==='.'&&next==='.'&&a[i+2]==='.'){while(a[i+1]===c)i++;put('…',c==='…'?T.p[c]:T.ell);continue}
+  if(c in T.q){put(c,T.p[T.q[c][+!!quotes[c]]]);quotes[c]=!quotes[c];continue}
+  if(c in T.p){put(c,T.p[c]);continue}
+  if(!ko(c)){skipped.push(c);continue}
+  const word=!ko(prev)&&Object.keys(T.words).find(w=>a.slice(i,i+w.length).join('')===w)
+  if(word){put(word,T.words[word]);i+=word.length-1;continue}
+  const init=x=>Math.floor(idx(x)/588),mid=x=>Math.floor(idx(x)/28)%21
+  const str=(init(next)===11&&mid(next)!==7&&T.v[c])||T.h[idx(c)]
+  const m=[...str].map(x=>x.charCodeAt(0)-10240)
+  if(ko(prev)&&idx(prev)%28===0&&init(c)===11&&(mid(c)===7||mid(c)===1&&[2,9,13,14].includes(mid(prev))))m.unshift(36)
+  if(was&&Object.values(T.d).includes(m[0]))space=true
+  put(c,m)
+ }
+ return {cells,skipped}
+}
+const $=id=>document.getElementById(id),msg=t=>{$('notice').classList.toggle('quiet',/^\d+번째 칸/.test(t));$('notice').textContent=t},tts=window.speechSynthesis
+let cells=[],index=0,enabled=false,timer=0,rec=null,example=0
+const examples=['가나다','점자는 손으로 읽는 글자입니다.','안녕하세요. 오늘은 12월 14일입니다.','그리고 우리는 함께 읽어요.']
+const marks={' ':'띄어쓰기','.':'마침표',',':'쉼표',':':'쌍점','?':'물음표','!':'느낌표','(':'괄호 열기',')':'괄호 닫기','-':'붙임표','…':'줄임표','0':'영','1':'일','2':'이','3':'삼','4':'사','5':'오','6':'육','7':'칠','8':'팔','9':'구'}
+const guide='좌우 방향키로 이동하고 스페이스로 자동 읽기를 켜거나 끕니다. 에프 이 키로 음성 학습을 켜고 학습 시작이라고 말하세요.'
+const nativeNums=['','일','이','삼','사','오','육']
+function pointLine(i){return nativeNums[i+1]+' 번 점은 '+positions[i]+'에 있어요.'}
+function narration(t){
+ return t.replace(/(^|[^0-9])([1-6])번(?!째)/g,(_,pre,n)=>pre+nativeNums[n]+' 번')
+}
+function voiceRank(v){
+ return /natural|neural|premium|enhanced|자연스|고급/i.test(v.name)?3:/google/i.test(v.name)?2:v.localService?0:1
+}
+function speech(t){
+ const u=new SpeechSynthesisUtterance(t)
+ u.lang='ko-KR';u.rate=Number($('rate').value)||.94
+ const list=tts.getVoices().filter(v=>/^ko([-_]|$)/i.test(v.lang))
+ const v=list.find(v=>v.voiceURI===$('voice').value)||list.sort((a,b)=>voiceRank(b)-voiceRank(a))[0]
+ if(v)u.voice=v
+ return u
+}
+function voices(){
+ let old=$('voice').value
+ $('voice').replaceChildren(new Option('자동 선택',''))
+ let list=tts?.getVoices().filter(v=>v.lang.startsWith('ko'))||[]
+ list.sort((a,b)=>voiceRank(b)-voiceRank(a))
+ for(let v of list)$('voice').add(new Option(v.name,v.voiceURI))
+ if(list.length)$('voice').value=list.some(v=>v.voiceURI===old)?old:''
+}
+voices();tts?.addEventListener('voiceschanged',voices)
+let phraseBusy=false,phraseId=0,wordDelay
+function cancelSpeech(){
+ phraseId++;phraseBusy=false;clearTimeout(wordDelay);tts?.cancel()
+}
+function readPhrase(text,lead='',done=()=>{}){
+ if(!tts||rec)return msg('음성 설정을 확인해 주세요.')
+ cancelSpeech()
+ const id=phraseId, words=text.trim().split(/\s+/).filter(Boolean)
+ phraseBusy=true
+ function next(i){
+  if(id!==phraseId)return
+  if(i>=words.length){phraseBusy=false;done();return}
+  const u=speech(i<0?lead:words[i])
+  if(i>=0)u.rate=Math.max(.55,u.rate*.8)
+  u.onend=()=>{
+   if(id!==phraseId)return
+   if(i===words.length-1)return next(i+1)
+   const gap=i<0?500:/[.!?。！？]$/.test(u.text)?550:280
+   wordDelay=setTimeout(()=>next(i+1),gap)
+  }
+  u.onerror=()=>{if(id===phraseId){phraseBusy=false;msg('음성 설정을 확인해 주세요.');done()}}
+  tts.speak(u)
+ }
+ next(lead?-1:0)
+}
+function say(t,force=false){
+ if((!enabled&&!force)||rec||!t)return
+ if(!tts)return msg('음성 합성을 지원하는 Chrome에서 열어 주세요.')
+ cancelSpeech()
+ let u=speech(mode==='read'?t:narration(t))
+ u.onerror=e=>{if(!['canceled','interrupted'].includes(e.error))msg('한국어 목소리를 확인해 주세요. '+e.error)}
+ tts.speak(u)
+}
+function announce(t){msg(t);say(t)}
+function stop(){
+ clearInterval(timer);timer=0;$('pause').textContent='재생'
+ $('auto').textContent='자동 읽기';$('state').textContent='직접 읽기'
+ $('red').lastChild.nodeValue='다음 →';$('blue').lastChild.nodeValue='← 이전'
+}
+function show(force=false,finished=false,quiet=false){
+ if(mode!=="read")syncCell()
+ if(mode==='read'){
+ $('backCell').disabled=index<=0
+ $('forwardCell').disabled=index+1>=cells.length
+ $('pause').disabled=!cells.length
+ }
+ $('lessonName').textContent=mode==='learn'?units[unit][0]:mode==='test'?'퀴즈':'독서'
+ $('raised').classList.toggle('sr',mode==='learn'&&unit===0)
+
+ const c=cells[index],strip=$('strip')
+ strip.querySelector('.active')?.removeAttribute('aria-current')
+ strip.querySelector('.active')?.classList.remove('active')
+ const tile=strip.children[index]
+ if(tile){tile.classList.add('active');tile.setAttribute('aria-current','step');strip.scrollLeft=tile.offsetLeft-strip.firstElementChild.offsetLeft-strip.clientWidth/2+tile.offsetWidth/2}
+ const label=c?.label===' '?'공백':c?.label||'—'
+ $('char').textContent=label;$('char').classList.toggle('long',label.length>2)
+ $('pos').textContent=(c?index+1:0)+' / '+cells.length+' 칸'
+ $('part').textContent=c?.n>1?'글자 안에서 '+c.k+' / '+c.n:''
+ $('bar').style.width=(c?(index+1)*100/cells.length:0)+'%'
+ let raised=[]
+ $('dots').replaceChildren(...[1,4,2,5,3,6].map(n=>{let el=document.createElement('i');el.textContent=n;if(!finished&&c?.mask&(1<<(n-1))){el.className='on';raised.push(n)}return el}))
+ $('raised').textContent=raised.length?raised.sort().join(' · ')+'번 점':c?'올라온 점 없음':'문장을 입력하세요'
+ if(finished){$('raised').textContent='모든 점 내림';msg('읽기 완료');return}
+ if(!quiet&&c&&mode!=='test'){const s=marks[c.label]||c.label;msg((index+1)+'번째 칸 · '+s+' · '+$('raised').textContent);describe(c,s,force)}
+}
+function jump(i){if(mode==='read'&&linked)return sendPi(i===0?'reset':i<index?'prev':i>index?'next':'repeat');stop();if(mode==='learn'&&i===cells.length)return $('nextUnit').click();if(i<0||i>=cells.length)return announce(!cells.length?'먼저 문장을 입력하세요':i<0?'첫 칸입니다':'마지막 칸입니다');index=i;show()}
+function load(quiet=false){
+ stop();cancelSpeech()
+ const r=mode==='learn'?lesson():convert($('entry').value);cells=r.cells;index=0
+ if(mode==="read"&&!linked)markSentences($('entry').value,cells)
+ $('warn').textContent=r.skipped.length?'지원하지 않아 건너뛴 문자 · '+[...new Set(r.skipped)].join(' '):''
+ $('strip').replaceChildren(...cells.map((c,i)=>{
+ let b=document.createElement('button'),s=document.createElement('span')
+ b.textContent=String.fromCodePoint(10240+c.mask);s.textContent=c.label===' '?'공백':c.label;b.append(s)
+ b.setAttribute('aria-label',(i+1)+'번째 칸 '+(marks[c.label]||c.label));b.onclick=()=>jump(i);return b
+ }))
+ count();if(quiet!==true)show();if(!cells.length&&$('entry').value)announce('한글이나 숫자를 입력하세요')
+}
+function count(){$('count').textContent=$('entry').value.length+' / 300'}
+function start(resume=false){
+ if(mode==='read'&&linked)return sendPi('auto_start')
+ if(!cells.length)return announce('문장을 입력하세요')
+ stop();if(index===cells.length-1)index=0
+ else if(mode==='read'&&resume===true&&cells[index].sentence)index++
+ $('pause').textContent='일시 정지';$('auto').textContent='정지';$('state').textContent='자동 읽기 · '+$('speed').value
+ $('red').lastChild.nodeValue='빠르게';$('blue').lastChild.nodeValue='느리게'
+ show()
+ if(mode==='read'&&cells[index].sentence)return
+ timer=setInterval(()=>{if((enabled||mode==='read')&&(phraseBusy||tts?.speaking||tts?.pending))return;if(index+1===cells.length){stop();announce('마지막 칸입니다');return}index++;show()},parseFloat($('speed').value)*1000)
+}
+function toggle(){if(mode==="read"&&linked)return sendPi(piAuto?"auto_stop":"auto_start");if(timer){stop();announce('자동 읽기 정지')}else start(true)}
+function move(d){
+ if(!timer)return jump(index+d)
+ let s=$('speed');s.selectedIndex=Math.max(0,Math.min(s.length-1,s.selectedIndex+d));start()
+}
+$('previewVoice').onclick=()=>{stop();say(pointLine(3),true)}
+$('speed').onchange=()=>{if(timer)start()}
+$('entry').oninput=()=>{count();stop();msg('')}
+$('yellow').onclick=$('load').onclick=load
+$('example').onclick=()=>{$('entry').value=examples[++example%examples.length];load()}
+$('blue').onclick=()=>move(-1)
+$('green').onclick=()=>jump(0)
+$('red').onclick=()=>move(1)
+$('auto').onclick=toggle
+$('repeat').onclick=()=>{stop();show(true)}
+$('guide').onclick=()=>{stop();say(mode==='test'?'점 번호를 듣고 보기에서 글자를 고르거나 말로 답하세요.':guide,true)}
+$('whole').onclick=()=>{stop();say($('entry').value,true)}
+$('silence').onclick=()=>{stop();cancelSpeech();rec?.abort();msg('재생을 멈췄어요.')}
+$('sound').onclick=()=>{
+ enabled=!enabled;$('sound').setAttribute('aria-pressed',enabled);$('sound').textContent=enabled?'음성 안내 끄기':'음성 안내 켜기'
+ if(enabled){if(mode==='test')$('ask').click();else show(true)}else cancelSpeech()
+}
+function command(text){
+ let k=text.replace(/[\s.?!,]/g,'')
+ let action=new Map([['다음',()=>jump(index+1)],['이전',()=>jump(index-1)],['처음',()=>jump(0)],['처음으로',()=>jump(0)],['자동읽기',start],['자동읽기시작',start],['정지',()=>$('silence').click()],['멈춰',()=>$('silence').click()],['촬영',load],['다시',()=>$('repeat').click()],['다시읽기',()=>$('repeat').click()],['도움말',()=>$('guide').click()],['문장듣기',()=>$('whole').click()]])
+ if(mode==='read'&&k==='촬영')return capturePi();if(mode==='learn'&&k==='다음단원')return $('nextUnit').click();if(mode==='learn'&&k==='문장듣기')return show(true);if(action.has(k))action.get(k)();else announce('명령을 확인해 주세요. '+text)
+}
+function listen(dict){
+ if(rec){rec.abort();return}
+ let SR=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!SR)return msg('마이크 인식을 지원하는 Chrome에서 열어 주세요.')
+ stop();cancelSpeech()
+ let r=rec=new SR(),heard='',err='',b=mode==='test'?$('answer'):$(dict?'dict':'mic')
+ b.setAttribute('aria-pressed',true)
+ r.lang='ko-KR';r.interimResults=false;r.continuous=false
+ msg('마이크 권한을 확인하고 있어요.')
+ r.onstart=()=>msg(mode==='test'?'정답을 말하세요.':dict?'문장을 말하세요.':'명령을 하나 말하세요.')
+ r.onresult=e=>heard=e.results[0][0].transcript
+ r.onerror=e=>err=e.error
+ function finish(){
+ if(rec!==r)return;rec=null;b.setAttribute('aria-pressed',false)
+ if(err||!heard)return msg('음성 입력 종료 · '+(err||'다시 시도해 주세요')+' · Chrome의 마이크 권한과 인터넷 연결을 확인하세요.')
+ if(mode==='test')return grade(heard.replace(/[ .?!]/g,''));if(dict){$('entry').value=heard.slice(0,300);submitText()}else command(heard)
+ }
+ r.onend=finish
+ try{r.start()}catch{err='마이크를 시작하지 못했어요';finish()}
+}
+$('mic').onclick=()=>listen(false);$('dict').onclick=()=>listen(true)
+document.addEventListener('keydown',e=>{
+ if(e.code==='F2'){e.preventDefault();if(!e.repeat)beginCoach();return}
+ if(coaching){
+ if(e.code==='Escape'){e.preventDefault();endCoach();return}
+ if(['ArrowRight','ArrowLeft','Space','KeyM'].includes(e.code)&&!(e.code==='Space'&&e.target.matches('button'))){
+ e.preventDefault();if(!e.repeat)coachCommand({ArrowRight:'다음',ArrowLeft:'이전',Space:autoLesson?'정지':'계속',KeyM:'도움말'}[e.code])
+ }
+ return
+ }
+ if(e.isComposing||e.ctrlKey||e.metaKey||e.altKey||e.target.matches('textarea,select,input'))return
+ if(mode==='test'){if(e.code==='Escape'){cancelSpeech();rec?.abort()}if(e.code==='KeyM'&&!e.repeat)$('answer').click();return}
+ if(e.code==='Space'&&e.target.matches('button'))return
+ const act={ArrowLeft:()=>jump(index-1),ArrowRight:()=>jump(index+1),Space:toggle,KeyM:()=>listen(false),Escape:()=>$('silence').click(),Home:()=>jump(0)}[e.code]
+ if(act){e.preventDefault();if(!e.repeat)act()}
+})
+const units=[
+ ['여섯 점의 위치','123456','왼쪽은 위에서부터 일 번, 이 번, 삼 번이에요. 오른쪽은 사 번, 오 번, 육 번이에요.'],
+ ['첫소리 자음','ㄱㄴㄷㄹㅁㅂㅅㅈㅊㅋㅌㅍㅎ','첫소리 ㅇ은 따로 적지 않아요. 첫소리와 받침은 점 모양이 다를 수 있어요.'],
+ ['기본 모음','ㅏㅑㅓㅕㅗㅛㅜㅠㅡㅣ','아, 야처럼 첫소리가 ㅇ이면 모음의 점을 읽어요.'],
+ ['가나다 연습','가나다라마바사아자차카타파하','한 글자가 여러 칸에 걸칠 수 있어요. 가, 나, 다의 점 위치를 기억하고 퀴즈를 풀어 보세요.'],
+ ['숫자와 문장부호','1234567890.,?!','숫자의 시작을 알리는 수표 다음에 숫자가 이어져요.'],
+ ['낱말','나무 바다 구름 하늘','점이 없는 칸은 낱말 사이의 띄어쓰기예요.'],
+ ['짧은 문장','나는 바다를 좋아해요.','먼저 한 칸씩 읽고, 익숙해지면 자동 읽기를 눌러 보세요.']]
+let mode='learn',unit=0,answer='',graded=false,choices=[],logbook={total:0,ok:0,wrong:[],seen:{}}
+try{Object.assign(logbook,JSON.parse(localStorage.getItem('onecell-v1')))}catch{}
+function stats(){
+ let note=''
+ try{localStorage.setItem('onecell-v1',JSON.stringify(logbook))}catch{note=' · 이번 창에서만 기록'}
+ $('stats').textContent='학습 기록　'+Object.keys(logbook.seen).length+'개 단원 방문　·　퀴즈 '+logbook.total+'문제 중 '+logbook.ok+'개 정답　·　복습 '+logbook.wrong.length+'개'+note
+ $('review').hidden=!logbook.wrong.length
+}
+units.forEach(([title],i)=>$('level').add(new Option((i+1)+'단원  ·  '+title,i)))
+const positions=['왼쪽 위','왼쪽 가운데','왼쪽 아래','오른쪽 위','오른쪽 가운데','오른쪽 아래']
+const names=Object.fromEntries([...units[1][1],...units[2][1]].map((c,i)=>[c,'기역 니은 디귿 리을 미음 비읍 시옷 지읒 치읓 키읔 티읕 피읖 히읗 아 야 어 여 오 요 우 유 으 이'.split(' ')[i]]))
+Object.assign(marks,names)
+function lesson(){
+ let [title,text,hint]=units[unit]
+ $('title').textContent=['점 위치를 익혀요','첫소리를 읽어요','모음을 읽어요','한 글자씩 읽어요','숫자와 기호를 읽어요','낱말을 이어 읽어요','문장을 읽어요'][unit];$('hint').textContent=hint
+ $('nextUnit').textContent=unit===6?'퀴즈 풀기 →':'다음 단원 →'
+ logbook.seen[unit]=true;stats()
+ if(unit>=3)return convert(text)
+ return {skipped:[],cells:[...text].map((c,i)=>({label:unit?c:c+'번',mask:unit?T.j[c][0]:1<<i,k:1,n:1}))}
+}
+function dotsText(mask){return [1,2,3,4,5,6].filter(n=>mask&1<<(n-1)).map(n=>n+'번').join(', ')+' 점'}
+function describe(c,s,force){
+ if(mode==='read'){
+ if(!linked&&!coaching&&c.sentence){
+ stop()
+ return narrateBoundary(c.sentence,index+1===cells.length,true)
+ }
+ if(!coaching||force){if(c.sentence)readPhrase(c.sentence,s);else say(s,true)}
+ return
+ }
+ let level=$('detail').selectedIndex
+ if(level===2&&!force)return
+ if(mode==='learn'&&!unit)s=pointLine(index)
+ else {
+ if(c.mask===60&&c.k===1&&c.n===2)s='수표'
+ if(level!==1&&c.mask)s+='. '+(c.n>1?c.n+'칸 중 '+c.k+'번째. ':'')+dotsText(c.mask)
+ }
+ say(s,force)
+}
+$('level').onchange=()=>{$('menu').open=false;unit=+$('level').value;load()}
+$('nextUnit').onclick=()=>{$('menu').open=false;if(unit===6)return switchTo('test');$('level').value=++unit;load()}
+
+$('detail').onchange=()=>{if(mode!=='test'){stop();cancelSpeech();show()}}
+const banks=[positions,...units.slice(1,4).map(u=>[...u[1]]),['0','1','2','3','4','5','6','7','8','9','.',',','?','!'],units[5][1].split(' '),['나는 바다를 좋아해요.','나는 나무를 좋아해요.','나는 하늘을 좋아해요.']]
+let qUnit=3
+units.forEach(([title],i)=>$('range').add(new Option((i+1)+'단원 · '+title,i)))
+function pick(a){return a[Math.floor(Math.random()*a.length)]}
+function spoken(c){return marks[c]||c}
+function quizCells(c){
+ if(qUnit<3)return [{mask:qUnit?T.j[c][0]:1<<positions.indexOf(c),label:'?',n:1,k:1}]
+ return convert(c).cells.map(x=>({...x,label:'?'}))
+}
+function question(review=false){
+ resetTurn()
+ if(review){
+ const candidates=logbook.wrong.filter(x=>banks.some(a=>a.includes(x)))
+ if(!candidates.length)return
+ const item=pick(candidates)
+ qUnit=banks.findIndex(a=>a.includes(item));answer=item
+ }else answer=pick(banks[qUnit].filter(x=>x!==answer))
+ $('range').value=qUnit
+ graded=false;choices=[answer]
+ while(choices.length<3)choices.push(pick(banks[qUnit].filter(x=>!choices.includes(x))))
+ for(let i=2;i>0;i--){let j=Math.floor(Math.random()*(i+1));[choices[i],choices[j]]=[choices[j],choices[i]]}
+ cells=quizCells(answer);index=0
+ $('strip').replaceChildren();show()
+ $('state').textContent=review?'오답 복습':'단원 퀴즈'
+ $('feedback').textContent=quizPrompt()
+ $('more').disabled=true;$('answer').disabled=false
+ $('choices').replaceChildren(...choices.map((c,i)=>{const b=document.createElement('button');b.textContent=(i+1)+'번 · '+spoken(c);b.onclick=()=>grade(c);return b}))
+ if(!coaching)playQuiz()
+}
+function grade(c){
+ if(graded)return
+ if(!choices.includes(c))return announce('보기 번호를 말씀해 주세요.')
+ resetTurn()
+ graded=true;logbook.total++
+ if(c===answer){logbook.ok++;logbook.wrong=logbook.wrong.filter(x=>x!==answer)}
+ else if(!logbook.wrong.includes(answer))logbook.wrong.push(answer)
+ $('char').textContent=answer;$('char').classList.toggle('long',answer.length>2)
+ $('feedback').textContent=(c===answer?'정답입니다! ':'아쉽지만 다시 연습해 봐요. ')+ '정답은 '+(choices.indexOf(answer)+1)+'번, '+spoken(answer)+' 입니다.'
+ for(let [i,b] of Array.from($('choices').children).entries()){b.disabled=true;if(choices[i]===answer)b.className='primary'}
+ $('answer').disabled=true;$('more').disabled=false;stats()
+ if(!coaching){msg($('feedback').textContent);say(quizPrompt(),true);$('more').focus({preventScroll:true})}
+}
+$('range').onchange=()=>{qUnit=+$('range').value;question();if(coaching)intro()}
+$('more').onclick=()=>question()
+$('review').onclick=()=>{$('menu').open=false;question(true)}
+$('ask').onclick=()=>playQuiz()
+$('answer').onclick=()=>beginCoach(true)
+function switchTo(m){
+ $('menu').open=false
+ leaveBook();resetTurn();stop();$('range').hidden=m!=='test'
+ if(rec){rec.abort();rec=null;for(let id of ['dict','mic','answer'])$(id).setAttribute('aria-pressed',false)}
+ mode=m
+ $('extra').hidden=m==='test';$('quizNav').hidden=m!=='test';$('coach').textContent=voiceLabel(m)
+ for(let [id,panel] of [['learn','study'],['test','quiz'],['read','book']]){
+ $(id).setAttribute('aria-pressed',id===mode);$(panel).hidden=id!==mode
+ }
+ $('controls').hidden=m==='test'
+ if(m==='test')question();else if(m==='read')enterBook();else load()
+}
+for(let id of ['learn','test','read'])$(id).onclick=()=>{switchTo(id);if(coaching)intro()}
+
+const coachButton=$('coach')
+let coaching=false,serial=0,autoLesson=false,pauseId,ear=null,idle=0,previousSound=false
+const tips='학습 시작, 다음, 이전, 다시, 다음 단원, 또는 삼 단원처럼 번호를 말하세요. 자동 학습 중에는 잠시 기다리면 다음 칸으로 넘어갑니다. 일시 정지, 계속, 음성 종료도 가능합니다.'
+function resetTurn(){
+ serial++;clearTimeout(pauseId)
+ if(ear){const old=ear;ear=null;old.abort()}
+ cancelSpeech()
+ return serial
+}
+function endCoach(note='음성 학습을 종료했어요.'){
+ resetTurn();coaching=false;autoLesson=false;enabled=previousSound
+ if(mode==='read'&&piAuto)sendPi('auto_stop');coachButton.textContent=voiceLabel(mode);coachButton.setAttribute('aria-pressed','false')
+ msg(note);if(note)say(note,true)
+}
+function currentPrompt(){
+ const c=cells[index],s=marks[c.label]||c.label
+ if(mode==='read')return c.sentence?{phrase:c.sentence,lead:s}:s
+ if(mode==='learn'&&!unit)return pointLine(index)
+ const name=c.mask===60&&c.n===2?'수표':s
+ return name+'. '+(c.n>1?c.n+'칸 중 '+c.k+'번째. ':'')+(c.mask?dotsText(c.mask):'점 없음')
+}
+function speakTurn(text){
+ const id=resetTurn()
+ msg(mode==='learn'?text:'안내 중')
+ if(!linked&&mode==='read'&&text?.phrase&&text.lead){
+ return narrateBoundary(text.phrase,index+1===cells.length,true)
+ }
+ if(typeof text==='object')return readPhrase(text.phrase,text.lead,()=>{
+  if(id===serial)pauseId=setTimeout(()=>hearTurn(id),350)
+ })
+ let u=speech(mode==='read'?text:narration(text))
+ u.onend=()=>{if(id===serial)pauseId=setTimeout(()=>hearTurn(id),350)}
+ u.onerror=()=>{if(id===serial){endCoach('');msg('한국어 음성을 확인한 후 F2로 다시 시작하세요.')}}
+ tts.speak(u)
+}
+function hearTurn(id){
+ if(!coaching||id!==serial)return
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition
+ if(!SR)return endCoach('음성 인식을 지원하는 크롬에서 열어 주세요. 방향키로도 연습할 수 있습니다.')
+ const r=ear=new SR()
+ let words='',error='',talking=false
+ r.lang='ko-KR';r.continuous=false;r.interimResults=false
+ r.onstart=()=>{
+ if(id!==serial)return
+ msg(autoLesson?'듣는 중 · 말하지 않으면 다음 칸으로 이동해요.':'듣는 중 · 명령을 말하세요.')
+ if(autoLesson&&!talking)pauseId=setTimeout(()=>{if(id===serial&&!talking)r.stop()},4000)
+ }
+ r.onspeechstart=()=>{if(id===serial){talking=true;clearTimeout(pauseId)}}
+ r.onresult=e=>{words=e.results[0][0].transcript}
+ r.onerror=e=>{error=e.error}
+ r.onend=()=>{
+ if(id!==serial)return
+ clearTimeout(pauseId);ear=null
+ if(error&&error!=='no-speech')return endCoach('마이크 권한과 인터넷 연결을 확인하고 F2로 다시 시작하세요.')
+ if(words){idle=0;return coachCommand(words)}
+ if(autoLesson&&!talking)return advance()
+ if(autoLesson)autoLesson=false
+ if(++idle>=3)return endCoach('응답이 없어 마이크를 껐습니다. F2로 다시 시작하세요.')
+ speakTurn('다시 말해 주세요. 도움이 필요하면 도움말이라고 하세요.')
+ }
+ try{r.start()}catch{endCoach('마이크를 시작할 수 없습니다. 권한을 확인하세요.')}
+}
+function openUnit(i){
+ if(i<0||i>=units.length){autoLesson=false;return speakTurn(i<0?'첫 단원입니다.':'마지막 단원입니다. 음성 종료 또는 처음부터라고 말하세요.')}
+ unit=i;$('level').value=i;load()
+ speakTurn((i+1)+'단원. '+units[i][0]+'. '+units[i][2]+' '+currentPrompt())
+}
+function advance(){
+ if(mode==='read'&&index+1>=cells.length){autoLesson=false;return speakTurn('마지막 칸입니다.')}
+ if(index+1<cells.length){index++;show();return speakTurn(currentPrompt())}
+ if(autoLesson&&unit<units.length-1)return openUnit(unit+1)
+ autoLesson=false;speakTurn(unit===6?'학습을 마쳤어요. 처음부터 또는 음성 종료라고 말하세요.':'마지막 칸이에요. 다음 단원 또는 다시라고 말하세요.')
+}
+function coachCommand(text){
+ const k=text.replace(/[\s.,!?]/g,'')
+ if(['종료','음성종료','학습종료','그만','마이크끄기'].includes(k))return endCoach()
+ if(['정지','멈춰','일시정지','잠깐'].includes(k)){autoLesson=false;if(mode==='read'&&linked){sendPi('auto_stop');return speakTurn('멈췄어요.')}return speakTurn('멈췄어요. 계속 또는 음성 종료라고 말하세요.')}
+ const sel=k.match(/^(?:퀴즈)?([1-7일이삼사오육칠])단원(퀴즈)?$/)
+ if(sel&&(mode==='test'||k.includes('퀴즈'))){
+ qUnit=(Number(sel[1])||'0일이삼사오육칠'.indexOf(sel[1]))-1
+ switchTo('test');return intro()
+ }
+ const target=new Map([['퀴즈','test'],['퀴즈시작','test'],['독서','read'],['독서모드','read'],['점자학습','learn'],['학습','learn']]).get(k)
+ if(target){switchTo(target);return intro()}
+ if(mode!=='learn'&&k==='학습시작')switchTo('learn')
+ if(mode==='test')return quizVoice(k)
+ if(mode==='read')return readVoice(k)
+ if(['학습시작','시작','자동학습','자동읽기','계속','재개','계속해'].includes(k)){
+ autoLesson=true;return speakTurn('자동 학습. '+(index===0?units[unit][2]+' ':'')+currentPrompt())
+ }
+ if(k==='다음'||k==='다음칸')return advance()
+ if(k==='다음단원')return openUnit(unit+1)
+ if(k==='이전단원')return openUnit(unit-1)
+ if(k==='처음부터')return openUnit(0)
+ if(k==='처음'||k==='단원처음')return openUnit(unit)
+ const match=k.match(/^([1-7일이삼사오육칠])단원$/)
+ if(match)return openUnit((Number(match[1])||'0일이삼사오육칠'.indexOf(match[1]))-1)
+ if(['이전','이전칸','뒤로'].includes(k)){if(!index)return speakTurn('첫 칸입니다. '+currentPrompt());index--;show();return speakTurn(currentPrompt())}
+ if(['다시','반복','다시읽기','다시들려줘'].includes(k))return speakTurn(currentPrompt())
+ autoLesson=false;speakTurn(k==='도움말'?tips:'명령을 다시 말해 주세요. '+tips)
+}
+let welcomed=false
+function beginCoach(answerOnly=false){
+ $('menu').open=false
+ if(coaching)return endCoach()
+ if(!tts)return msg('한국어 음성을 지원하는 브라우저가 필요해요.')
+ previousSound=enabled;enabled=false
+ if(rec)switchTo(mode)
+ if(!cells.length&&mode!=='read')load()
+ stop();coaching=true;autoLesson=false;idle=0
+ coachButton.textContent='종료';coachButton.setAttribute('aria-pressed','true')
+ if(!welcomed&&mode==='learn'){
+  welcomed=true
+  return speakTurn('점점에 오신 것을 환영합니다. 점자 학습, 퀴즈, 독서 중 원하는 활동을 말씀해 주세요.')
+ }
+ if(answerOnly===true&&mode==='test')return speakTurn('정답을 말씀해 주세요.')
+ intro()
+}
+coachButton.onclick=()=>beginCoach()
+document.addEventListener('click',e=>{
+ if(coaching&& !['test','learn','read','range'].includes(e.target.id)&&e.target.closest('button,select,input,textarea')&& !coachButton.contains(e.target))endCoach('')
+},true)
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&coaching)endCoach('')})
+window.addEventListener('pagehide',()=>{if(coaching)endCoach('')})
+function voiceLabel(m){return coaching?'종료':m==='learn'?'음성 학습':m==='test'?'음성 퀴즈':'음성 독서'}
+function quizPrompt(){
+ if(graded)return $('feedback').textContent+' 다음 문제를 풀려면 다음이라고 말씀해 주세요.'
+ const prompts=['지금 올라온 점은 어느 위치에 있을까요?','이 점자는 어떤 첫소리 자음을 나타낼까요?','이 점자는 어떤 모음을 나타낼까요?','이 점자는 어떤 글자를 나타낼까요?','이 점자는 어떤 숫자나 문장 부호를 나타낼까요?','어떤 낱말을 점자로 읽었나요?','어떤 문장을 점자로 읽었나요?']
+ return prompts[qUnit]+' 보기를 들려드릴게요. '+choices.map((c,i)=>(i+1)+'번, '+spoken(c)+'.').join(' ')+' 정답을 말씀해 주세요. 보기 번호로 답하셔도 됩니다.'
+}
+function playQuiz(prefix=''){
+ if(graded)return coaching?speakTurn(quizPrompt()):say(quizPrompt(),true)
+ const id=resetTurn()
+ if(!tts)return msg(quizPrompt())
+ const parts=[prefix+(qUnit+1)+'단원, '+units[qUnit][0]+' 문제입니다. 문제를 들을 때 화면의 점자도 함께 움직입니다. '+(cells.length>1?'모두 '+cells.length+'칸입니다. ':'')+'올라오는 점을 확인해 주세요.',
+ ...cells.map((c,i)=>(cells.length>1?(i+1)+'번째 칸입니다. ':'')+(c.mask?dotsText(c.mask)+'이 올라왔습니다.':'띄어쓰기입니다.')),quizPrompt()]
+ function step(n){
+ if(id!==serial||mode!=='test')return
+ if(n===parts.length){if(coaching)pauseId=setTimeout(()=>hearTurn(id),350);else msg('말로 답하기를 눌러 주세요.');return}
+ if(n>0&&n<=cells.length){index=n-1;show()}
+ const u=speech(narration(parts[n]))
+ u.onend=()=>step(n+1)
+ u.onerror=()=>{if(id===serial){if(coaching)endCoach('');msg(quizPrompt())}}
+ tts.speak(u)
+ }
+ msg('문제를 듣고 답해 주세요.');step(0)
+}
+function intro(){
+ autoLesson=false;idle=0
+ if(mode==='test')return playQuiz()
+ speakTurn(mode==='read'?'독서입니다. 카메라로 찍으려면 촬영, 직접 쓰려면 문장 입력이라고 말하세요.':'점자 학습입니다. 학습 시작 또는 원하는 단원을 말씀해 주세요.')
+}
+function quizVoice(k){
+ if(k==='도움말')return speakTurn('단원을 바꾸려면 사 단원처럼 번호를 말씀해 주세요. 문제를 다시 들으려면 다시라고 말씀해 주세요.')
+ if(['다시','반복','문제듣기'].includes(k))return playQuiz()
+ if(k==='보기'||k==='보기다시')return speakTurn(quizPrompt())
+ if(k==='복습') {
+ if(!logbook.wrong.length)return speakTurn('복습할 글자가 없어요. 다음이라고 말하세요.')
+ question(true);return intro()
+ }
+ if(k==='다음'||k==='다음문제'){question();return intro()}
+ if(graded)return speakTurn(quizPrompt())
+ let c=k.replace(/^정답은?/,'').replace(/(입니다|이에요|예요)$/,'')
+ const n=['1번','2번','3번'].findIndex((v,i)=>[v,String(i+1),['한','두','세'][i]+'번','일이삼'[i]+'번','첫두세'[i]+'번째'].includes(c))
+ if(n>=0&&!(qUnit===4&&/^([123])$/.test(c)))c=choices[n]
+ else c=choices.find(x=>spoken(x).replace(/[ .?!]/g,'')===c)||c
+ if(!choices.includes(c))return speakTurn('잘 듣지 못했어요. '+quizPrompt())
+ grade(c);speakTurn(quizPrompt())
+}
+function cameraMessage(t){if(coaching)speakTurn(t);else announce(t)}
+function readVoice(k){
+ if(['다음문장','계속해','계속읽어줘'].includes(k))k='계속'
+ if(['촬영','카메라','찍어','찍어줘','사진찍어','다시촬영'].includes(k))return capturePi()
+ if(['입력','문장입력','직접입력'].includes(k)){editBook();return speakTurn('문장을 입력하고 엔터를 눌러 주세요.')}
+ if(linked&&cells.length){
+ const cmd=({다음:'next',이전:'prev',처음:'reset',자동읽기:'auto_start',계속:'auto_start',다시:'repeat'})[k]
+ if(cmd)return sendPi(cmd)
+ }
+ if(!cells.length)return speakTurn('먼저 촬영이라고 말하세요.')
+ if(['전체읽기','문장듣기','읽어줘','읽어','읽기'].includes(k)){
+ autoLesson=false;if(linked&&piAuto)sendPi('auto_stop');return speakTurn({phrase:readingText})
+ }
+ if(['자동읽기','계속','시작'].includes(k)){
+ autoLesson=true
+ if(cells[index]?.sentence&&index+1<cells.length)return advance()
+ return speakTurn(currentPrompt())
+ }
+ if(k==='다음'||k==='다음칸')return advance()
+ if(k==='처음'||k==='처음부터')index=0
+ else if(k==='이전'||k==='이전칸')index=Math.max(0,index-1)
+ else if(!['반복','다시','듣기'].includes(k))return speakTurn('촬영, 전체 읽기, 자동 읽기, 다음, 이전 또는 퀴즈라고 말하세요.')
+ show();speakTurn(currentPrompt())
+}
+const linked=typeof location!=='undefined'&&location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)
+let piAuto=false,watch=0,seq=-1,version=-1,readingText='',pending=false,waiting=false
+let readTimeout,captureNotice=null
+function announceCapture(){
+ msg('촬영 중')
+ if(captureNotice)return
+ resetTurn()
+ if(rec){rec.abort();rec=null;for(const id of ['dict','mic'])$(id).setAttribute('aria-pressed',false)}
+ if(!tts)return
+ const notice=captureNotice={until:Date.now()+6000}
+ const u=speech('촬영 중입니다. 잠시만 기다려 주세요.')
+ u.onend=u.onerror=()=>{notice.until=0}
+ tts.speak(u)
+}
+function finishRequest(){
+ clearTimeout(readTimeout)
+ captureNotice=null
+ pending=waiting=false
+}
+function leaveBook(){
+ finishRequest()
+ $('whole').hidden=true
+ bookToken++;ending=null
+ if(mode==='read'&&linked&&piAuto)sendPi('auto_stop')
+ clearTimeout(watch);watch=0;seq=version=-1;pending=piAuto=waiting=false
+ $('reading').hidden=true
+}
+function enterBook(){
+ syncCell()
+ $('controls').hidden=true
+ $('whole').hidden=false
+ $('connection').textContent=linked?'장치 연결 중':''
+ $('editor').hidden=true;$('typeText').setAttribute('aria-expanded',false)
+ if(linked)readingText=''
+ $('entry').value=readingText;load();msg('')
+ $('reading').hidden=!cells.length
+ if(linked)pollPi()
+}
+function inform(t){msg(t);if(coaching)speakTurn(t);else say(t,true)}
+function editBook(){
+ $('editor').hidden=false;$('typeText').setAttribute('aria-expanded',true)
+ $('entry').focus();$('entry').select()
+}
+function submitText(){
+ const text=$('entry').value.trim()
+ if(!text||!convert(text).cells.length)return inform('읽을 한글이나 숫자를 입력해 주세요.')
+ $('editor').hidden=true;$('typeText').setAttribute('aria-expanded',false)
+ if(linked)return sendPi('text',text)
+ readingText=text;load(!coaching&&convert(text).cells.length>1);$('reading').hidden=false
+ if(coaching){autoLesson=true;return speakTurn(currentPrompt())}
+ if(cells.length>1)start()
+}
+function capturePi(){
+ if(!linked)return inform('라즈베리파이 연결이 필요해요. 지금은 문장을 입력해 주세요.')
+ return sendPi('capture')
+}
+async function requestPi(path,body){
+ const r=await fetch('/'+path,{method:path==='state'?'GET':'POST',headers:{'X-Panel':'1'},body,signal:AbortSignal.timeout(6000)})
+ if(!r.ok)throw Error()
+ return r.json()
+}
+async function sendPi(cmd,body){
+ if(!linked)return
+ try{
+ if(cmd==='capture'||cmd==='text'){
+ if(pending)return
+ pending=waiting=true
+ if(cmd==='capture')announceCapture()
+ else{msg('변환 중');cancelSpeech()}
+ readTimeout=setTimeout(()=>{
+  finishRequest()
+  if(mode==='read')inform('처리가 지연되고 있어요. 장치 상태를 확인한 뒤 다시 시도해 주세요.')
+ },30000)
+ }
+ await requestPi(cmd,body)
+ }catch{if(cmd==='capture'||cmd==='text')finishRequest();if(mode==='read')inform('장치에 요청하지 못했어요. 연결을 확인해 주세요.')}
+}
+// 마지막 칸의 촉각 출력과 문장 낭독은 서로 다른 시점에 끝난다.
+let ending=null
+function completeBook(){
+ if(!ending?.lowered||!ending.spoken)return
+ ending=null
+ inform('독서를 마쳤습니다.')
+}
+function narrateBoundary(sentence,last,lowered=false){
+ const id=resetTurn(), at=index, book=version
+ autoLesson=false
+ idle=0
+ ending=last?{lowered,spoken:false}:null
+ const done=()=>{
+  if(id!==serial||mode!=='read'||book!==version||index!==at)return
+  if(last){
+   if(!linked)show(false,true)
+   if(ending){ending.spoken=true;completeBook()}
+   return
+  }
+  inform(coaching?'다음 문장을 읽으려면 계속이라고 말씀해 주세요.':'다음 문장을 읽으려면 재생을 누르거나 이 번 버튼을 길게 눌러 주세요.')
+ }
+ if(!tts||rec)return done()
+ const label=cells[index].label
+ readPhrase(sentence,marks[label]||label,done)
+}
+async function pollPi(){
+ const token=++bookToken
+ try{
+ const s=await requestPi('state')
+ if(mode!=='read'||token!==bookToken)return
+ if(s.version===undefined)throw Error()
+ $('connection').textContent='라즈베리파이 연결됨'
+ // 첫 글자가 안내를 끊지 않도록 안내 종료 후 최신 결과를 읽는다.
+ if(s.count&&s.version!==version&&captureNotice?.until>Date.now()){
+ watch=setTimeout(pollPi,200)
+ return
+ }
+ if(seq!==s.seq){
+ const fresh=version!==s.version
+ const moved=fresh||index!==s.index-1||!cells.length
+ const first=seq<0
+ seq=s.seq;version=s.version;piAuto=s.auto
+ $('pause').textContent=s.auto?'일시 정지':'재생'
+ if(!s.count){
+ ending=null
+ cells=[];index=0;show();$('reading').hidden=true
+ if(s.guide)buttonGuide(s.guide)
+ else if(s.message==='촬영 중'){waiting=true;announceCapture()}
+ else if(!first||waiting){finishRequest();readingText='';inform(s.message)}
+ }else{
+ if(fresh||cells.length!==s.count){
+ readingText=s.document;cells=convert(readingText).cells;markSentences(readingText,cells);if(cells.length!==s.count)cells=Array.from({length:s.count},()=>({label:' ',mask:0,n:1,k:1}))
+ $('strip').replaceChildren()
+ }
+ index=s.index-1;Object.assign(cells[index],{label:s.char,mask:s.dots.reduce((m,n)=>m|(1<<(n-1)),0)})
+ $('reading').hidden=false
+ if(s.finished){
+ show(false,true)
+ if(s.guide)buttonGuide(s.guide)
+ else if(ending){ending.lowered=true;completeBook()}
+ else if(moved&&(!first||waiting)){
+ narrateBoundary(cells[index].sentence||readingText,true,true)
+ }
+ if(fresh)finishRequest()
+ }else if(s.guide){
+ if(moved)show()
+ if(fresh)finishRequest()
+ buttonGuide(s.guide)
+ }else if(moved||!s.message){
+ ending=null
+ const last=index+1===s.count
+ const sentence=cells[index].sentence||(last?readingText:'')
+ if(sentence){
+ if(!last&&s.auto)sendPi('auto_stop')
+ show(false,false,true)
+ narrateBoundary(sentence,last)
+ }else{
+ show();if(coaching)speakTurn(currentPrompt())
+ }
+ }
+ else if(s.message&&!s.auto&&s.message!=='자동 읽기 정지')inform(s.message)
+ if(!s.finished&&!s.guide&&fresh&&(!first||pending)&&!s.auto&&s.count>1&&!cells[index].sentence)sendPi('auto_start')
+ if(fresh&&(!first||s.count))finishRequest()
+ }
+ }
+ }catch{if(mode==='read'&&token===bookToken)$('connection').textContent='장치 연결을 확인해 주세요.'}
+ if(mode==='read'&&token===bookToken)watch=setTimeout(pollPi,250)
+}
+let bookToken=0
+$('typeText').onclick=()=>{if($('editor').hidden)editBook();else{$('editor').hidden=true;$('typeText').setAttribute('aria-expanded',false)}}
+$('camera').onclick=capturePi
+$('load').onclick=submitText
+$('yellow').onclick=()=>mode==='read'?submitText():load()
+$('entry').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();submitText()}}
+$('whole').onclick=()=>{stop();if(linked&&piAuto)sendPi('auto_stop');readPhrase(readingText)}
+$('pause').onclick=()=>{cancelSpeech();toggle()}
+$('backCell').onclick=()=>jump(index-1)
+$('forwardCell').onclick=()=>jump(index+1)
+$('repeat').onclick=()=>{stop();if(mode==='read'&&linked)return sendPi('repeat');show(true)}
+
+function markSentences(text,list){
+ const chars=[...text.normalize('NFC')]
+ let start=0, cursor=0
+ for(let i=0;i<chars.length;i++){
+  const c=chars[i]
+  if(i+1<chars.length){
+   if(!/[.!?。！？…\n]/.test(c))continue
+   if(c==='.'&&/\d/.test(chars[i-1])&&/\d/.test(chars[i+1]))continue
+   if(/[.!?。！？…”’"')]/.test(chars[i+1]))continue
+  }
+  let last
+  while(cursor<list.length&&(list[cursor].sourcePos===undefined||list[cursor].sourcePos<=i)){
+   const cell=list[cursor++]
+   if(cell.sourcePos!==undefined)last=cell
+  }
+  if(last)last.sentence=chars.slice(start,i+1).join('').trim()
+  start=i+1
+ }
+}
+const client=Math.random().toString(36).slice(2)
+let sending=false,queued=false,reportTimer=0
+function buttonGuide(key){
+ if(rec){rec.abort();rec=null;for(const id of ['dict','mic','answer'])$(id).setAttribute('aria-pressed',false)}
+ autoLesson=false
+ if(mode==='read')ending=null
+ if(timer)stop()
+ if(key==='help'){
+ const tips={
+ learn:'점자 학습입니다. 이 번은 다음, 삼 번은 이전 칸입니다. 이 번을 길게 누르면 자동 학습을 켜거나 끕니다.',
+ test:'퀴즈입니다. 점자를 만져 보고 음성 퀴즈에서 정답이나 보기 번호를 말하세요. 이 번은 다음 문제입니다.',
+ read:'독서입니다. 일 번은 촬영, 이 번은 다음, 삼 번은 이전 칸입니다. 이 번을 길게 누르면 자동 읽기를 켜거나 끕니다.'
+ }
+ return inform(tips[mode]+' 사 번은 다시 듣기, 길게 누르면 사용법입니다.')
+ }
+ if(mode==='test')return playQuiz()
+ const c=cells[index]
+ if(!c)return inform('아직 읽을 글이 없습니다. 촬영하거나 문장을 입력해 주세요.')
+ if(mode==='learn'&&!unit)return inform(pointLine(index))
+ const label=c.label===' '?'띄어쓰기':marks[c.label]||c.label
+ const part=c.n>1?c.n+'칸 중 '+c.k+'번째 칸입니다. ':''
+ inform('현재 글자는 '+label+'입니다. '+part+(c.mask?narration(dotsText(c.mask))+'이 올라와 있습니다.':'올라온 점이 없습니다.'))
+}
+function syncCell(){
+ if(!linked)return
+ clearTimeout(reportTimer)
+ if(sending){queued=true;return}
+ const current=mode
+ const mask=current==='read'||document.hidden?'off':cells[index]?.mask??0
+ sending=true
+ requestPi('sync/'+client+'/'+mask).then(keys=>{
+ if(current!==mode||mask==='off')return
+ for(const key of keys){
+ if(key==='describe'||key==='help'){buttonGuide(key);continue}
+ if(mode==='test'){
+ if(key==='next')quizVoiceButton('next')
+ else if(key==='capture')graded?quizVoiceButton('next'):coaching?playQuiz():beginCoach(true)
+ else playQuiz()
+ }else if(mode==='learn'){
+ if(key==='capture'){if(coaching)coachCommand('다시');else show(true)}
+ else if(coaching)coachCommand(({next:'다음',prev:'이전',reset:'처음',repeat:'다시',auto_toggle:autoLesson?'정지':'계속'})[key])
+ else if(key==='auto_toggle')toggle()
+ else if(key==='reset')jump(0)
+ else if(key==='repeat')show(true)
+ else move(key==='next'?1:-1)
+ }
+ }
+ }).catch(()=>{if(current===mode&&mask!=='off')msg('장치 연결과 다른 점점 탭을 확인해 주세요.')}).finally(()=>{
+ sending=false
+ if(queued){queued=false;syncCell()}
+ else if(mode!=='read'&&!document.hidden)reportTimer=setTimeout(syncCell,350)
+ })
+}
+function quizVoiceButton(){
+ question()
+ if(coaching)intro()
+}
+document.addEventListener('visibilitychange',syncCell)
+window.addEventListener('pagehide',()=>{
+ clearTimeout(reportTimer)
+ if(linked&&mode!=='read')fetch('/sync/'+client+'/off',{method:'POST',keepalive:true,headers:{'X-Panel':'1'}}).catch(()=>{})
+})
+
+switchTo('learn')
+
+document.addEventListener('click',e=>{
+ const menu=$('menu')
+ if(menu.open&&!menu.contains(e.target))menu.open=false
+})
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&$('menu').open){
+ $('menu').open=false;$('menu').querySelector('summary').focus()
+ e.stopImmediatePropagation()
+ }
+},true)
+</script></html>
