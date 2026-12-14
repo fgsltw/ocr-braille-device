@@ -1,5 +1,5 @@
 <!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>손끝학교</title>
+<title>점점</title>
 <style>
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
 @import url('https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@500;700&display=swap');
@@ -112,7 +112,7 @@ main>.tabs>button:focus-visible{outline-offset:-4px}
 #range{width:100%;margin-bottom:12px;height:50px;padding:6px 16px}#feedback{overflow-wrap:anywhere}.char.long{font-size:clamp(18px,3vw,32px);max-width:48%}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px}#book{margin-bottom:10px}#reading{margin:14px 0 0;grid-template-columns:repeat(3,minmax(0,1fr))}#reading button{padding-inline:2px;border-radius:0}#reading button:disabled{opacity:.5}#connection:empty{display:none}.inputs button{height:50px;min-height:50px}#book textarea{margin:8px 0;padding:8px 12px}#connection{display:block;margin:5px 0}#editor .between{justify-content:flex-end;gap:6px}#editor button,.inputs button{padding:8px;font-size:16px}
 </style>
 <main>
-<header><div class="row"><span class="logo" aria-hidden="true">⠿</span><h1>손끝학교</h1></div><div class="row tight"><button id="coach" class="primary" aria-pressed="false" aria-describedby="how">음성 학습</button></div></header><div class="tabs" role="group" aria-label="활동 선택"><button id="learn">점자 학습</button><button id="test">퀴즈</button><button id="read">독서</button></div><details id="menu"><summary>☰　메뉴</summary><div class="panel">
+<header><div class="row"><span class="logo" aria-hidden="true">⠿</span><h1>점점</h1></div><div class="row tight"><button id="coach" class="primary" aria-pressed="false" aria-describedby="how">음성 학습</button></div></header><div class="tabs" role="group" aria-label="활동 선택"><button id="learn">점자 학습</button><button id="test">퀴즈</button><button id="read">독서</button></div><details id="menu"><summary>☰　메뉴</summary><div class="panel">
 <div class="card" id="quiz" hidden>
 <p id="feedback"></p>
 <div class="row" id="choices"></div>
@@ -592,7 +592,7 @@ function beginCoach(answerOnly=false){
  coachButton.textContent='종료';coachButton.setAttribute('aria-pressed','true')
  if(!welcomed&&mode==='learn'){
   welcomed=true
-  return speakTurn('손끝학교에 오신 것을 환영합니다. 점자 학습, 퀴즈, 독서 중 원하는 활동을 말씀해 주세요.')
+  return speakTurn('점점에 오신 것을 환영합니다. 점자 학습, 퀴즈, 독서 중 원하는 활동을 말씀해 주세요.')
  }
  if(answerOnly===true&&mode==='test')return speakTurn('정답을 말씀해 주세요.')
  intro()
@@ -915,7 +915,7 @@ function syncCell(){
  else move(key==='next'?1:-1)
  }
  }
- }).catch(()=>{if(current===mode&&mask!=='off')msg('장치 연결과 다른 손끝학교 탭을 확인해 주세요.')}).finally(()=>{
+ }).catch(()=>{if(current===mode&&mask!=='off')msg('장치 연결과 다른 점점 탭을 확인해 주세요.')}).finally(()=>{
  sending=false
  if(queued){queued=false;syncCell()}
  else if(mode!=='read'&&!document.hidden)reportTimer=setTimeout(syncCell,350)

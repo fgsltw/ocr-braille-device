@@ -78,7 +78,7 @@ class App:
                     self.show_current()
                 self.voice.update("음성 안내", self.nav, guide=event, finished=self.finished)
             else:
-                print("[안내] 음성 안내는 노트북의 손끝학교 웹을 연결해 주세요.")
+                print("[안내] 음성 안내는 노트북의 점점 웹을 연결해 주세요.")
             return
         if event in ("next", "prev", "repeat", "reset", "capture", "auto_toggle") and self.voice and self.voice.forward(event):
             return
