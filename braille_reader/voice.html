@@ -110,9 +110,12 @@ main>.tabs>button:focus-visible{outline-offset:-4px}
 #coach{min-width:7em}
 @media(max-width:480px){#coach{min-width:5.5em}}
 #range{width:100%;margin-bottom:12px;height:50px;padding:6px 16px}#feedback{overflow-wrap:anywhere}.char.long{font-size:clamp(18px,3vw,32px);max-width:48%}.inputs{display:grid;grid-template-columns:1fr 1fr;gap:8px}#book{margin-bottom:10px}#reading{margin:14px 0 0;grid-template-columns:repeat(3,minmax(0,1fr))}#reading button{padding-inline:2px;border-radius:0}#reading button:disabled{opacity:.5}#connection:empty{display:none}.inputs button{height:50px;min-height:50px}#book textarea{margin:8px 0;padding:8px 12px}#connection{display:block;margin:5px 0}#editor .between{justify-content:flex-end;gap:6px}#editor button,.inputs button{padding:8px;font-size:16px}
+.brand-title{display:flex;align-items:center;gap:8px;white-space:nowrap}
+.brand-braille{color:var(--green);font-size:1em;line-height:1;letter-spacing:0}
+@media(max-width:420px){.brand-title{gap:4px}.brand-braille{font-size:.85em}}
 </style>
 <main>
-<header><div class="row"><span class="logo" aria-hidden="true">⠿</span><h1>점점</h1></div><div class="row tight"><button id="coach" class="primary" aria-pressed="false" aria-describedby="how">음성 학습</button></div></header><div class="tabs" role="group" aria-label="활동 선택"><button id="learn">점자 학습</button><button id="test">퀴즈</button><button id="read">독서</button></div><details id="menu"><summary>☰　메뉴</summary><div class="panel">
+<header><div class="row"><h1 class="brand-title">점점<span class="brand-braille" aria-hidden="true">⠨⠎⠢⠨⠎⠢</span></h1></div><div class="row tight"><button id="coach" class="primary" aria-pressed="false" aria-describedby="how">음성 학습</button></div></header><div class="tabs" role="group" aria-label="활동 선택"><button id="learn">점자 학습</button><button id="test">퀴즈</button><button id="read">독서</button></div><details id="menu"><summary>☰　메뉴</summary><div class="panel">
 <div class="card" id="quiz" hidden>
 <p id="feedback"></p>
 <div class="row" id="choices"></div>
