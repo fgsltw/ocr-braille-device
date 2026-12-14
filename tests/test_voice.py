@@ -127,3 +127,16 @@ def test_school_buttons_and_release(panel):
     panel.until = 0
     app.handle("next")
     assert panel.state["char"] == "나"
+
+
+def test_web_capture_while_lesson_still_owns_buttons(panel):
+    app = App(MockDisplay(), FixedTextSource("가나다"), panel.events)
+    app.voice = panel
+    panel.sync("lesson", 1)
+    app.handle(panel.events.get_nowait())
+    app.handle("capture")
+    assert panel.sync("lesson", 1) == ["capture"]
+    assert request(panel, "/capture", "POST")[0] == 200
+    app.handle(panel.events.get_nowait())
+    assert panel.state["document"] == "가나다"
+    assert panel.sync("lesson", 1) == []

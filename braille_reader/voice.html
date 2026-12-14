@@ -656,7 +656,13 @@ function readVoice(k){
 }
 const linked=typeof location!=='undefined'&&location.protocol==='http:'&&['127.0.0.1','localhost'].includes(location.hostname)
 let piAuto=false,watch=0,seq=-1,version=-1,readingText='',pending=false,waiting=false
+let readTimeout
+function finishRequest(){
+ clearTimeout(readTimeout)
+ pending=waiting=false
+}
 function leaveBook(){
+ finishRequest()
  $('whole').hidden=true
  bookToken++;continueId++
  if(mode==='read'&&linked&&piAuto)sendPi('auto_stop')
@@ -701,9 +707,17 @@ async function sendPi(cmd,body){
  continueId++
  if(!linked)return
  try{
- if(cmd==='capture'||cmd==='text'){pending=true;waiting=true;msg(cmd==='capture'?'촬영 중':'변환 중');cancelSpeech()}
+ if(cmd==='capture'||cmd==='text'){
+ if(pending)return
+ pending=waiting=true
+ msg(cmd==='capture'?'촬영 중':'변환 중');cancelSpeech()
+ readTimeout=setTimeout(()=>{
+  finishRequest()
+  if(mode==='read')inform('처리가 지연되고 있어요. 장치 상태를 확인한 뒤 다시 시도해 주세요.')
+ },30000)
+ }
  await requestPi(cmd,body)
- }catch{pending=waiting=false;if(mode==='read')inform('장치에 요청하지 못했어요. 연결을 확인해 주세요.')}
+ }catch{if(cmd==='capture'||cmd==='text')finishRequest();if(mode==='read')inform('장치에 요청하지 못했어요. 연결을 확인해 주세요.')}
 }
 async function pollPi(){
  const token=++bookToken
@@ -721,7 +735,7 @@ async function pollPi(){
  if(!s.count){
  cells=[];index=0;show();$('reading').hidden=true
  if(s.message==='촬영 중'){waiting=true;msg(s.message)}
- else if(!first||waiting){waiting=pending=false;readingText='';inform(s.message)}
+ else if(!first||waiting){finishRequest();readingText='';inform(s.message)}
  }else{
  if(fresh||cells.length!==s.count){
  readingText=s.document;cells=convert(readingText).cells;markSentences(readingText,cells);if(cells.length!==s.count)cells=Array.from({length:s.count},()=>({label:' ',mask:0,n:1,k:1}))
@@ -742,7 +756,7 @@ async function pollPi(){
  }
  else if(s.message&&!s.auto&&s.message!=='자동 읽기 정지')inform(s.message)
  if(fresh&&(!first||pending)&&!s.auto&&s.count>1)sendPi('auto_start')
- if(fresh&&(!first||s.count))pending=waiting=false
+ if(fresh&&(!first||s.count))finishRequest()
  }
  }
  }catch{if(mode==='read'&&token===bookToken)$('connection').textContent='장치 연결을 확인해 주세요.'}

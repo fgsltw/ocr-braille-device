@@ -130,5 +130,5 @@ class Handler(BaseHTTPRequestHandler):
         if cmd == "text":
             panel.events.put(("text", text))
             return self.reply(b"{}", "application/json")
-        panel.events.put("voice_" + cmd if cmd in {"next", "prev", "reset", "repeat"} else cmd)
+        panel.events.put("voice_" + cmd if cmd in {"capture", "next", "prev", "reset", "repeat"} else cmd)
         self.reply(b"{}", "application/json")
