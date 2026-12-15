@@ -200,6 +200,7 @@ function narration(t){
 function voiceRank(v){
  return /natural|neural|premium|enhanced|자연스|고급/i.test(v.name)?3:/google/i.test(v.name)?2:v.localService?0:1
 }
+const readingSpeed=1.25
 function speech(t){
  const u=new SpeechSynthesisUtterance(t)
  u.lang='ko-KR';u.rate=Number($('rate').value)||.94
@@ -230,12 +231,12 @@ function readPhrase(text,lead='',done=()=>{}){
   if(id!==phraseId)return
   if(i>=words.length){phraseBusy=false;done();return}
   const u=speech(i<0?lead:words[i])
-  if(i>=0)u.rate=Math.max(.55,u.rate*.8)
+  u.rate=(i>=0?Math.max(.55,u.rate*.8):u.rate)*readingSpeed
   u.onend=()=>{
    if(id!==phraseId)return
    if(i===words.length-1)return next(i+1)
    const gap=i<0?500:/[.!?。！？]$/.test(u.text)?550:280
-   wordDelay=setTimeout(()=>next(i+1),gap)
+   wordDelay=setTimeout(()=>next(i+1),gap/readingSpeed)
   }
   u.onerror=()=>{if(id===phraseId){phraseBusy=false;msg('음성 설정을 확인해 주세요.');done()}}
   tts.speak(u)
@@ -299,13 +300,14 @@ function count(){$('count').textContent=$('entry').value.length+' / 300'}
 function start(resume=false){
  if(mode==='read'&&linked)return sendPi('auto_start')
  if(!cells.length)return announce('문장을 입력하세요')
+ const secondsPerCell=parseFloat($('speed').value)/(mode==='read'?readingSpeed:1)
  stop();if(index===cells.length-1)index=0
  else if(mode==='read'&&resume===true&&cells[index].sentence)index++
- $('pause').textContent='일시 정지';$('auto').textContent='정지';$('state').textContent='자동 읽기 · '+$('speed').value
+ $('pause').textContent='일시 정지';$('auto').textContent='정지';$('state').textContent='자동 읽기 · '+Number(secondsPerCell.toFixed(2))+'초'
  $('red').lastChild.nodeValue='빠르게';$('blue').lastChild.nodeValue='느리게'
  show()
  if(mode==='read'&&cells[index].sentence)return
- timer=setInterval(()=>{if((enabled||mode==='read')&&(phraseBusy||tts?.speaking||tts?.pending))return;if(index+1===cells.length){stop();announce('마지막 칸입니다');return}index++;show()},parseFloat($('speed').value)*1000)
+ timer=setInterval(()=>{if((enabled||mode==='read')&&(phraseBusy||tts?.speaking||tts?.pending))return;if(index+1===cells.length){stop();announce('마지막 칸입니다');return}index++;show()},secondsPerCell*1000)
 }
 function toggle(){if(mode==="read"&&linked)return sendPi(piAuto?"auto_stop":"auto_start");if(timer){stop();announce('자동 읽기 정지')}else start(true)}
 function move(d){
