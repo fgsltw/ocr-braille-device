@@ -16,7 +16,7 @@ SERVO_MAX_PULSE_US = 2400
 # 서보를 거꾸로 달았다면 해당 점의 두 값을 서로 바꾸면 된다.
 # 실제 값은 `python -m braille_reader.servo_test` 로 맞춘다.
 # 2026-12-14 겉면 조립 후 1~6번 올림 및 내림 위치 보정.
-SERVO_UP_ANGLE = [88, 90, 90, 93, 92, 78]
+SERVO_UP_ANGLE = [88, 90, 92, 93, 92, 78]
 SERVO_DOWN_ANGLE = [79, 83, 83, 86, 85, 70]
 
 SERVO_STAGGER_SEC = 0.03   # 서보를 동시에 움직이면 순간 전류가 커서 조금씩 시차를 둔다
